@@ -1,7 +1,8 @@
+#include <cassert>
 #include "Game.h"
+#include "D3DUtil.h"
+#include "DDSTextureLoader.h"
 #include "WICTextureLoader.h"
-
-//using namespace DirectX::SimpleMath;
 
 Game::Game(MyD3D& d3d) : m_d3d(d3d)
 {
@@ -9,12 +10,17 @@ Game::Game(MyD3D& d3d) : m_d3d(d3d)
 
 	m_spriteBatch = new SpriteBatch(&d3d.GetDeviceCtx());
 	assert(m_spriteBatch);
+
+	m_player = new Player(LoadWICTexture(d3d, L"../bin/textures/player.png"));
+	assert(m_player);
 }
 
 Game::~Game()
 {
 	delete m_spriteBatch;
 	m_spriteBatch = nullptr;
+	delete m_player;
+	m_player = nullptr;
 }
 
 void Game::Start()
@@ -34,7 +40,7 @@ void Game::Start()
 
 void Game::Update(float deltaTime)
 {
-
+	m_player->Update(deltaTime, m_d3d);
 }
 
 void Game::Render(float deltaTime)
@@ -42,7 +48,7 @@ void Game::Render(float deltaTime)
 	m_d3d.BeginRender(Vector4(0, 0, 0, 0));
 	m_spriteBatch->Begin();
 
-
+	m_player->Render(m_d3d, m_spriteBatch);
 
 	m_spriteBatch->End();
 	m_d3d.EndRender();
@@ -61,3 +67,15 @@ ID3D11ShaderResourceView* Game::LoadTexture(MyD3D& d3d, const std::wstring& file
 	return texture;
 }
 
+ID3D11ShaderResourceView* Game::LoadWICTexture(MyD3D& d3d, const std::wstring& filename)
+{
+	DDS_ALPHA_MODE alpha{};
+	ID3D11ShaderResourceView* texture{ nullptr };
+	if (CreateWICTextureFromFile(&d3d.GetDevice(), filename.c_str(), nullptr, &texture, 0U))
+	{
+		WDBOUT(L"Failed to load " << filename << '\n');
+		assert(false);
+	}
+
+	return texture;
+}
