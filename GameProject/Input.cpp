@@ -15,12 +15,15 @@ void Input::Initialise()
 void Input::Update()
 {
 	auto kb = m_keyboard->GetState();
+	m_keyboardTracker.Update(kb);
+
 	if (kb.Escape)
 	{
 		PostQuitMessage(0);
 
 	}
 	auto mouse = m_mouse->GetState();
+	m_mouseTracker.Update(mouse);
 }
 
 void Input::HandleInput(UINT message, WPARAM wParam, LPARAM lParam)

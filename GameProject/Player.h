@@ -1,8 +1,7 @@
 #pragma once
 #include "Unit.h"
 #include "D3D.h"
-#include "Keyboard.h"
-#include "Mouse.h"
+#include "Input.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -23,7 +22,7 @@ private:
 	Vector2 GetMovementInput(const Keyboard::State& keyboard);
 	/// <returns>Absolute mouse coordinates</returns>
 	Vector2 GetRotationInput(const Mouse::State& mouse);
-	void HandleInput(const Keyboard::State& keyboard, const Mouse::State& mouse);
+	void HandleInput(const Input& input);
 	/// <returns>New muzzle position after rotation</returns>
 	Vector2 CalculateMuzzlePosition() const;
 };

@@ -13,19 +13,18 @@ Player::Player(ID3D11ShaderResourceView* texture) : Unit(texture)
 
 void Player::Update(const float& deltaTime, MyD3D& d3d)
 {
-	auto keyboard = Input::Get().GetKeyboardState();
+	Input& input = Input::Get();
 
-	Vector2 direction = GetMovementInput(keyboard);
+	Vector2 direction = GetMovementInput(input.GetKeyboardState());
 
 	m_position += direction * m_speed * deltaTime;
 
-	auto mouse = Input::Get().GetMouseState();
-	Vector2 playerToMouse = GetRotationInput(mouse) - m_position;
+	Vector2 playerToMouse = GetRotationInput(input.GetMouseState()) - m_position;
 	m_rotation = atan2(playerToMouse.y, playerToMouse.x);
 
 	m_muzzlePosition = CalculateMuzzlePosition();
 
-	HandleInput(keyboard, mouse);
+	HandleInput(input);
 }
 
 Vector2 Player::GetMovementInput(const Keyboard::State& keyboard)
@@ -58,11 +57,11 @@ Vector2 Player::GetRotationInput(const Mouse::State& mouse)
 	return Vector2(static_cast<float>(mouse.x), static_cast<float>(mouse.y));
 }
 
-void Player::HandleInput(const Keyboard::State& keyboard, const Mouse::State& mouse)
+void Player::HandleInput(const Input& input)
 {
-	if (mouse.leftButton)
+	if (input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::PRESSED)
 	{
-		WDBOUT("Fire");		// Currently calls every frame mouse is held down, should be changed to only call once per click
+		WDBOUT("Fire");
 	}
 }
 

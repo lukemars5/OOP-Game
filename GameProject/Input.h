@@ -3,6 +3,8 @@
 #include <Mouse.h>
 #include <Keyboard.h>
 
+using namespace DirectX;
+
 class Input
 {
 public:
@@ -18,12 +20,16 @@ public:
 	void Initialise();
 	void Update();
 	void HandleInput(UINT message, WPARAM wParam, LPARAM lParam);
-	DirectX::Keyboard::State GetKeyboardState() const { return m_keyboard->GetState(); }
-	DirectX::Mouse::State GetMouseState() const { return m_mouse->GetState(); }
+	Keyboard::State GetKeyboardState() const { return m_keyboard->GetState(); }
+	Keyboard::KeyboardStateTracker GetKeyboardTracker() const { return m_keyboardTracker; }
+	Mouse::State GetMouseState() const { return m_mouse->GetState(); }
+	Mouse::ButtonStateTracker GetMouseTracker() const { return m_mouseTracker; }
 
 private:
 	Input() = default;
 
-	std::unique_ptr<DirectX::Keyboard> m_keyboard;
-	std::unique_ptr<DirectX::Mouse> m_mouse;
+	std::unique_ptr<Keyboard> m_keyboard;
+	Keyboard::KeyboardStateTracker m_keyboardTracker;
+	std::unique_ptr<Mouse> m_mouse;
+	Mouse::ButtonStateTracker m_mouseTracker;
 };
