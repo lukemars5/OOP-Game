@@ -19,6 +19,7 @@ protected:
 	float m_speed{ 200.0f };
 	float m_rotation{ 0.0f };	// In radians
 	Vector2 m_position{};
+	Vector2 m_scale{ 1.0f, 1.0f };
 	ID3D11ShaderResourceView* m_texture{ nullptr };
 
 private:

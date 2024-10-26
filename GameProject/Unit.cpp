@@ -17,5 +17,5 @@ Unit::Unit(ID3D11ShaderResourceView* texture) : m_texture(texture)
 
 void Unit::Render(MyD3D& d3d, SpriteBatch* spriteBatch)
 {
-	spriteBatch->Draw(m_texture, m_position, nullptr, Colors::White, m_rotation, m_origin);
+	spriteBatch->Draw(m_texture, m_position, nullptr, Colors::White, m_rotation, m_origin, m_scale);
 }
