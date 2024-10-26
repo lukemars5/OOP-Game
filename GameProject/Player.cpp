@@ -17,7 +17,7 @@ Player::Player(ID3D11ShaderResourceView* texture) : m_texture(texture)
 	m_origin = m_bounds / 2;
 }
 
-void Player::Update(float deltaTime, MyD3D& d3d)
+void Player::Update(const float& deltaTime, MyD3D& d3d)
 {
 	Vector2 input = GetMovementInput();
 
@@ -25,6 +25,8 @@ void Player::Update(float deltaTime, MyD3D& d3d)
 
 	Vector2 playerToMouse = GetRotationInput() - m_position;
 	m_rotation = atan2(playerToMouse.y, playerToMouse.x);
+
+	m_muzzlePosition = CalculateMuzzlePosition();
 }
 
 void Player::Render(MyD3D& d3d, SpriteBatch* spriteBatch)
@@ -63,4 +65,17 @@ Vector2 Player::GetRotationInput()
 {
 	auto mouse = Input::Get().GetMouseState();
 	return Vector2(static_cast<float>(mouse.x), static_cast<float>(mouse.y));
+}
+
+Vector2 Player::CalculateMuzzlePosition() const
+{
+	float cosRotation = cos(m_rotation);
+	float sinRotation = sin(m_rotation);
+
+	Vector2 rotatedMuzzleOffset(
+		MUZZLE_OFFSET.x * cosRotation - MUZZLE_OFFSET.y * sinRotation,
+		MUZZLE_OFFSET.x * sinRotation + MUZZLE_OFFSET.y * cosRotation
+	);
+
+	return rotatedMuzzleOffset;
 }

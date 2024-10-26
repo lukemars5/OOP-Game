@@ -41,7 +41,7 @@ void Game::Start()
 	}
 }
 
-void Game::Update(float deltaTime)
+void Game::Update(const float& deltaTime)
 {
 	Input::Get().Update();
 
