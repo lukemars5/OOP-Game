@@ -179,14 +179,17 @@ bool WinUtil::BeginLoop(bool& canUpdateRender)
 	MSG msg = { 0 };
 	canUpdateRender = false;
 
-	// If there are Window messages then process them.
-	if (PeekMessage(&msg, 0, 0, 0, PM_REMOVE))
+	// If there are Window messages then process all of them.
+	// A single if loop won't process all of the messages and
+	// will "cancel" any other messages that are waiting.
+	while (PeekMessage(&msg, 0, 0, 0, PM_REMOVE))
 	{
 		TranslateMessage(&msg);
 		DispatchMessage(&msg);
 		if (msg.message == WM_QUIT)
+		{
 			return false;
-		return true;
+		}
 	}
 
 	if (!mWinData.appPaused)

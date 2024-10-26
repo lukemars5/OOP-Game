@@ -3,6 +3,7 @@
 #include "D3DUtil.h"
 #include "DDSTextureLoader.h"
 #include "WICTextureLoader.h"
+#include "Input.h"
 
 Game::Game(MyD3D& d3d) : m_d3d(d3d)
 {
@@ -13,6 +14,8 @@ Game::Game(MyD3D& d3d) : m_d3d(d3d)
 
 	m_player = new Player(LoadWICTexture(d3d, L"../bin/textures/player.png"));
 	assert(m_player);
+
+	Input::Get().Initialise();
 }
 
 Game::~Game()
@@ -40,6 +43,8 @@ void Game::Start()
 
 void Game::Update(float deltaTime)
 {
+	Input::Get().Update();
+
 	m_player->Update(deltaTime, m_d3d);
 }
 

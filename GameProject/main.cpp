@@ -1,4 +1,5 @@
 #include "Game.h"
+#include "Input.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -14,20 +15,7 @@ void OnResize(int screenWidth, int screenHeight, MyD3D& d3d)
 //messages come from windows all the time, should we respond to any specific ones?
 LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
-	//do something game specific here
-	switch (msg)
-	{
-		// Respond to a keyboard event.
-	case WM_CHAR:
-		switch (wParam)
-		{
-		case 27: // Escape key ASCII
-		case 'q':
-		case 'Q':
-			PostQuitMessage(0);
-			return 0;
-		}
-	}
+	Input::Get().HandleInput(msg, wParam, lParam);
 
 	//default message handling (resize window, full screen, etc)
 	return WinUtil::Get().DefaultMssgHandler(hwnd, msg, wParam, lParam);
