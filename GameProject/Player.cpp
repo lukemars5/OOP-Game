@@ -4,10 +4,11 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-Player::Player(ID3D11ShaderResourceView* texture) : Unit(texture)
+Player::Player(MyD3D& d3d, ID3D11ShaderResourceView* texture) : Unit(texture)
 {
 	m_speed = 100.0f;
 	m_scale = Vector2(0.375f, 0.375f);
+	m_gun.SetTexture(Utilities::LoadTexture(d3d, L"../bin/textures/muzzle_flash.dds"));
 }
 
 void Player::Update(const float& deltaTime, MyD3D& d3d)
@@ -26,6 +27,12 @@ void Player::Update(const float& deltaTime, MyD3D& d3d)
 	HandleInput(input);
 
 	m_gun.Update(deltaTime);
+}
+
+void Player::Render(MyD3D& d3d, SpriteBatch* spriteBatch)
+{
+	Unit::Render(d3d, spriteBatch);
+	m_gun.Render(spriteBatch, m_position + m_muzzlePosition * m_scale, m_rotation);
 }
 
 Vector2 Player::GetMovementInput(const Keyboard::State& keyboard)

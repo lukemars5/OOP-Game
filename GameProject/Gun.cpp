@@ -1,6 +1,16 @@
 #include "Gun.h"
 #include "D3DUtil.h"
 
+using namespace DirectX::SimpleMath;
+
+void Gun::SetTexture(ID3D11ShaderResourceView* texture)
+{
+	m_muzzleFlashTexture = texture;
+	m_bounds = Utilities::GetTextureBounds(texture);
+
+	m_origin = Vector2(m_bounds.x / 2.0f, m_bounds.y);
+}
+
 void Gun::Update(const float& deltaTime)
 {
 	if (m_fireTimer > 0.0f)
@@ -23,6 +33,25 @@ void Gun::Update(const float& deltaTime)
 			m_reloadTimer = 0.0f;
 		}
 	}
+
+	if (m_muzzleFlashTimer >= 0.0f)
+	{
+		m_muzzleFlashTimer -= deltaTime;
+
+		if (m_muzzleFlashTimer <= 0.0f)
+		{
+			m_showMuzzleFlash = false;
+			m_muzzleFlashTimer = 0.0f;
+		}
+	}
+}
+
+void Gun::Render(SpriteBatch* spriteBatch, Vector2 muzzlePosition, float rotation)
+{
+	if (m_showMuzzleFlash)
+	{
+		spriteBatch->Draw(m_muzzleFlashTexture, muzzlePosition, nullptr, Colors::White, rotation + 1.5708f, m_origin, m_scale);
+	}
 }
 
 void Gun::Fire()
@@ -32,6 +61,10 @@ void Gun::Fire()
 		m_currentAmmo--;
 		m_fireTimer = ACTUAL_FIRE_RATE;
 		m_canFire = false;
+
+		m_showMuzzleFlash = true;
+		m_muzzleFlashTimer = MUZZLE_FLASH_TIME;
+
 		WDBOUT("Ammo: " << m_currentAmmo << "/" << MAGAZINE_SIZE);
 	}
 }

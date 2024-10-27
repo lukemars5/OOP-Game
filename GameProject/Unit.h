@@ -13,7 +13,7 @@ public:
 	~Unit() = default;
 
 	virtual void Update(const float& deltaTime, MyD3D& d3d) = 0;
-	void Render(MyD3D& d3d, SpriteBatch* spriteBatch);
+	virtual void Render(MyD3D& d3d, SpriteBatch* spriteBatch);
 
 protected:
 	float m_speed{ 200.0f };

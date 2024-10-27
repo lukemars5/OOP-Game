@@ -4,6 +4,7 @@
 #include "DDSTextureLoader.h"
 #include "WICTextureLoader.h"
 #include "Input.h"
+#include "Utilities.h"
 
 Game::Game(MyD3D& d3d) : m_d3d(d3d)
 {
@@ -12,7 +13,7 @@ Game::Game(MyD3D& d3d) : m_d3d(d3d)
 	m_spriteBatch = new SpriteBatch(&d3d.GetDeviceCtx());
 	assert(m_spriteBatch);
 
-	m_player = new Player(LoadWICTexture(d3d, L"../bin/textures/player.png"));
+	m_player = new Player(d3d, Utilities::LoadWICTexture(d3d, L"../bin/textures/player.png"));
 	assert(m_player);
 
 	Input::Get().Initialise();
@@ -57,30 +58,4 @@ void Game::Render(float deltaTime)
 
 	m_spriteBatch->End();
 	m_d3d.EndRender();
-}
-
-ID3D11ShaderResourceView* Game::LoadTexture(MyD3D& d3d, const std::wstring& filename)
-{
-	DDS_ALPHA_MODE alpha{};
-	ID3D11ShaderResourceView* texture{ nullptr };
-	if (CreateDDSTextureFromFile(&d3d.GetDevice(), filename.c_str(), nullptr, &texture, 0U, &alpha) != S_OK)
-	{
-		WDBOUT(L"Failed to load " << filename << '\n');
-		assert(false);
-	}
-
-	return texture;
-}
-
-ID3D11ShaderResourceView* Game::LoadWICTexture(MyD3D& d3d, const std::wstring& filename)
-{
-	DDS_ALPHA_MODE alpha{};
-	ID3D11ShaderResourceView* texture{ nullptr };
-	if (CreateWICTextureFromFile(&d3d.GetDevice(), filename.c_str(), nullptr, &texture, 0U))
-	{
-		WDBOUT(L"Failed to load " << filename << '\n');
-		assert(false);
-	}
-
-	return texture;
 }

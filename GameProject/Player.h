@@ -3,6 +3,7 @@
 #include "D3D.h"
 #include "Input.h"
 #include "Gun.h"
+#include "Utilities.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -11,9 +12,10 @@ class Player : public Unit
 {
 public:
 	Player() = delete;
-	Player(ID3D11ShaderResourceView* texture);
+	Player(MyD3D& d3d, ID3D11ShaderResourceView* texture);
 
 	virtual void Update(const float& deltaTime, MyD3D& d3d) override;
+	void Render(MyD3D& d3d, SpriteBatch* spriteBatch) override;
 
 private:
 	const Vector2 MUZZLE_OFFSET{ 119, 56 };		// From origin

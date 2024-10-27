@@ -16,8 +16,6 @@ public:
 	void Start();
 	void Update(const float& deltaTime);
 	void Render(float deltaTime);
-	ID3D11ShaderResourceView* LoadTexture(MyD3D& d3d, const std::wstring& filename);
-	ID3D11ShaderResourceView* LoadWICTexture(MyD3D& d3d, const std::wstring& filename);
 
 private:
 	WinUtil& m_winUtil{ WinUtil::Get() };
