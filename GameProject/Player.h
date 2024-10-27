@@ -18,7 +18,7 @@ public:
 	void Render(MyD3D& d3d, SpriteBatch* spriteBatch) override;
 
 private:
-	const Vector2 MUZZLE_OFFSET{ 119, 56 };		// From origin
+	const Vector2 MUZZLE_OFFSET{ 100, 55 };		// From origin
 
 	Vector2 m_muzzlePosition{};
 	Gun m_gun{};
