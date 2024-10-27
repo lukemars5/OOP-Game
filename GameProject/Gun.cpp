@@ -1,0 +1,65 @@
+#include "Gun.h"
+#include "D3DUtil.h"
+
+void Gun::Update(const float& deltaTime)
+{
+	if (m_fireTimer > 0.0f)
+	{
+		m_fireTimer -= deltaTime;
+
+		if (m_fireTimer <= 0.0f)
+		{
+			m_canFire = true;
+			m_fireTimer = 0.0f;
+		}
+	}
+
+	if (m_isReloading)
+	{
+		m_reloadTimer -= deltaTime;
+		if (m_reloadTimer <= 0.0f)
+		{
+			FinishReload();
+			m_reloadTimer = 0.0f;
+		}
+	}
+}
+
+void Gun::Fire()
+{
+	if (m_currentAmmo > 0 && m_fireTimer <= 0.0f)
+	{
+		m_currentAmmo--;
+		m_fireTimer = ACTUAL_FIRE_RATE;
+		m_canFire = false;
+		WDBOUT("Ammo: " << m_currentAmmo << "/" << MAGAZINE_SIZE);
+	}
+}
+
+void Gun::Reload()
+{
+	if (m_currentAmmo < MAGAZINE_SIZE)
+	{
+		WDBOUT("Reloading...");
+		m_reloadTimer = m_reloadTime;
+		m_isReloading = true;
+		m_canFire = false;
+	}
+}
+
+void Gun::FinishReload()
+{
+	if (m_currentAmmo > 0)
+	{
+		m_currentAmmo = MAGAZINE_SIZE + 1;	// Bullet in chamber for realism
+		WDBOUT("Ammo: " << m_currentAmmo - 1 << "+1/" << MAGAZINE_SIZE);
+	}
+	else
+	{
+		m_currentAmmo = MAGAZINE_SIZE;
+		WDBOUT("Ammo: " << m_currentAmmo << "/" << MAGAZINE_SIZE);
+	}
+
+	m_isReloading = false;
+	m_canFire = true;
+}

@@ -1,6 +1,5 @@
 #include "Player.h"
 #include "Input.h"
-#include "D3DUtil.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -26,26 +25,7 @@ void Player::Update(const float& deltaTime, MyD3D& d3d)
 
 	HandleInput(input);
 
-	if (m_fireTimer > 0.0f)
-	{
-		m_fireTimer -= deltaTime;
-
-		if (m_fireTimer <= 0.0f)
-		{
-			m_canFire = true;
-			m_fireTimer = 0.0f;
-		}
-	}
-
-	if (m_isReloading)
-	{
-		m_reloadTimer -= deltaTime;
-		if (m_reloadTimer <= 0.0f)
-		{
-			FinishReload();
-			m_reloadTimer = 0.0f;
-		}
-	}
+	m_gun.Update(deltaTime);
 }
 
 Vector2 Player::GetMovementInput(const Keyboard::State& keyboard)
@@ -80,53 +60,15 @@ Vector2 Player::GetRotationInput(const Mouse::State& mouse)
 
 void Player::HandleInput(const Input& input)
 {
-	if (input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::PRESSED && m_canFire)
+	if (input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::PRESSED && m_gun.CanFire())
 	{
-		Fire();
+		m_gun.Fire();
 	}
 
-	if (input.GetKeyboardTracker().pressed.R && !m_isReloading)
+	if (input.GetKeyboardTracker().pressed.R && !m_gun.IsReloading())
 	{
-		Reload();
+		m_gun.Reload();
 	}
-}
-void Player::Fire()
-{
-	if (m_currentAmmo > 0 && m_fireTimer <= 0.0f)
-	{
-		m_currentAmmo--;
-		m_fireTimer = ACTUAL_FIRE_RATE;
-		m_canFire = false;
-		WDBOUT("Ammo: " << m_currentAmmo << "/" << MAGAZINE_SIZE);
-	}
-}
-
-void Player::Reload()
-{
-	if (m_currentAmmo < MAGAZINE_SIZE)
-	{
-		WDBOUT("Reloading...");
-		m_reloadTimer = m_reloadTime;
-		m_isReloading = true;
-		m_canFire = false;
-	}
-}
-
-void Player::FinishReload()
-{
-	if (m_currentAmmo > 0)
-	{
-		m_currentAmmo = MAGAZINE_SIZE + 1;	// Bullet in chamber for realism
-		WDBOUT("Ammo: " << m_currentAmmo - 1 << "+1/" << MAGAZINE_SIZE);
-	}
-	else
-	{
-		m_currentAmmo = MAGAZINE_SIZE;
-		WDBOUT("Ammo: " << m_currentAmmo << "/" << MAGAZINE_SIZE);
-	}
-
-	m_isReloading = false;
-	m_canFire = true;
 }
 
 Vector2 Player::CalculateMuzzlePosition() const
