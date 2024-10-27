@@ -82,7 +82,7 @@ ID3D11ShaderResourceView* TextureManager::LoadWICTexture(MyD3D& d3d, const std::
 {
 	DDS_ALPHA_MODE alpha{};
 	ID3D11ShaderResourceView* texture{ nullptr };
-	if (CreateWICTextureFromFile(&d3d.GetDevice(), filename.c_str(), nullptr, &texture, 0U))
+	if (CreateWICTextureFromFile(&d3d.GetDevice(), filename.c_str(), nullptr, &texture))
 	{
 		WDBOUT(L"Failed to load " << filename << '\n');
 		assert(false);
