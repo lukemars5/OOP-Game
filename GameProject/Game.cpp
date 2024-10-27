@@ -1,10 +1,7 @@
 #include <cassert>
 #include "Game.h"
-#include "D3DUtil.h"
-#include "DDSTextureLoader.h"
-#include "WICTextureLoader.h"
 #include "Input.h"
-#include "Utilities.h"
+#include "TextureManager.h"
 
 Game::Game(MyD3D& d3d) : m_d3d(d3d)
 {
@@ -13,7 +10,7 @@ Game::Game(MyD3D& d3d) : m_d3d(d3d)
 	m_spriteBatch = new SpriteBatch(&d3d.GetDeviceCtx());
 	assert(m_spriteBatch);
 
-	m_player = new Player(d3d, Utilities::LoadWICTexture(d3d, L"../bin/textures/player.png"));
+	m_player = new Player(d3d, TextureManager::Get().GetTexture(L"player.png"));
 	assert(m_player);
 
 	Input::Get().Initialise();

@@ -18,29 +18,3 @@ Vector2 Utilities::GetTextureBounds(ID3D11ShaderResourceView* texture)
 
 	return Vector2(desc.Width, desc.Height);
 }
-
-ID3D11ShaderResourceView* Utilities::LoadTexture(MyD3D& d3d, const std::wstring& filename)
-{
-	DDS_ALPHA_MODE alpha{};
-	ID3D11ShaderResourceView* texture{ nullptr };
-	if (CreateDDSTextureFromFile(&d3d.GetDevice(), filename.c_str(), nullptr, &texture, 0U, &alpha) != S_OK)
-	{
-		WDBOUT(L"Failed to load " << filename << '\n');
-		assert(false);
-	}
-
-	return texture;
-}
-
-ID3D11ShaderResourceView* Utilities::LoadWICTexture(MyD3D& d3d, const std::wstring& filename)
-{
-	DDS_ALPHA_MODE alpha{};
-	ID3D11ShaderResourceView* texture{ nullptr };
-	if (CreateWICTextureFromFile(&d3d.GetDevice(), filename.c_str(), nullptr, &texture, 0U))
-	{
-		WDBOUT(L"Failed to load " << filename << '\n');
-		assert(false);
-	}
-
-	return texture;
-}

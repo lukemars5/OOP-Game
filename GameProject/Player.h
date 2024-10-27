@@ -3,7 +3,6 @@
 #include "D3D.h"
 #include "Input.h"
 #include "Gun.h"
-#include "Utilities.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;

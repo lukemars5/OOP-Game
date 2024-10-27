@@ -1,5 +1,6 @@
 #include "Player.h"
 #include "Input.h"
+#include "TextureManager.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -8,7 +9,7 @@ Player::Player(MyD3D& d3d, ID3D11ShaderResourceView* texture) : Unit(texture)
 {
 	m_speed = 100.0f;
 	m_scale = Vector2(0.375f, 0.375f);
-	m_gun.SetTexture(Utilities::LoadTexture(d3d, L"../bin/textures/muzzle_flash.dds"));
+	m_gun.SetTexture(TextureManager::Get().GetTexture(L"muzzle_flash.dds"));
 }
 
 void Player::Update(const float& deltaTime, MyD3D& d3d)
