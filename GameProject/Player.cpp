@@ -27,13 +27,13 @@ void Player::Update(const float& deltaTime, MyD3D& d3d)
 
 	HandleInput(input);
 
-	m_gun.Update(deltaTime);
+	m_gun.Update(deltaTime, m_position + m_muzzlePosition * m_scale, m_rotation);
 }
 
 void Player::Render(MyD3D& d3d, SpriteBatch* spriteBatch)
 {
 	Unit::Render(d3d, spriteBatch);
-	m_gun.Render(spriteBatch, m_position + m_muzzlePosition * m_scale, m_rotation);
+	m_gun.Render(spriteBatch);
 }
 
 Vector2 Player::GetMovementInput(const Keyboard::State& keyboard)

@@ -10,8 +10,8 @@ class Gun
 {
 public:
 	void SetTexture(ID3D11ShaderResourceView* texture);
-	void Update(const float& deltaTime);
-	void Render(SpriteBatch* spriteBatch, Vector2 muzzlePosition, float rotation);
+	void Update(const float& deltaTime, const Vector2& position, const float& rotation);
+	void Render(SpriteBatch* spriteBatch);
 	void Fire();
 	void Reload();
 	void FinishReload();
@@ -37,6 +37,8 @@ private:
 	const float MUZZLE_FLASH_TIME{ 0.1f };
 	float m_muzzleFlashTimer{ 0.0f };
 	bool m_showMuzzleFlash{ false };
+	float m_muzzleRotation{};
+	Vector2 m_muzzlePosition{};
 	Vector2 m_scale{ 0.2f, 0.2f };
 	Vector2 m_origin{};
 	Vector2 m_bounds{};

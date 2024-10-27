@@ -1,5 +1,6 @@
 #include "Gun.h"
 #include "D3DUtil.h"
+#include "TextureManager.h"
 
 using namespace DirectX::SimpleMath;
 
@@ -11,8 +12,11 @@ void Gun::SetTexture(ID3D11ShaderResourceView* texture)
 	m_origin = Vector2(m_bounds.x / 2.0f, m_bounds.y);
 }
 
-void Gun::Update(const float& deltaTime)
+void Gun::Update(const float& deltaTime, const Vector2& position, const float& rotation)
 {
+	m_muzzlePosition = position;
+	m_muzzleRotation = rotation;
+
 	if (m_fireTimer > 0.0f)
 	{
 		m_fireTimer -= deltaTime;
@@ -30,7 +34,6 @@ void Gun::Update(const float& deltaTime)
 		if (m_reloadTimer <= 0.0f)
 		{
 			FinishReload();
-			m_reloadTimer = 0.0f;
 		}
 	}
 
@@ -46,11 +49,11 @@ void Gun::Update(const float& deltaTime)
 	}
 }
 
-void Gun::Render(SpriteBatch* spriteBatch, Vector2 muzzlePosition, float rotation)
+void Gun::Render(SpriteBatch* spriteBatch)
 {
 	if (m_showMuzzleFlash)
 	{
-		spriteBatch->Draw(m_muzzleFlashTexture, muzzlePosition, nullptr, Colors::White, rotation + 1.5708f, m_origin, m_scale);
+		spriteBatch->Draw(m_muzzleFlashTexture, m_muzzlePosition, nullptr, Colors::White, m_muzzleRotation + 1.5708f, m_origin, m_scale);
 	}
 }
 
@@ -82,6 +85,8 @@ void Gun::Reload()
 
 void Gun::FinishReload()
 {
+	m_reloadTimer = 0.0f;
+
 	if (m_currentAmmo > 0)
 	{
 		m_currentAmmo = MAGAZINE_SIZE + 1;	// Bullet in chamber for realism
