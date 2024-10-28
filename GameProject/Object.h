@@ -16,6 +16,8 @@ public:
 	virtual void Render(SpriteBatch* spriteBatch);
 
 	void SetActive(const bool& isActive) { m_isActive = isActive; }
+	float GetRotation() const { return m_rotation; }
+	Vector2 GetPosition() const { return m_position; }
 
 protected:
 	bool m_isActive{};

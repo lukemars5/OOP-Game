@@ -15,7 +15,7 @@ public:
 	
 	void Initialise(Gun& gun);
 	virtual void Update(const float& deltaTime) override;
-	void Render(SpriteBatch* spriteBatch) override;
+	void Render(SpriteBatch* spriteBatch);
 
 private:
 	const Vector2 MUZZLE_OFFSET{ 100, 55 };		// From origin

@@ -18,4 +18,5 @@ public:
 
 protected:
 	float m_speed{ 200.0f };
+	Vector2 m_direction{};
 };

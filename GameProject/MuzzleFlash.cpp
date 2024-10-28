@@ -29,7 +29,7 @@ void MuzzleFlash::Render(SpriteBatch* spriteBatch)
 	}
 }
 
-void MuzzleFlash::SetPosition(const Vector2& position, const float& rotation)
+void MuzzleFlash::SetTransform(const Vector2& position, const float& rotation)
 {
 	m_position = position;
 	m_rotation = rotation;

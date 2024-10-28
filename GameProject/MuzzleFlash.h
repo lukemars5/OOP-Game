@@ -11,7 +11,7 @@ public:
 	virtual void Update(const float& deltaTime) override;
 	virtual void Render(SpriteBatch* spriteBatch) override;
 
-	void SetPosition(const Vector2& position, const float& rotation);
+	void SetTransform(const Vector2& position, const float& rotation);
 	void StartFlash();
 
 private:

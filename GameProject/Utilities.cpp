@@ -1,7 +1,4 @@
 #include "Utilities.h"
-#include <DDSTextureLoader.h>
-#include "D3DUtil.h"
-#include <WICTextureLoader.h>
 
 Vector2 Utilities::GetTextureBounds(ID3D11ShaderResourceView* texture)
 {
@@ -17,4 +14,14 @@ Vector2 Utilities::GetTextureBounds(ID3D11ShaderResourceView* texture)
 	resource->Release();
 
 	return Vector2(desc.Width, desc.Height);
+}
+
+Vector2 Utilities::AngleToVector2(const float& angle)
+{
+	return Vector2(std::cosf(angle), std::sinf(angle));
+}
+
+float Utilities::DegreesToRadians(const float& angle)
+{
+	return angle * PI / 180.0f;
 }

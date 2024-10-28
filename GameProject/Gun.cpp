@@ -1,12 +1,13 @@
 #include "Gun.h"
 #include "D3DUtil.h"
 #include "TextureManager.h"
+#include "Bullet.h" // Testing
 
 using namespace DirectX::SimpleMath;
 
 void Gun::Update(const float& deltaTime, const Vector2& position, const float& rotation)
 {
-	m_muzzleFlash.SetPosition(position, rotation);
+	m_muzzleFlash.SetTransform(position, rotation);
 
 	if (m_fireTimer > 0.0f)
 	{
@@ -38,6 +39,8 @@ void Gun::Fire()
 		m_canFire = false;
 
 		m_muzzleFlash.StartFlash();
+		Bullet* bullet = new Bullet(TextureManager::Get().GetTexture(L"muzzle_flash.dds"));	// Testing, move functionality to an object pool
+		bullet->SetTransform(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation());
 
 		WDBOUT("Ammo: " << m_currentAmmo << "/" << MAGAZINE_SIZE);
 	}

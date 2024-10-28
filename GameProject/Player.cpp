@@ -23,9 +23,9 @@ void Player::Update(const float& deltaTime)
 {
 	Input& input = Input::Get();
 
-	Vector2 direction = GetMovementInput(input.GetKeyboardState());
+	m_direction = GetMovementInput(input.GetKeyboardState());
 
-	m_position += direction * m_speed * deltaTime;
+	m_position += m_direction * m_speed * deltaTime;
 
 	Vector2 playerToMouse = GetRotationInput(input.GetMouseState()) - m_position;
 	m_rotation = atan2(playerToMouse.y, playerToMouse.x);

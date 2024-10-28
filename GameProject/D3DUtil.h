@@ -84,9 +84,6 @@ namespace Colours
 	const DirectX::SimpleMath::Vector4 Magenta = { 1.0f, 0.0f, 1.0f, 1.0f };
 }
 
-//pie is always welcome!
-const float PI = 3.1415926535f;
-
 //knowing the time always comes in handy
 float GetClock();
 void AddSecToClock(float sec);
