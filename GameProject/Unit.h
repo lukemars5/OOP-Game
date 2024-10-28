@@ -1,28 +1,23 @@
 #pragma once
 #include "D3D.h"
 #include "SpriteBatch.h"
+#include "Object.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-class Unit
+class Unit : public Object
 {
 public:
 	Unit() = delete;
-	Unit(ID3D11ShaderResourceView* texture);
+	Unit(ID3D11ShaderResourceView* texture) : Object(texture, true) {}
 	~Unit() = default;
 
 	virtual void Update(const float& deltaTime) = 0;
 	virtual void Render(SpriteBatch* spriteBatch);
 
+	void SetActive(const bool& isActive) { m_isActive = isActive; }
+
 protected:
 	float m_speed{ 200.0f };
-	float m_rotation{ 0.0f };	// In radians
-	Vector2 m_position{};
-	Vector2 m_scale{ 1.0f, 1.0f };
-	ID3D11ShaderResourceView* m_texture{ nullptr };
-
-private:
-	Vector2 m_origin{};
-	Vector2 m_bounds{};
 };

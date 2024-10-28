@@ -21,6 +21,7 @@ void Game::Initialise(MyD3D& d3d)
 	assert(m_spriteBatch);
 
 	m_player = new Player(TextureManager::Get().GetTexture(L"player.png"));
+	m_player->SetActive(true);
 	assert(m_player);
 
 	Input::Get().Initialise();
