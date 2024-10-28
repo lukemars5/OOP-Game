@@ -20,7 +20,7 @@ void Game::Initialise(MyD3D& d3d)
 	m_spriteBatch = new SpriteBatch(&d3d.GetDeviceCtx());
 	assert(m_spriteBatch);
 
-	m_player = new Player(d3d, TextureManager::Get().GetTexture(L"player.png"));
+	m_player = new Player(TextureManager::Get().GetTexture(L"player.png"));
 	assert(m_player);
 
 	Input::Get().Initialise();
@@ -45,7 +45,7 @@ void Game::Update(const float& deltaTime)
 {
 	Input::Get().Update();
 
-	m_player->Update(deltaTime, *m_d3d);
+	m_player->Update(deltaTime);
 }
 
 void Game::Render(float deltaTime)
@@ -53,7 +53,7 @@ void Game::Render(float deltaTime)
 	m_d3d->BeginRender(Vector4(0, 0, 0, 0));
 	m_spriteBatch->Begin();
 
-	m_player->Render(*m_d3d, m_spriteBatch);
+	m_player->Render(m_spriteBatch);
 
 	m_spriteBatch->End();
 	m_d3d->EndRender();

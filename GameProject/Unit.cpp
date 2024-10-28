@@ -15,7 +15,7 @@ Unit::Unit(ID3D11ShaderResourceView* texture) : m_texture(texture)
 	m_origin = m_bounds / 2;
 }
 
-void Unit::Render(MyD3D& d3d, SpriteBatch* spriteBatch)
+void Unit::Render(SpriteBatch* spriteBatch)
 {
 	spriteBatch->Draw(m_texture, m_position, nullptr, Colors::White, m_rotation, m_origin, m_scale);
 }

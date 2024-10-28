@@ -11,10 +11,10 @@ class Player : public Unit
 {
 public:
 	Player() = delete;
-	Player(MyD3D& d3d, ID3D11ShaderResourceView* texture);
+	Player(ID3D11ShaderResourceView* texture);
 
-	virtual void Update(const float& deltaTime, MyD3D& d3d) override;
-	void Render(MyD3D& d3d, SpriteBatch* spriteBatch) override;
+	virtual void Update(const float& deltaTime) override;
+	void Render(SpriteBatch* spriteBatch) override;
 
 private:
 	const Vector2 MUZZLE_OFFSET{ 100, 55 };		// From origin

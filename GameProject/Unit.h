@@ -12,8 +12,8 @@ public:
 	Unit(ID3D11ShaderResourceView* texture);
 	~Unit() = default;
 
-	virtual void Update(const float& deltaTime, MyD3D& d3d) = 0;
-	virtual void Render(MyD3D& d3d, SpriteBatch* spriteBatch);
+	virtual void Update(const float& deltaTime) = 0;
+	virtual void Render(SpriteBatch* spriteBatch);
 
 protected:
 	float m_speed{ 200.0f };
