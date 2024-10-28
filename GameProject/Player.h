@@ -11,7 +11,7 @@ class Player : public Unit
 {
 public:
 	Player() = delete;
-	Player(ID3D11ShaderResourceView* texture);
+	Player(ID3D11ShaderResourceView* texture, const bool& centreOrigin);
 
 	virtual void Update(const float& deltaTime) override;
 	void Render(SpriteBatch* spriteBatch) override;

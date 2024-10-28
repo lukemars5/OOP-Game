@@ -10,7 +10,7 @@ class Unit : public Object
 {
 public:
 	Unit() = delete;
-	Unit(ID3D11ShaderResourceView* texture) : Object(texture, true) {}
+	Unit(ID3D11ShaderResourceView* texture, const bool& centreOrigin) : Object(texture, centreOrigin) {}
 	~Unit() = default;
 
 	virtual void Update(const float& deltaTime) = 0;

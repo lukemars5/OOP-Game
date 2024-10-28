@@ -1,13 +1,15 @@
 #include "Player.h"
 #include "Input.h"
 #include "TextureManager.h"
+#include "WindowUtils.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-Player::Player(ID3D11ShaderResourceView* texture) : Unit(texture)
+Player::Player(ID3D11ShaderResourceView* texture, const bool& centreOrigin) : Unit(texture, centreOrigin)
 {
 	m_speed = 100.0f;
+	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2, (WinUtil::Get().GetData().clientHeight / 2));
 	m_scale = Vector2(0.375f, 0.375f);
 	m_gun.SetTexture(TextureManager::Get().GetTexture(L"muzzle_flash.dds"));
 }
