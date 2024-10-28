@@ -38,13 +38,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance, PSTR cmdLine, in
 		assert(false);
 	}
 
-	winUtil.SetD3D(d3d);
+	winUtil.Initialise(d3d);
 
+	// No need to cache any singletons because this code is only run once
 	TextureManager::Get().LoadTextures(d3d);
 	TextureManager::Get().ListTextures();
 
-	Game game{ d3d };
-	game.Start();
+	Game::Get().Initialise(d3d);
+	Game::Get().Start();
 
 #ifdef _DEBUG
 	d3d.ReleaseD3D(true);

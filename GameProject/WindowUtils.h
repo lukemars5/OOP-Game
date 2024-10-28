@@ -49,7 +49,7 @@ public:
 	//setup a window to render into
 	bool InitMainWindow(int width, int height, HINSTANCE hInstance, const std::string& appName, WNDPROC mssgHandler, bool centred=true);
 	//make the link between windows and D3D
-	void SetD3D(MyD3D& d3d) {
+	void Initialise(MyD3D& d3d) {
 		assert(mpMyD3D == nullptr);
 		mpMyD3D = &d3d;
 	}
