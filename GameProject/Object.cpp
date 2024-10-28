@@ -1,7 +1,8 @@
 #include "Object.h"
 #include "Utilities.h"
+#include "Game.h"
 
-Object::Object(ID3D11ShaderResourceView * texture, const bool& centreOrigin) : m_texture(texture)
+Object::Object(ID3D11ShaderResourceView* texture, const bool& centreOrigin) : m_texture(texture)
 {
 	m_bounds = Utilities::GetTextureBounds(m_texture);
 
@@ -13,6 +14,8 @@ Object::Object(ID3D11ShaderResourceView * texture, const bool& centreOrigin) : m
 	{
 		m_origin = Vector2::Zero;	// Default origin, but explicitly set to zero (top-left corner)
 	}
+
+	Game::Get().AddObject(this);
 }
 
 void Object::Render(SpriteBatch* spriteBatch)

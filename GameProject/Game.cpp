@@ -24,6 +24,8 @@ void Game::Initialise(MyD3D& d3d)
 	m_player->SetActive(true);
 	assert(m_player);
 
+	m_objects.reserve(50);
+
 	Input::Get().Initialise();
 }
 
@@ -46,7 +48,10 @@ void Game::Update(const float& deltaTime)
 {
 	Input::Get().Update();
 
-	m_player->Update(deltaTime);
+	for (auto& object : m_objects)
+	{
+		object->Update(deltaTime);
+	}
 }
 
 void Game::Render(float deltaTime)
@@ -54,7 +59,10 @@ void Game::Render(float deltaTime)
 	m_d3d->BeginRender(Vector4(0, 0, 0, 0));
 	m_spriteBatch->Begin();
 
-	m_player->Render(m_spriteBatch);
+	for (auto& object : m_objects)
+	{
+		object->Render(m_spriteBatch);
+	}
 
 	m_spriteBatch->End();
 	m_d3d->EndRender();

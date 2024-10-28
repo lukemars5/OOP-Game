@@ -15,6 +15,8 @@ public:
 	virtual void Update(const float& deltaTime) = 0;
 	virtual void Render(SpriteBatch* spriteBatch);
 
+	void SetActive(const bool& isActive) { m_isActive = isActive; }
+
 protected:
 	bool m_isActive{};
 	float m_rotation{ 0.0f };	// In radians

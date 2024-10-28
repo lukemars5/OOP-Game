@@ -1,7 +1,9 @@
 #pragma once
+#include <vector>
 #include "SpriteBatch.h"
 #include "WindowUtils.h"
 #include "Player.h"
+#include "Object.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -23,6 +25,7 @@ public:
 	void Start();
 	void Update(const float& deltaTime);
 	void Render(float deltaTime);
+	void AddObject(Object* object) { m_objects.emplace_back(object); }
 
 private:
 	Game() : m_d3d(nullptr) {}
@@ -35,4 +38,6 @@ private:
 
 	SpriteBatch* m_spriteBatch{ nullptr };
 	Player* m_player{ nullptr };
+
+	std::vector<Object*> m_objects;
 };
