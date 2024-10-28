@@ -12,7 +12,8 @@ class Player : public Unit
 public:
 	Player() = delete;
 	Player(ID3D11ShaderResourceView* texture, const bool& centreOrigin);
-
+	
+	void Initialise(Gun& gun);
 	virtual void Update(const float& deltaTime) override;
 	void Render(SpriteBatch* spriteBatch) override;
 
@@ -20,7 +21,7 @@ private:
 	const Vector2 MUZZLE_OFFSET{ 100, 55 };		// From origin
 
 	Vector2 m_muzzlePosition{};
-	Gun m_gun{};
+	Gun* m_gun{ nullptr };
 
 	/// <returns>WASD vector</returns>
 	Vector2 GetMovementInput(const Keyboard::State& keyboard);

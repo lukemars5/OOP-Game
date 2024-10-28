@@ -11,7 +11,12 @@ Player::Player(ID3D11ShaderResourceView* texture, const bool& centreOrigin) : Un
 	m_speed = 100.0f;
 	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2, (WinUtil::Get().GetData().clientHeight / 2));
 	m_scale = Vector2(0.375f, 0.375f);
-	m_gun.SetTexture(TextureManager::Get().GetTexture(L"muzzle_flash.dds"));
+}
+
+void Player::Initialise(Gun& gun)
+{
+	m_gun = &gun;
+	SetActive(true);
 }
 
 void Player::Update(const float& deltaTime)
@@ -29,13 +34,12 @@ void Player::Update(const float& deltaTime)
 
 	HandleInput(input);
 
-	m_gun.Update(deltaTime, m_position + m_muzzlePosition * m_scale, m_rotation);
+	m_gun->Update(deltaTime, m_position + m_muzzlePosition * m_scale, m_rotation);
 }
 
 void Player::Render(SpriteBatch* spriteBatch)
 {
 	Unit::Render(spriteBatch);
-	m_gun.Render(spriteBatch);
 }
 
 Vector2 Player::GetMovementInput(const Keyboard::State& keyboard)
@@ -70,14 +74,14 @@ Vector2 Player::GetRotationInput(const Mouse::State& mouse)
 
 void Player::HandleInput(const Input& input)
 {
-	if (input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::PRESSED && m_gun.CanFire())
+	if (input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::PRESSED && m_gun->CanFire())
 	{
-		m_gun.Fire();
+		m_gun->Fire();
 	}
 
-	if (input.GetKeyboardTracker().pressed.R && !m_gun.IsReloading())
+	if (input.GetKeyboardTracker().pressed.R && !m_gun->IsReloading())
 	{
-		m_gun.Reload();
+		m_gun->Reload();
 	}
 }
 

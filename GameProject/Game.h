@@ -4,6 +4,8 @@
 #include "WindowUtils.h"
 #include "Player.h"
 #include "Object.h"
+#include "MuzzleFlash.h"
+#include "Gun.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -37,6 +39,8 @@ private:
 	Vector2 m_currentScreenSize{};
 
 	SpriteBatch* m_spriteBatch{ nullptr };
+	MuzzleFlash* m_muzzleFlash{ nullptr };
+	Gun* m_gun{ nullptr };
 	Player* m_player{ nullptr };
 
 	std::vector<Object*> m_objects;

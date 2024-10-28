@@ -20,8 +20,12 @@ void Game::Initialise(MyD3D& d3d)
 	m_spriteBatch = new SpriteBatch(&d3d.GetDeviceCtx());
 	assert(m_spriteBatch);
 
+	m_muzzleFlash = new MuzzleFlash(TextureManager::Get().GetTexture(L"muzzle_flash.dds"));
+
+	m_gun = new Gun(*m_muzzleFlash);
+
 	m_player = new Player(TextureManager::Get().GetTexture(L"player.png"), true);
-	m_player->SetActive(true);
+	m_player->Initialise(*m_gun);
 	assert(m_player);
 
 	m_objects.reserve(50);
