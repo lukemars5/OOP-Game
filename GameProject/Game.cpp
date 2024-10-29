@@ -53,9 +53,9 @@ void Game::Update(float deltaTime)
 {
 	Input::Get().Update();
 
-	for (auto& object : m_objects)
+	for (int i = 0; i < m_objects.size(); i++)
 	{
-		object->Update(deltaTime);
+		m_objects[i]->Update(deltaTime);
 	}
 }
 
@@ -64,9 +64,9 @@ void Game::Render(float deltaTime)
 	m_d3d->BeginRender(Vector4(0, 0, 0, 0));
 	m_spriteBatch->Begin();
 
-	for (auto& object : m_objects)
+	for (int i = 0; i < m_objects.size(); i++)
 	{
-		object->Render(m_spriteBatch);
+		m_objects[i]->Render(m_spriteBatch);
 	}
 
 	m_spriteBatch->End();
