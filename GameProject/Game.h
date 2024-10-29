@@ -25,7 +25,7 @@ public:
 
 	void Initialise(MyD3D& d3d);
 	void Start();
-	void Update(const float& deltaTime);
+	void Update(float deltaTime);
 	void Render(float deltaTime);
 	void AddObject(Object* object) { m_objects.emplace_back(object); }
 

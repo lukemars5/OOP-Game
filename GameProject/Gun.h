@@ -12,7 +12,7 @@ class Gun
 public:
 	Gun(MuzzleFlash& muzzleFlash) : m_muzzleFlash(muzzleFlash) {}
 
-	void Update(const float& deltaTime, const Vector2& position, const float& rotation);
+	void Update(float deltaTime, const Vector2& position, float rotation);
 	void Fire();
 	void Reload();
 	void FinishReload();

@@ -10,10 +10,10 @@ class Unit : public Object
 {
 public:
 	Unit() = delete;
-	Unit(ID3D11ShaderResourceView* texture, const bool& centreOrigin) : Object(texture, centreOrigin) {}
+	Unit(ID3D11ShaderResourceView* texture, bool centreOrigin) : Object(texture, centreOrigin) {}
 	~Unit() = default;
 
-	virtual void Update(const float& deltaTime) = 0;
+	virtual void Update(float deltaTime) = 0;
 	virtual void Render(SpriteBatch* spriteBatch);
 
 protected:

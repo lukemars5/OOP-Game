@@ -8,10 +8,10 @@ public:
 	MuzzleFlash(ID3D11ShaderResourceView* texture);
 	~MuzzleFlash() = default;
 
-	virtual void Update(const float& deltaTime) override;
+	virtual void Update(float deltaTime) override;
 	virtual void Render(SpriteBatch* spriteBatch) override;
 
-	void SetTransform(const Vector2& position, const float& rotation);
+	void SetTransform(const Vector2& position, float rotation);
 	void StartFlash();
 
 private:

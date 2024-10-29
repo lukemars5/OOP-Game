@@ -6,7 +6,7 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-Player::Player(ID3D11ShaderResourceView* texture, const bool& centreOrigin) : Unit(texture, centreOrigin)
+Player::Player(ID3D11ShaderResourceView* texture, bool centreOrigin) : Unit(texture, centreOrigin)
 {
 	m_speed = 100.0f;
 	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2, (WinUtil::Get().GetData().clientHeight / 2));
@@ -19,7 +19,7 @@ void Player::Initialise(Gun& gun)
 	SetActive(true);
 }
 
-void Player::Update(const float& deltaTime)
+void Player::Update(float deltaTime)
 {
 	Input& input = Input::Get();
 

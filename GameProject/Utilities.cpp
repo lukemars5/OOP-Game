@@ -16,12 +16,12 @@ Vector2 Utilities::GetTextureBounds(ID3D11ShaderResourceView* texture)
 	return Vector2(desc.Width, desc.Height);
 }
 
-Vector2 Utilities::AngleToVector2(const float& angle)
+Vector2 Utilities::AngleToVector2(float angle)
 {
 	return Vector2(std::cosf(angle), std::sinf(angle));
 }
 
-float Utilities::DegreesToRadians(const float& angle)
+float Utilities::DegreesToRadians(float angle)
 {
 	return angle * PI / 180.0f;
 }

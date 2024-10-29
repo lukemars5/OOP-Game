@@ -11,10 +11,10 @@ class Player : public Unit
 {
 public:
 	Player() = delete;
-	Player(ID3D11ShaderResourceView* texture, const bool& centreOrigin);
+	Player(ID3D11ShaderResourceView* texture, bool centreOrigin);
 	
 	void Initialise(Gun& gun);
-	virtual void Update(const float& deltaTime) override;
+	virtual void Update(float deltaTime) override;
 	void Render(SpriteBatch* spriteBatch);
 
 private:

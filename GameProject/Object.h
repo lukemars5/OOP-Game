@@ -9,13 +9,13 @@ class Object
 {
 public:
 	Object() = delete;
-	Object(ID3D11ShaderResourceView* texture, const bool& centreOrigin);
+	Object(ID3D11ShaderResourceView* texture, bool centreOrigin);
 	~Object() = default;
 
-	virtual void Update(const float& deltaTime) = 0;
+	virtual void Update(float deltaTime) = 0;
 	virtual void Render(SpriteBatch* spriteBatch);
 
-	void SetActive(const bool& isActive) { m_isActive = isActive; }
+	void SetActive(bool isActive) { m_isActive = isActive; }
 	float GetRotation() const { return m_rotation; }
 	Vector2 GetPosition() const { return m_position; }
 

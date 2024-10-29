@@ -9,7 +9,7 @@ Bullet::Bullet(ID3D11ShaderResourceView* texture) : Unit(texture, false)
 	SetActive(true);
 }
 
-void Bullet::Update(const float& deltaTime)
+void Bullet::Update(float deltaTime)
 {
 	m_position += m_direction * m_speed * deltaTime;
 }
@@ -19,7 +19,7 @@ void Bullet::Render(SpriteBatch* spritebatch)
 	Unit::Render(spritebatch);
 }
 
-void Bullet::SetTransform(const Vector2& position, const float& rotation)
+void Bullet::SetTransform(const Vector2& position, float rotation)
 {
 	using namespace Utilities;
 

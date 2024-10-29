@@ -7,7 +7,7 @@ MuzzleFlash::MuzzleFlash(ID3D11ShaderResourceView* texture) : Object(texture, fa
 	SetActive(true);
 }
 
-void MuzzleFlash::Update(const float& deltaTime)
+void MuzzleFlash::Update(float deltaTime)
 {
 	if (m_isActive && m_muzzleFlashTimer >= 0.0f)
 	{
@@ -29,7 +29,7 @@ void MuzzleFlash::Render(SpriteBatch* spriteBatch)
 	}
 }
 
-void MuzzleFlash::SetTransform(const Vector2& position, const float& rotation)
+void MuzzleFlash::SetTransform(const Vector2& position, float rotation)
 {
 	m_position = position;
 	m_rotation = rotation;

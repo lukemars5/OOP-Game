@@ -13,8 +13,8 @@ public:
 	Bullet(ID3D11ShaderResourceView* texture);
 	~Bullet() = default;
 
-	virtual void Update(const float& deltaTime) override;
+	virtual void Update(float deltaTime) override;
 	void Render(SpriteBatch* spritebatch);
 
-	void SetTransform(const Vector2& position, const float& rotation);
+	void SetTransform(const Vector2& position, float rotation);
 };

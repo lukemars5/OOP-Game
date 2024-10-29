@@ -5,7 +5,7 @@
 
 using namespace DirectX::SimpleMath;
 
-void Gun::Update(const float& deltaTime, const Vector2& position, const float& rotation)
+void Gun::Update(float deltaTime, const Vector2& position, float rotation)
 {
 	m_muzzleFlash.SetTransform(position, rotation);
 
