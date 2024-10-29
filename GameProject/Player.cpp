@@ -2,6 +2,7 @@
 #include "Input.h"
 #include "TextureManager.h"
 #include "WindowUtils.h"
+#include "Game.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -31,6 +32,7 @@ void Player::Update(float deltaTime)
 	m_rotation = atan2(playerToMouse.y, playerToMouse.x);
 
 	m_muzzlePosition = CalculateMuzzlePosition();
+	Game::Get().SetCrosshairOffset(m_muzzlePosition * m_scale);
 
 	HandleInput(input);
 

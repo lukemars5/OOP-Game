@@ -14,6 +14,8 @@ Game::~Game()
 void Game::Initialise(MyD3D& d3d)
 {
 	m_d3d = &d3d;
+	Input::Get().Initialise();
+	m_objects.reserve(50);
 
 	m_currentScreenSize = Vector2(m_winUtil.GetData().clientWidth, m_winUtil.GetData().clientHeight);
 
@@ -28,9 +30,8 @@ void Game::Initialise(MyD3D& d3d)
 	m_player->Initialise(*m_gun);
 	assert(m_player);
 
-	m_objects.reserve(50);
-
-	Input::Get().Initialise();
+	m_crosshair = new Crosshair(TextureManager::Get().GetTexture(L"crosshair.png"), true);
+	assert(m_crosshair);
 }
 
 void Game::Start()
@@ -70,4 +71,9 @@ void Game::Render(float deltaTime)
 
 	m_spriteBatch->End();
 	m_d3d->EndRender();
+}
+
+void Game::SetCrosshairOffset(const Vector2& offset)
+{
+	m_crosshair->SetOffset(offset);
 }

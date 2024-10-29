@@ -6,6 +6,7 @@
 #include "Object.h"
 #include "MuzzleFlash.h"
 #include "Gun.h"
+#include "Crosshair.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -28,6 +29,7 @@ public:
 	void Update(float deltaTime);
 	void Render(float deltaTime);
 	void AddObject(Object* object) { m_objects.emplace_back(object); }
+	void SetCrosshairOffset(const Vector2& offset);
 
 private:
 	Game() : m_d3d(nullptr) {}
@@ -42,6 +44,7 @@ private:
 	MuzzleFlash* m_muzzleFlash{ nullptr };
 	Gun* m_gun{ nullptr };
 	Player* m_player{ nullptr };
+	Crosshair* m_crosshair{ nullptr };
 
 	std::vector<Object*> m_objects;
 };
