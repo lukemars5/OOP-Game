@@ -7,6 +7,7 @@
 #include "MuzzleFlash.h"
 #include "Gun.h"
 #include "Crosshair.h"
+#include "Pool.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -47,4 +48,5 @@ private:
 	Crosshair* m_crosshair{ nullptr };
 
 	std::vector<Object*> m_objects;
+	Pool<Bullet>* m_bulletPool{ nullptr };
 };

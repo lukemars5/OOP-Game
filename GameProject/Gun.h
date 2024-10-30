@@ -3,6 +3,8 @@
 #include "SimpleMath.h"
 #include "Utilities.h"
 #include "MuzzleFlash.h"
+#include "Pool.h"
+#include "Bullet.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -10,7 +12,7 @@ using namespace DirectX::SimpleMath;
 class Gun
 {
 public:
-	Gun(MuzzleFlash& muzzleFlash) : m_muzzleFlash(muzzleFlash) {}
+	Gun(MuzzleFlash& muzzleFlash, Pool<Bullet>& bulletPool) : m_muzzleFlash(muzzleFlash), m_bulletPool(bulletPool) {}
 
 	void Update(float deltaTime, const Vector2& position, float rotation);
 	void Fire();
@@ -22,6 +24,7 @@ public:
 
 private:
 	MuzzleFlash& m_muzzleFlash;
+	Pool<Bullet>& m_bulletPool;
 
 	// Weapon data
 	const int MAGAZINE_SIZE{ 17 };

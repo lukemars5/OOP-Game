@@ -12,11 +12,23 @@ Bullet::Bullet(ID3D11ShaderResourceView* texture) : Unit(texture, false)
 void Bullet::Update(float deltaTime)
 {
 	m_position += m_direction * m_speed * deltaTime;
+	m_timer += deltaTime;
+
+	if (m_timer >= m_lifetime)
+	{
+		SetActive(false);
+		m_timer = 0.0f;
+	}
 }
 
 void Bullet::Render(SpriteBatch* spritebatch)
 {
 	Unit::Render(spritebatch);
+}
+
+void Bullet::OnEnable()
+{
+	m_timer = 0.0f;
 }
 
 void Bullet::SetTransform(const Vector2& position, float rotation)
