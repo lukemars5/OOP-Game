@@ -7,8 +7,14 @@ Game::~Game()
 {
 	delete m_spriteBatch;
 	m_spriteBatch = nullptr;
-	delete m_player;
-	m_player = nullptr;
+	
+	for (int i = 0; i < m_objects.size(); i++)
+	{
+		delete m_objects[i];
+		m_objects[i] = nullptr;
+	}
+
+	m_objects.clear();
 }
 
 void Game::Initialise(MyD3D& d3d)
@@ -19,12 +25,17 @@ void Game::Initialise(MyD3D& d3d)
 
 	m_currentScreenSize = Vector2(m_winUtil.GetData().clientWidth, m_winUtil.GetData().clientHeight);
 
+	m_bulletPool = new Pool<Bullet>(50, TextureManager::Get().GetTexture(L"muzzle_flash.dds"));
+	assert(m_bulletPool);
+
 	m_spriteBatch = new SpriteBatch(&d3d.GetDeviceCtx());
 	assert(m_spriteBatch);
 
 	m_muzzleFlash = new MuzzleFlash(TextureManager::Get().GetTexture(L"muzzle_flash.dds"));
+	assert(m_muzzleFlash);
 
-	m_gun = new Gun(*m_muzzleFlash);
+	m_gun = new Gun(*m_muzzleFlash, *m_bulletPool);
+	assert(m_gun);
 
 	m_player = new Player(TextureManager::Get().GetTexture(L"player.png"), true);
 	m_player->Initialise(*m_gun);
