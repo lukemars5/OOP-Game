@@ -15,10 +15,11 @@ public:
 
 private:
 	std::vector<T*> m_pool;
+	ID3D11ShaderResourceView* m_texture{ nullptr };
 };
 
 template<typename T>
-inline Pool<T>::Pool(int initialSize, ID3D11ShaderResourceView* texture)
+inline Pool<T>::Pool(int initialSize, ID3D11ShaderResourceView* texture) : m_texture(texture)
 {
 	m_pool.reserve(initialSize);
 
@@ -43,8 +44,12 @@ inline Pool<T>::~Pool()
 template<typename T>
 inline T* Pool<T>::SpawnObject()
 {
-	for (T* object : m_pool)
+	T* object;
+
+	for (int i = 0; i < m_pool.size(); i++)
 	{
+		object = m_pool[i];
+
 		if (!object->IsActive())
 		{
 			object->SetActive(true);
@@ -52,10 +57,11 @@ inline T* Pool<T>::SpawnObject()
 		}
 	}
 
-	/*T* object = new T();
+	// Create a new object if none are available
+	object = new T(m_texture);
 	m_pool.emplace_back(object);
 	object->SetActive(true);
-	return object;*/
+	return object;
 }
 
 template<typename T>

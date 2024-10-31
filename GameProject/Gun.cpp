@@ -42,9 +42,6 @@ void Gun::Fire()
 		Bullet* bullet = m_bulletPool.SpawnObject();
 		bullet->SetTransform(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation());
 
-		//Bullet* bullet = new Bullet(TextureManager::Get().GetTexture(L"muzzle_flash.dds"));	// Testing, move functionality to an object pool
-		//bullet->SetTransform(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation());
-
 		WDBOUT("Ammo: " << m_currentAmmo << "/" << MAGAZINE_SIZE);
 	}
 }
