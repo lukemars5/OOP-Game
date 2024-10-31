@@ -48,7 +48,7 @@ void Gun::Fire()
 
 void Gun::Reload()
 {
-	if (m_currentAmmo < MAGAZINE_SIZE)
+	if (m_currentAmmo <= MAGAZINE_SIZE)
 	{
 		WDBOUT("Reloading...");
 		m_reloadTimer = m_reloadTime;
