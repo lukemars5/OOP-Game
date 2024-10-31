@@ -114,6 +114,7 @@
     <ClCompile Include="Utilities.cpp" />
     <ClCompile Include="MuzzleFlash.cpp" />
     <ClCompile Include="WindowUtils.cpp" />
+    <ClCompile Include="Zombie.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bullet.h" />
@@ -131,6 +132,7 @@
     <ClInclude Include="Utilities.h" />
     <ClInclude Include="MuzzleFlash.h" />
     <ClInclude Include="WindowUtils.h" />
+    <ClInclude Include="Zombie.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -8,6 +8,7 @@
 #include "Gun.h"
 #include "Crosshair.h"
 #include "Pool.h"
+#include "Zombie.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -31,6 +32,7 @@ public:
 	void Render(float deltaTime);
 	void AddObject(Object* object) { m_objects.emplace_back(object); }
 	void SetCrosshairOffset(const Vector2& offset);
+	Vector2 GetPlayerPosition() { return m_player->GetPosition(); }
 
 private:
 	Game() : m_d3d(nullptr) {}
@@ -46,6 +48,7 @@ private:
 	Gun* m_gun{ nullptr };
 	Player* m_player{ nullptr };
 	Crosshair* m_crosshair{ nullptr };
+	Zombie* m_zombie{ nullptr };
 
 	std::vector<Object*> m_objects;
 	Pool<Bullet>* m_bulletPool{ nullptr };

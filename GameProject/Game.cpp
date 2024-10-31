@@ -34,6 +34,9 @@ void Game::Initialise(MyD3D& d3d)
 	m_player->Initialise(*m_gun);
 	assert(m_player);
 
+	m_zombie = new Zombie(TextureManager::Get().GetTexture(L"zombie.png"), true);	// For testing, replace with pooling
+	assert(m_zombie);
+
 	m_crosshair = new Crosshair(TextureManager::Get().GetTexture(L"crosshair.png"), true);
 	assert(m_crosshair);
 }
