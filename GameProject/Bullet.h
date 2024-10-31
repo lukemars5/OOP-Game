@@ -20,6 +20,6 @@ public:
 	void SetTransform(const Vector2& position, float rotation);
 
 private:
-	const float m_lifetime{ 2.5f };
+	const float m_lifetime{ 1.5f };
 	float m_timer{ 0.0f };
 };

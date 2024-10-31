@@ -7,12 +7,6 @@ Game::~Game()
 {
 	delete m_spriteBatch;
 	m_spriteBatch = nullptr;
-	
-	for (int i = 0; i < m_objects.size(); i++)
-	{
-		delete m_objects[i];
-		m_objects[i] = nullptr;
-	}
 
 	m_objects.clear();
 }
@@ -21,11 +15,10 @@ void Game::Initialise(MyD3D& d3d)
 {
 	m_d3d = &d3d;
 	Input::Get().Initialise();
-	m_objects.reserve(50);
 
 	m_currentScreenSize = Vector2(m_winUtil.GetData().clientWidth, m_winUtil.GetData().clientHeight);
 
-	m_bulletPool = new Pool<Bullet>(50, TextureManager::Get().GetTexture(L"muzzle_flash.dds"));
+	m_bulletPool = new Pool<Bullet>(25, TextureManager::Get().GetTexture(L"muzzle_flash.dds"));
 	assert(m_bulletPool);
 
 	m_spriteBatch = new SpriteBatch(&d3d.GetDeviceCtx());
@@ -66,7 +59,10 @@ void Game::Update(float deltaTime)
 
 	for (int i = 0; i < m_objects.size(); i++)
 	{
-		m_objects[i]->Update(deltaTime);
+		if (m_objects[i]->IsActive())
+		{
+			m_objects[i]->Update(deltaTime);
+		}
 	}
 }
 
@@ -77,7 +73,10 @@ void Game::Render(float deltaTime)
 
 	for (int i = 0; i < m_objects.size(); i++)
 	{
-		m_objects[i]->Render(m_spriteBatch);
+		if (m_objects[i]->IsActive())
+		{
+			m_objects[i]->Render(m_spriteBatch);
+		}
 	}
 
 	m_spriteBatch->End();
