@@ -18,8 +18,6 @@ void ZombieSpawner::Update(float deltaTime)
 		{
 			m_spawnTimer = m_minSpawnTimer;
 		}
-
-		WDBOUT("Spawn Timer: " << m_spawnTimer);
 	}
 }
 
@@ -27,5 +25,4 @@ void ZombieSpawner::SpawnZombie()
 {
 	Zombie* zombie = m_zombiePool.SpawnObject();
 	zombie->SetPosition(Utilities::GetRandomPosition(false));
-	WDBOUT("Zombie Position: " << zombie->GetPosition().x << ", " << zombie->GetPosition().y);
 }
