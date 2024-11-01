@@ -1,11 +1,13 @@
 #include "Bullet.h"
 #include "Utilities.h"
+#include "Zombie.h"
 
 Bullet::Bullet(ID3D11ShaderResourceView* texture) : Unit(texture, false)
 {
 	m_speed = 750.0f;
 	m_scale = Vector2(0.1f, 0.1f);
 	m_origin = Vector2(m_bounds.x / 2.0f, m_bounds.y);
+	m_bounds *= m_scale;
 }
 
 void Bullet::Update(float deltaTime)
@@ -25,9 +27,12 @@ void Bullet::Render(SpriteBatch* spritebatch)
 	Unit::Render(spritebatch);
 }
 
-void Bullet::ResolveCollision()
+void Bullet::ResolveCollision(Unit* otherUnit)
 {
-	m_isActive = false;
+	if (dynamic_cast<Zombie*>(otherUnit))
+	{
+		m_isActive = false;
+	}
 }
 
 void Bullet::OnEnable()

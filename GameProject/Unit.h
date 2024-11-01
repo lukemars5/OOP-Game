@@ -2,6 +2,7 @@
 #include "D3D.h"
 #include "SpriteBatch.h"
 #include "Object.h"
+#include <array>
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -10,14 +11,16 @@ class Unit : public Object
 {
 public:
 	Unit() = delete;
-	Unit(ID3D11ShaderResourceView* texture, bool centreOrigin) : Object(texture, centreOrigin) {}
+	Unit(ID3D11ShaderResourceView* texture, bool centreOrigin);
 	~Unit() = default;
 
 	virtual void Update(float deltaTime) = 0;
 	virtual void Render(SpriteBatch* spriteBatch);
-	virtual void ResolveCollision();
+	virtual void ResolveCollision(Unit* otherUnit);
 
 protected:
 	float m_speed{ 200.0f };
 	Vector2 m_direction{};
+
+	std::array<Vector2, 4> m_debugPoints{};
 };

@@ -19,7 +19,7 @@ void Game::Initialise(MyD3D& d3d)
 
 	m_currentScreenSize = Vector2(m_winUtil.GetData().clientWidth, m_winUtil.GetData().clientHeight);
 
-	m_bulletPool = new Pool<Bullet>(25, TextureManager::Get().GetTexture(L"muzzle_flash.dds"));
+	m_bulletPool = new Pool<Bullet>(25, TextureManager::Get().GetTexture(L"bullet.dds"));
 	assert(m_bulletPool);
 
 	m_spriteBatch = new SpriteBatch(&d3d.GetDeviceCtx());
@@ -109,8 +109,8 @@ void Game::CheckCollisions(int objectIndex)
 
 		if (AxisAlignedBoxTest(*unitA, *unitB))
 		{
-			unitA->ResolveCollision();
-			unitB->ResolveCollision();
+			unitA->ResolveCollision(unitB);
+			unitB->ResolveCollision(unitA);
 		}
 	}
 }

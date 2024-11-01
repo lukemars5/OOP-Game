@@ -15,7 +15,7 @@ public:
 
 	virtual void Update(float deltaTime) override;
 	void Render(SpriteBatch* spritebatch);
-	virtual void ResolveCollision() override;
+	virtual void ResolveCollision(Unit* otherUnit) override;
 
 	void OnEnable();
 	void SetTransform(const Vector2& position, float rotation);

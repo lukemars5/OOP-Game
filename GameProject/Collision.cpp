@@ -1,4 +1,7 @@
 #include "Collision.h"
+#include "SimpleMath.h"
+
+using namespace DirectX::SimpleMath;
 
 bool AxisAlignedBoxTest(const Unit& unitA, const Unit& unitB)
 {
