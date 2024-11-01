@@ -28,9 +28,9 @@ Vector2 Utilities::GetRandomPosition(bool insideWindow)
 	}
 	else
 	{
-		int minX{ (-windowX / 15) / 10 };
+		int minX{ (-windowX / 15) * 10 };
 		int maxX{ (windowX * 15) / 10 };
-		int minY{ (-windowY / 15) / 10 };
+		int minY{ (-windowY / 15) * 10 };
 		int maxY{ (windowY * 15) / 10 };
 
 		Vector2 randomPosition{};

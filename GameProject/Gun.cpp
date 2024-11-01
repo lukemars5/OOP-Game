@@ -40,6 +40,7 @@ void Gun::Fire()
 		m_muzzleFlash.StartFlash();
 
 		Bullet* bullet = m_bulletPool.SpawnObject();
+		bullet->OnEnable();
 		bullet->SetTransform(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation());
 
 		WDBOUT("Ammo: " << m_currentAmmo << "/" << MAGAZINE_SIZE);

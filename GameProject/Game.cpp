@@ -38,7 +38,7 @@ void Game::Initialise(MyD3D& d3d)
 	m_bulletPool = new Pool<Bullet>(25, TextureManager::Get().GetTexture(L"bullet.dds"));
 	assert(m_bulletPool);
 
-	m_zombiePool = new Pool<Zombie>(10, TextureManager::Get().GetTexture(L"zombie.dds"));
+	m_zombiePool = new Pool<Zombie>(50, TextureManager::Get().GetTexture(L"zombie.dds"));
 	assert(m_zombiePool);
 
 	m_zombieSpawner = new ZombieSpawner(*m_zombiePool);
@@ -82,7 +82,7 @@ void Game::Update(float deltaTime)
 {
 	Input::Get().Update();
 
-	//m_zombieSpawner->Update(deltaTime);
+	m_zombieSpawner->Update(deltaTime);
 
 	for (int i = 0; i < m_objects.size(); i++)
 	{
