@@ -31,11 +31,11 @@ void Game::Initialise(MyD3D& d3d)
 	m_gun = new Gun(*m_muzzleFlash, *m_bulletPool);
 	assert(m_gun);
 
-	m_player = new Player(TextureManager::Get().GetTexture(L"player.png"), true);
+	m_player = new Player(TextureManager::Get().GetTexture(L"player.dds"), true);
 	m_player->Initialise(*m_gun);
 	assert(m_player);
 
-	m_zombie = new Zombie(TextureManager::Get().GetTexture(L"zombie.png"), true);	// For testing, replace with pooling
+	m_zombie = new Zombie(TextureManager::Get().GetTexture(L"zombie.dds"), true);	// For testing, replace with pooling
 	assert(m_zombie);
 
 	m_crosshair = new Crosshair(TextureManager::Get().GetTexture(L"crosshair.png"), true);
