@@ -1,5 +1,4 @@
 #pragma once
-#include "D3D.h"
 #include "SpriteBatch.h"
 #include "Object.h"
 #include <array>
@@ -17,6 +16,8 @@ public:
 	virtual void Update(float deltaTime) = 0;
 	virtual void Render(SpriteBatch* spriteBatch);
 	virtual void ResolveCollision(Unit* otherUnit);
+
+	Vector2 GetDirection() const { return m_direction; }
 
 protected:
 	float m_speed{ 200.0f };

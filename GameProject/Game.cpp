@@ -18,6 +18,7 @@
 #include "Unit.h"
 #include "Zombie.h"
 #include "ZombieSpawner.h"
+#include "Line.h"
 
 Game::~Game()
 {
@@ -134,6 +135,17 @@ void Game::CheckCollisions(int objectIndex)
 		{
 			unitA->ResolveCollision(unitB);
 			unitB->ResolveCollision(unitA);
+			continue;
+		}
+		else if (dynamic_cast<Bullet*>(unitA))
+		{
+			Line line{ unitA->GetPosition(), -unitA->GetDirection(), 50.0f};
+
+			if (LineAlignedBoxTest(line, *unitB))
+			{
+				unitA->ResolveCollision(unitB);
+				unitB->ResolveCollision(unitA);
+			}
 		}
 	}
 }
