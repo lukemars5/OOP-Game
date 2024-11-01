@@ -3,6 +3,7 @@
 #include "TextureManager.h"
 #include "WindowUtils.h"
 #include "Game.h"
+#include "Zombie.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -42,6 +43,14 @@ void Player::Update(float deltaTime)
 void Player::Render(SpriteBatch* spriteBatch)
 {
 	Unit::Render(spriteBatch);
+}
+
+void Player::ResolveCollision(Unit* otherUnit)
+{
+	if (dynamic_cast<Zombie*>(otherUnit))	// Replace with an actual attack system in the Zombie class
+	{
+		m_isActive = false;
+	}
 }
 
 Vector2 Player::GetMovementInput(const Keyboard::State& keyboard)

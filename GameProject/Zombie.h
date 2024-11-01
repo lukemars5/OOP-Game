@@ -12,7 +12,7 @@ public:
 
 	virtual void Update(float deltaTime) override;
 	void Render(SpriteBatch* spriteBatch);
-	virtual void ResolveCollision(Unit* otherUnit) { Unit::ResolveCollision(otherUnit); }
+	virtual void ResolveCollision(Unit* otherUnit);
 
 private:
 	std::array<Vector2, 4> m_debugPoints{};

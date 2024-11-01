@@ -16,7 +16,7 @@ public:
 	void Initialise(Gun& gun);
 	virtual void Update(float deltaTime) override;
 	void Render(SpriteBatch* spriteBatch);
-	virtual void ResolveCollision(Unit* otherUnit) { Unit::ResolveCollision(otherUnit); }
+	virtual void ResolveCollision(Unit* otherUnit);
 
 private:
 	const Vector2 MUZZLE_OFFSET{ 95, 46 };		// From origin
