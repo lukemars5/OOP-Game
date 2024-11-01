@@ -8,7 +8,7 @@ class Zombie : public Unit
 {
 public:
 	Zombie() = delete;
-	Zombie(ID3D11ShaderResourceView* texture, bool centreOrigin);
+	Zombie(ID3D11ShaderResourceView* texture);
 
 	virtual void Update(float deltaTime) override;
 	void Render(SpriteBatch* spriteBatch);

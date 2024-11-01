@@ -9,6 +9,7 @@ namespace Utilities
 	const float PI = 3.1415926535f;
 
 	Vector2 GetTextureBounds(ID3D11ShaderResourceView* texture);
+	Vector2 GetRandomPosition(bool confineToWindow);
 	Vector2 AngleToVector2(float angle);
 	float DegreesToRadians(float angle);
 }

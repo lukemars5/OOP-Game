@@ -1,8 +1,23 @@
-#include <cassert>
 #include "Game.h"
+#include <cassert>
+#include <SimpleMath.h>
+#include <SpriteBatch.h>
+#include <cstdlib>
+#include <ctime>
 #include "Input.h"
 #include "TextureManager.h"
 #include "Collision.h"
+#include "Bullet.h"
+#include "Crosshair.h"
+#include "D3D.h"
+#include "Gun.h"
+#include "MuzzleFlash.h"
+#include "Object.h"
+#include "Player.h"
+#include "Pool.h"
+#include "Unit.h"
+#include "Zombie.h"
+#include "ZombieSpawner.h"
 
 Game::~Game()
 {
@@ -16,11 +31,18 @@ void Game::Initialise(MyD3D& d3d)
 {
 	m_d3d = &d3d;
 	Input::Get().Initialise();
+	srand(static_cast<unsigned>(time(nullptr)));
 
 	m_currentScreenSize = Vector2(m_winUtil.GetData().clientWidth, m_winUtil.GetData().clientHeight);
 
 	m_bulletPool = new Pool<Bullet>(25, TextureManager::Get().GetTexture(L"bullet.dds"));
 	assert(m_bulletPool);
+
+	m_zombiePool = new Pool<Zombie>(10, TextureManager::Get().GetTexture(L"zombie.dds"));
+	assert(m_zombiePool);
+
+	m_zombieSpawner = new ZombieSpawner(*m_zombiePool);
+	assert(m_zombieSpawner);
 
 	m_spriteBatch = new SpriteBatch(&d3d.GetDeviceCtx());
 	assert(m_spriteBatch);
@@ -35,11 +57,10 @@ void Game::Initialise(MyD3D& d3d)
 	m_player->Initialise(*m_gun);
 	assert(m_player);
 
-	m_zombie = new Zombie(TextureManager::Get().GetTexture(L"zombie.dds"), true);	// For testing, replace with pooling
-	assert(m_zombie);
-
 	m_crosshair = new Crosshair(TextureManager::Get().GetTexture(L"crosshair.png"), true);
 	assert(m_crosshair);
+
+	m_zombieSpawner->SpawnZombie();
 }
 
 void Game::Start()
@@ -60,6 +81,8 @@ void Game::Start()
 void Game::Update(float deltaTime)
 {
 	Input::Get().Update();
+
+	//m_zombieSpawner->Update(deltaTime);
 
 	for (int i = 0; i < m_objects.size(); i++)
 	{
