@@ -30,6 +30,7 @@ public:
 	void Start();
 	void Update(float deltaTime);
 	void Render(float deltaTime);
+	void CheckCollisions(int objectIndex);
 	void AddObject(Object* object) { m_objects.emplace_back(object); }
 	void SetCrosshairOffset(const Vector2& offset);
 	Vector2 GetPlayerPosition() { return m_player->GetPosition(); }

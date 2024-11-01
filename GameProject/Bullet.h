@@ -15,8 +15,9 @@ public:
 
 	virtual void Update(float deltaTime) override;
 	void Render(SpriteBatch* spritebatch);
-	void OnEnable();
+	virtual void ResolveCollision() override;
 
+	void OnEnable();
 	void SetTransform(const Vector2& position, float rotation);
 
 private:

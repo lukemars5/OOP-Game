@@ -11,4 +11,5 @@ public:
 
 	virtual void Update(float deltaTime) override;
 	void Render(SpriteBatch* spriteBatch);
+	virtual void ResolveCollision() { Unit::ResolveCollision(); }
 };

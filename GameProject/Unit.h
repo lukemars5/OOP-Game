@@ -15,6 +15,7 @@ public:
 
 	virtual void Update(float deltaTime) = 0;
 	virtual void Render(SpriteBatch* spriteBatch);
+	virtual void ResolveCollision();
 
 protected:
 	float m_speed{ 200.0f };

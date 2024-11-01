@@ -25,6 +25,11 @@ void Bullet::Render(SpriteBatch* spritebatch)
 	Unit::Render(spritebatch);
 }
 
+void Bullet::ResolveCollision()
+{
+	m_isActive = false;
+}
+
 void Bullet::OnEnable()
 {
 	m_timer = 0.0f;

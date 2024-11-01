@@ -2,6 +2,7 @@
 #include "Game.h"
 #include "Input.h"
 #include "TextureManager.h"
+#include "Collision.h"
 
 Game::~Game()
 {
@@ -62,9 +63,16 @@ void Game::Update(float deltaTime)
 
 	for (int i = 0; i < m_objects.size(); i++)
 	{
-		if (m_objects[i]->IsActive())
+		Object* object{ m_objects[i] };
+
+		if (object->IsActive())
 		{
-			m_objects[i]->Update(deltaTime);
+			object->Update(deltaTime);
+
+			if (dynamic_cast<Unit*>(object))
+			{
+				CheckCollisions(i);
+			}
 		}
 	}
 }
@@ -84,6 +92,27 @@ void Game::Render(float deltaTime)
 
 	m_spriteBatch->End();
 	m_d3d->EndRender();
+}
+
+void Game::CheckCollisions(int objectIndex)
+{
+	for (unsigned i = 0; i < m_objects.size(); i++)
+	{
+		Unit* unitB{ dynamic_cast<Unit*>(m_objects[i]) };
+
+		if (m_objects[i] == m_objects[objectIndex] || !m_objects[i]->IsActive() || !unitB)
+		{
+			continue;
+		}
+
+		Unit* unitA{ dynamic_cast<Unit*>(m_objects[objectIndex]) };
+
+		if (AxisAlignedBoxTest(*unitA, *unitB))
+		{
+			unitA->ResolveCollision();
+			unitB->ResolveCollision();
+		}
+	}
 }
 
 void Game::SetCrosshairOffset(const Vector2& offset)
