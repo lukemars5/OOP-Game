@@ -18,10 +18,12 @@ void Unit::Render(SpriteBatch* spriteBatch)
 {
 	Object::Render(spriteBatch);
 
+#ifdef _DEBUG
 	for (int i = 0; i < m_debugPoints.size(); i++)
 	{
 		spriteBatch->Draw(m_texture, m_position + m_debugPoints[i] * m_scale, nullptr, Colors::White, 0.0f, Vector2::Zero, m_scale * 0.1f);
 	}
+#endif
 }
 
 void Unit::ResolveCollision(Unit* otherUnit)
