@@ -133,6 +133,7 @@
     <ClInclude Include="Pool.h" />
     <ClInclude Include="Line.h" />
     <ClInclude Include="TextureManager.h" />
+    <ClInclude Include="Timer.h" />
     <ClInclude Include="Unit.h" />
     <ClInclude Include="Utilities.h" />
     <ClInclude Include="MuzzleFlash.h" />

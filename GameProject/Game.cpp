@@ -108,7 +108,7 @@ void Game::Render(float deltaTime)
 
 	for (int i = 0; i < m_objects.size(); i++)
 	{
-		if (m_objects[i]->IsActive())
+		if (m_objects[i]->IsActive() && Utilities::IsOnScreen(m_objects[i]->GetPosition(), m_objects[i]->GetBounds() * m_objects[i]->GetScale()))
 		{
 			m_objects[i]->Render(m_spriteBatch);
 		}

@@ -12,4 +12,5 @@ namespace Utilities
 	Vector2 GetRandomPosition(bool confineToWindow);
 	Vector2 AngleToVector2(float angle);
 	float DegreesToRadians(float angle);
+	bool IsOnScreen(const Vector2& position, const Vector2& size);
 }

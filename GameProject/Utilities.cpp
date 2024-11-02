@@ -54,3 +54,15 @@ float Utilities::DegreesToRadians(float angle)
 {
 	return angle * PI / 180.0f;
 }
+
+bool Utilities::IsOnScreen(const Vector2& position, const Vector2& size)
+{
+	Vector2 screen{ (float)WinUtil::Get().GetData().clientWidth, (float)WinUtil::Get().GetData().clientHeight };
+
+	if (position.x + size.x < 0 || position.x > screen.x || position.y + size.y < 0 || position.y > screen.y)
+	{
+		return false;
+	}
+
+	return true;
+}
