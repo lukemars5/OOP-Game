@@ -29,6 +29,7 @@ void Player::Update(float deltaTime)
 
 	m_position += m_direction * m_speed * deltaTime;
 
+	m_lastRotation = m_rotation;
 	Vector2 playerToMouse = GetRotationInput(input.GetMouseState()) - m_position;
 	m_rotation = atan2(playerToMouse.y, playerToMouse.x);
 
@@ -38,6 +39,8 @@ void Player::Update(float deltaTime)
 	HandleInput(input);
 
 	m_gun->Update(deltaTime, m_position + m_muzzlePosition * m_scale, m_rotation);
+
+	Unit::Update(deltaTime);
 }
 
 void Player::Render(SpriteBatch* spriteBatch)

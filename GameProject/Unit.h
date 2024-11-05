@@ -13,7 +13,7 @@ public:
 	Unit(ID3D11ShaderResourceView* texture, bool centreOrigin);
 	~Unit() = default;
 
-	virtual void Update(float deltaTime) = 0;
+	virtual void Update(float deltaTime);
 	virtual void Render(SpriteBatch* spriteBatch);
 	virtual void ResolveCollision(Unit* otherUnit);
 
@@ -22,6 +22,7 @@ public:
 protected:
 	float m_speed{ 200.0f };
 	Vector2 m_direction{};
+	float m_lastRotation{};
 
 	std::array<Vector2, 4> m_debugPoints{};
 };

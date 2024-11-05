@@ -14,11 +14,15 @@ Zombie::Zombie(ID3D11ShaderResourceView* texture) : Unit(texture, true)
 
 void Zombie::Update(float deltaTime)
 {
+	m_lastRotation = m_rotation;
+
 	m_direction = Game::Get().GetPlayerPosition() - m_position;
 	m_direction.Normalize();
 	m_rotation = atan2(m_direction.y, m_direction.x);
 
 	m_position += m_direction * m_speed * deltaTime;
+
+	Unit::Update(deltaTime);
 }
 
 void Zombie::Render(SpriteBatch* spriteBatch)

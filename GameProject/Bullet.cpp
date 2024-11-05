@@ -12,6 +12,8 @@ Bullet::Bullet(ID3D11ShaderResourceView* texture) : Unit(texture, false)
 
 void Bullet::Update(float deltaTime)
 {
+	m_lastRotation = m_rotation;	// Kind of redundant, but it's here for consistency
+
 	m_position += m_direction * m_speed * deltaTime;
 	m_timer += deltaTime;
 
@@ -20,6 +22,8 @@ void Bullet::Update(float deltaTime)
 		SetActive(false);
 		m_timer = 0.0f;
 	}
+
+	Unit::Update(deltaTime);
 }
 
 void Bullet::Render(SpriteBatch* spritebatch)
