@@ -8,6 +8,21 @@ using namespace DirectX::SimpleMath;
 
 Unit::Unit(ID3D11ShaderResourceView* texture, bool centreOrigin) : GameObject (texture, centreOrigin)
 {
+	if (centreOrigin)
+	{
+		m_rect.UpperLeft = -m_bounds / 2;
+		m_rect.UpperRight = Vector2(m_bounds.x, -m_bounds.y) / 2;
+		m_rect.LowerRight = m_bounds / 2;
+		m_rect.LowerLeft = Vector2(-m_bounds.x, m_bounds.y) / 2;
+	}
+	else
+	{
+		m_rect.UpperLeft = Vector2::Zero;
+		m_rect.UpperRight = Vector2(m_bounds.x, 0);
+		m_rect.LowerRight = m_bounds;
+		m_rect.LowerLeft = Vector2(0, m_bounds.y);
+	}
+
 #ifdef _DEBUG
 	if (centreOrigin)
 	{

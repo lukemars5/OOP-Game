@@ -4,6 +4,11 @@
 
 using namespace DirectX::SimpleMath;
 
+bool OrientedBoxTest(const Unit& unitA, const Unit& unitB)
+{
+	return false;
+}
+
 bool AxisAlignedBoxTest(const Unit& unitA, const Unit& unitB)
 {
 	Vector2 boundsA{ unitA.GetBounds() * unitA.GetScale() };
