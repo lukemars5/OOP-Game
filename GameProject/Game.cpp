@@ -25,7 +25,7 @@ Game::~Game()
 	delete m_spriteBatch;
 	m_spriteBatch = nullptr;
 
-	m_objects.clear();
+	m_gameObjects.clear();
 }
 
 void Game::Initialise(MyD3D& d3d)
@@ -83,15 +83,15 @@ void Game::Update(float deltaTime)
 
 	m_zombieSpawner->Update(deltaTime);
 
-	for (int i = 0; i < m_objects.size(); i++)
+	for (int i = 0; i < m_gameObjects.size(); i++)
 	{
-		GameObject* object{ m_objects[i] };
+		GameObject* gameObject{ m_gameObjects[i] };
 
-		if (object->IsActive())
+		if (gameObject->IsActive())
 		{
-			object->Update(deltaTime);
+			gameObject->Update(deltaTime);
 
-			if (dynamic_cast<Unit*>(object))
+			if (dynamic_cast<Unit*>(gameObject))
 			{
 				CheckCollisions(i);
 			}
@@ -104,11 +104,11 @@ void Game::Render()
 	m_d3d->BeginRender(Vector4(0, 0, 0, 0));
 	m_spriteBatch->Begin();
 
-	for (int i = 0; i < m_objects.size(); i++)
+	for (int i = 0; i < m_gameObjects.size(); i++)
 	{
-		if (m_objects[i]->IsActive() && Utilities::IsOnScreen(m_objects[i]->GetPosition(), m_objects[i]->GetBounds() * m_objects[i]->GetScale() / 2))
+		if (m_gameObjects[i]->IsActive() && Utilities::IsOnScreen(m_gameObjects[i]->GetPosition(), m_gameObjects[i]->GetBounds() * m_gameObjects[i]->GetScale() / 2))
 		{
-			m_objects[i]->Render(m_spriteBatch);
+			m_gameObjects[i]->Render(m_spriteBatch);
 		}
 	}
 
@@ -116,18 +116,18 @@ void Game::Render()
 	m_d3d->EndRender();
 }
 
-void Game::CheckCollisions(int objectIndex)
+void Game::CheckCollisions(int gameObjIndex)
 {
-	for (unsigned i = 0; i < m_objects.size(); i++)
+	for (unsigned i = 0; i < m_gameObjects.size(); i++)
 	{
-		Unit* unitB{ dynamic_cast<Unit*>(m_objects[i]) };
+		Unit* unitB{ dynamic_cast<Unit*>(m_gameObjects[i]) };
 
-		if (m_objects[i] == m_objects[objectIndex] || !m_objects[i]->IsActive() || !unitB)
+		if (m_gameObjects[i] == m_gameObjects[gameObjIndex] || !m_gameObjects[i]->IsActive() || !unitB)
 		{
 			continue;
 		}
 
-		Unit* unitA{ dynamic_cast<Unit*>(m_objects[objectIndex]) };
+		Unit* unitA{ dynamic_cast<Unit*>(m_gameObjects[gameObjIndex]) };
 
 		if (AxisAlignedBoxTest(*unitA, *unitB))
 		{

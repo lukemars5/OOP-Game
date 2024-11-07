@@ -11,7 +11,7 @@ public:
 	~Pool();
 
 	T* SpawnObject();
-	void DespawnObject(T* object);
+	void DespawnObject(T* gameObject);
 
 private:
 	std::vector<T*> m_pool;
@@ -32,10 +32,10 @@ inline Pool<T>::Pool(int initialSize, ID3D11ShaderResourceView* texture) : m_tex
 template<typename T>
 inline Pool<T>::~Pool()
 {
-	for (T* object : m_pool)
+	for (T* gameObject : m_pool)
 	{
-		delete object;
-		object = nullptr;
+		delete gameObject;
+		gameObject = nullptr;
 	}
 
 	m_pool.clear();
@@ -44,28 +44,28 @@ inline Pool<T>::~Pool()
 template<typename T>
 inline T* Pool<T>::SpawnObject()
 {
-	T* object;
+	T* gameObject;
 
 	for (int i = 0; i < m_pool.size(); i++)
 	{
-		object = m_pool[i];
+		gameObject = m_pool[i];
 
-		if (!object->IsActive())
+		if (!gameObject->IsActive())
 		{
-			object->SetActive(true);
-			return object;
+			gameObject->SetActive(true);
+			return gameObject;
 		}
 	}
 
-	// Create a new object if none are available
-	object = new T(m_texture);
-	m_pool.emplace_back(object);
-	object->SetActive(true);
-	return object;
+	// Create a new GameObject if none are available
+	gameObject = new T(m_texture);
+	m_pool.emplace_back(gameObject);
+	gameObject->SetActive(true);
+	return gameObject;
 }
 
 template<typename T>
-inline void Pool<T>::DespawnObject(T* object)
+inline void Pool<T>::DespawnObject(T* gameObject)
 {
-	object->SetActive(false);
+	gameObject->SetActive(false);
 }

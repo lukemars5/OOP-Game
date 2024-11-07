@@ -32,7 +32,7 @@ public:
 	void Update(float deltaTime);
 	void Render();
 	void CheckCollisions(int objectIndex);
-	void AddObject(GameObject* object) { m_objects.emplace_back(object); }
+	void AddObject(GameObject* gameObject) { m_gameObjects.emplace_back(gameObject); }
 	void SetCrosshairOffset(const Vector2& offset);
 	Vector2 GetPlayerPosition() { return m_player->GetPosition(); }
 
@@ -48,7 +48,7 @@ private:
 	Player* m_player{ nullptr };
 	Crosshair* m_crosshair{ nullptr };
 
-	std::vector<GameObject*> m_objects;
+	std::vector<GameObject*> m_gameObjects;
 	ZombieSpawner* m_zombieSpawner{ nullptr };
 	Pool<Bullet>* m_bulletPool{ nullptr };
 	Pool<Zombie>* m_zombiePool{ nullptr };
