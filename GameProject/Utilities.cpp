@@ -59,7 +59,7 @@ bool Utilities::IsOnScreen(const Vector2& position, const Vector2& halfSize)
 {
 	Vector2 screen{ (float)WinUtil::Get().GetData().clientWidth, (float)WinUtil::Get().GetData().clientHeight };
 
-	if (position.x + halfSize.x < 0 || position.x - halfSize.x > screen.x || position.y + halfSize.y < 0 || position.y - halfSize.y > screen.y)
+	if (position.x + halfSize.x < 0 || position.x + halfSize.x > screen.x || position.y + halfSize.y < 0 || position.y + halfSize.y > screen.y)
 	{
 		return false;
 	}

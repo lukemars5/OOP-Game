@@ -1,15 +1,15 @@
 #pragma once
-#include "Object.h"
+#include "GameObject.h"
 
-class MuzzleFlash : public Object
+class MuzzleFlash : public GameObject
 {
 public:
 	MuzzleFlash() = delete;
 	MuzzleFlash(ID3D11ShaderResourceView* texture);
 	~MuzzleFlash() = default;
 
-	virtual void Update(float deltaTime) override;
-	virtual void Render(SpriteBatch* spriteBatch) override;
+	void Update(float deltaTime) override;
+	void Render(SpriteBatch* spriteBatch) override;
 
 	void SetTransform(const Vector2& position, float rotation);
 	void StartFlash();

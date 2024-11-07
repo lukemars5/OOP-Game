@@ -1,8 +1,8 @@
-#include "Object.h"
+#include "GameObject.h"
 #include "Utilities.h"
 #include "Game.h"
 
-Object::Object(ID3D11ShaderResourceView* texture, bool centreOrigin) : m_texture(texture)
+GameObject::GameObject(ID3D11ShaderResourceView* texture, bool centreOrigin) : m_texture(texture)
 {
 	m_bounds = Utilities::GetTextureBounds(m_texture);
 
@@ -18,7 +18,7 @@ Object::Object(ID3D11ShaderResourceView* texture, bool centreOrigin) : m_texture
 	Game::Get().AddObject(this);
 }
 
-void Object::Render(SpriteBatch* spriteBatch)
+void GameObject::Render(SpriteBatch* spriteBatch)
 {
 	if (m_isActive)
 	{

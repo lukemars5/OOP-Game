@@ -14,9 +14,9 @@ public:
 	Player(ID3D11ShaderResourceView* texture, bool centreOrigin);
 	
 	void Initialise(Gun& gun);
-	virtual void Update(float deltaTime) override;
+	void Update(float deltaTime) override;
 	void Render(SpriteBatch* spriteBatch);
-	virtual void ResolveCollision(Unit* otherUnit);
+	void ResolveCollision(Unit* otherUnit) override;
 
 private:
 	const Vector2 MUZZLE_OFFSET{ 95, 46 };		// From origin

@@ -1,6 +1,6 @@
 #include "Crosshair.h"
 
-Crosshair::Crosshair(ID3D11ShaderResourceView* texture, bool centreOrigin) : Object(texture, centreOrigin)
+Crosshair::Crosshair(ID3D11ShaderResourceView* texture, bool centreOrigin) : GameObject(texture, centreOrigin)
 {
 	m_isActive = true;
 	m_input.SetMouseVisible(false);

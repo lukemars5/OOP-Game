@@ -1,20 +1,20 @@
 #pragma once
 #include "SpriteBatch.h"
-#include "Object.h"
+#include "GameObject.h"
 #include <array>
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-class Unit : public Object
+class Unit : public GameObject
 {
 public:
 	Unit() = delete;
 	Unit(ID3D11ShaderResourceView* texture, bool centreOrigin);
 	~Unit() = default;
 
-	virtual void Update(float deltaTime);
-	virtual void Render(SpriteBatch* spriteBatch);
+	virtual void Update(float deltaTime) override;
+	virtual void Render(SpriteBatch* spriteBatch) override;
 	virtual void ResolveCollision(Unit* otherUnit);
 
 	Vector2 GetDirection() const { return m_direction; }

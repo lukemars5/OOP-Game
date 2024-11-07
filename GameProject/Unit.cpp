@@ -6,7 +6,7 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-Unit::Unit(ID3D11ShaderResourceView* texture, bool centreOrigin) : Object (texture, centreOrigin)
+Unit::Unit(ID3D11ShaderResourceView* texture, bool centreOrigin) : GameObject (texture, centreOrigin)
 {
 #ifdef _DEBUG
 	if (centreOrigin)
@@ -40,7 +40,7 @@ void Unit::Update(float deltaTime)
 
 void Unit::Render(SpriteBatch* spriteBatch)
 {
-	Object::Render(spriteBatch);
+	GameObject::Render(spriteBatch);
 
 #ifdef _DEBUG
 	for (int i = 0; i < m_debugPoints.size(); i++)

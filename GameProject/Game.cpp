@@ -12,7 +12,7 @@
 #include "D3D.h"
 #include "Gun.h"
 #include "MuzzleFlash.h"
-#include "Object.h"
+#include "GameObject.h"
 #include "Player.h"
 #include "Pool.h"
 #include "Unit.h"
@@ -33,8 +33,6 @@ void Game::Initialise(MyD3D& d3d)
 	m_d3d = &d3d;
 	Input::Get().Initialise();
 	srand(static_cast<unsigned>(time(nullptr)));
-
-	m_currentScreenSize = Vector2(m_winUtil.GetData().clientWidth, m_winUtil.GetData().clientHeight);
 
 	m_bulletPool = new Pool<Bullet>(25, TextureManager::Get().GetTexture(L"bullet.dds"));
 	assert(m_bulletPool);
@@ -73,7 +71,7 @@ void Game::Start()
 		if (canUpdateRender)
 		{
 			Update(deltaTime);
-			Render(deltaTime);
+			Render();
 		}
 		deltaTime = m_winUtil.EndLoop(canUpdateRender);
 	}
@@ -87,7 +85,7 @@ void Game::Update(float deltaTime)
 
 	for (int i = 0; i < m_objects.size(); i++)
 	{
-		Object* object{ m_objects[i] };
+		GameObject* object{ m_objects[i] };
 
 		if (object->IsActive())
 		{
@@ -101,7 +99,7 @@ void Game::Update(float deltaTime)
 	}
 }
 
-void Game::Render(float deltaTime)
+void Game::Render()
 {
 	m_d3d->BeginRender(Vector4(0, 0, 0, 0));
 	m_spriteBatch->Begin();

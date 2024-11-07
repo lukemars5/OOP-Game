@@ -3,7 +3,7 @@
 #include "SpriteBatch.h"
 #include "WindowUtils.h"
 #include "Player.h"
-#include "Object.h"
+#include "GameObject.h"
 #include "MuzzleFlash.h"
 #include "Gun.h"
 #include "Crosshair.h"
@@ -30,9 +30,9 @@ public:
 	void Initialise(MyD3D& d3d);
 	void Start();
 	void Update(float deltaTime);
-	void Render(float deltaTime);
+	void Render();
 	void CheckCollisions(int objectIndex);
-	void AddObject(Object* object) { m_objects.emplace_back(object); }
+	void AddObject(GameObject* object) { m_objects.emplace_back(object); }
 	void SetCrosshairOffset(const Vector2& offset);
 	Vector2 GetPlayerPosition() { return m_player->GetPosition(); }
 
@@ -42,16 +42,13 @@ private:
 	WinUtil& m_winUtil{ WinUtil::Get() };
 	MyD3D* m_d3d;
 
-	float deltaTime{};
-	Vector2 m_currentScreenSize{};
-
 	SpriteBatch* m_spriteBatch{ nullptr };
 	MuzzleFlash* m_muzzleFlash{ nullptr };
 	Gun* m_gun{ nullptr };
 	Player* m_player{ nullptr };
 	Crosshair* m_crosshair{ nullptr };
 
-	std::vector<Object*> m_objects;
+	std::vector<GameObject*> m_objects;
 	ZombieSpawner* m_zombieSpawner{ nullptr };
 	Pool<Bullet>* m_bulletPool{ nullptr };
 	Pool<Zombie>* m_zombiePool{ nullptr };

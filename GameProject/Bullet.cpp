@@ -17,7 +17,7 @@ void Bullet::Update(float deltaTime)
 	m_position += m_direction * m_speed * deltaTime;
 	m_timer += deltaTime;
 
-	if (m_timer >= m_lifetime)
+	if (m_timer >= LIFETIME)
 	{
 		SetActive(false);
 		m_timer = 0.0f;

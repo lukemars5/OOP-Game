@@ -1,6 +1,6 @@
 #include "MuzzleFlash.h"
 
-MuzzleFlash::MuzzleFlash(ID3D11ShaderResourceView* texture) : Object(texture, false)
+MuzzleFlash::MuzzleFlash(ID3D11ShaderResourceView* texture) : GameObject(texture, false)
 {
 	m_scale = Vector2(0.2f, 0.2f);
 	m_origin = Vector2(m_bounds.x / 2.0f, m_bounds.y);

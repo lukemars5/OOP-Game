@@ -1,10 +1,10 @@
 #pragma once
-#include "Object.h"
+#include "GameObject.h"
 
 template <typename T>
 class Pool
 {
-	static_assert(std::is_base_of<Object, T>::value, "T must be derived from Object");
+	static_assert(std::is_base_of<GameObject, T>::value, "T must be derived from GameObject");
 
 public:
 	Pool(int initialSize, ID3D11ShaderResourceView* texture);

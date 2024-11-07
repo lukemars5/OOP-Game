@@ -1,16 +1,16 @@
 #pragma once
-#include "Object.h"
+#include "GameObject.h"
 #include "Input.h"
 
-class Crosshair : public Object
+class Crosshair : public GameObject
 {
 public:
 	Crosshair() = delete;
 	Crosshair(ID3D11ShaderResourceView* texture, bool centreOrigin);
 	~Crosshair() = default;
 
-	virtual void Update(float deltaTime) override;
-	virtual void Render(SpriteBatch* spriteBatch) override;
+	void Update(float deltaTime) override;
+	void Render(SpriteBatch* spriteBatch) override;
 	void SetOffset(const Vector2& offset) { m_offset = offset; }
 
 private:

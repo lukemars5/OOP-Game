@@ -5,12 +5,12 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-class Object
+class GameObject
 {
 public:
-	Object() = delete;
-	Object(ID3D11ShaderResourceView* texture, bool centreOrigin);
-	~Object() = default;
+	GameObject() = delete;
+	GameObject(ID3D11ShaderResourceView* texture, bool centreOrigin);
+	~GameObject() = default;
 
 	virtual void Update(float deltaTime) = 0;
 	virtual void Render(SpriteBatch* spriteBatch);
