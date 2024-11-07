@@ -106,9 +106,11 @@ void Game::Render()
 
 	for (int i = 0; i < m_gameObjects.size(); i++)
 	{
-		if (m_gameObjects[i]->IsActive() && Utilities::IsOnScreen(m_gameObjects[i]->GetPosition(), m_gameObjects[i]->GetBounds() * m_gameObjects[i]->GetScale() / 2))
+		GameObject* gameObject{ m_gameObjects[i] };
+
+		if (gameObject->IsActive() && Utilities::IsOnScreen(gameObject->GetPosition(), gameObject->GetBounds() * gameObject->GetScale() / 2))
 		{
-			m_gameObjects[i]->Render(m_spriteBatch);
+			gameObject->Render(m_spriteBatch);
 		}
 	}
 
@@ -120,14 +122,13 @@ void Game::CheckCollisions(int gameObjIndex)
 {
 	for (unsigned i = 0; i < m_gameObjects.size(); i++)
 	{
+		Unit* unitA{ dynamic_cast<Unit*>(m_gameObjects[gameObjIndex]) };
 		Unit* unitB{ dynamic_cast<Unit*>(m_gameObjects[i]) };
 
-		if (m_gameObjects[i] == m_gameObjects[gameObjIndex] || !m_gameObjects[i]->IsActive() || !unitB)
+		if (!unitB || !unitB->IsActive() || unitB == unitA)
 		{
 			continue;
 		}
-
-		Unit* unitA{ dynamic_cast<Unit*>(m_gameObjects[gameObjIndex]) };
 
 		if (AxisAlignedBoxTest(*unitA, *unitB))
 		{
