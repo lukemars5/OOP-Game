@@ -10,7 +10,7 @@ class Unit : public GameObject
 {
 public:
 	Unit() = delete;
-	Unit(ID3D11ShaderResourceView* texture, bool centreOrigin);
+	Unit(ID3D11ShaderResourceView* texture, bool centreOrigin) : GameObject(texture, centreOrigin) {}
 	~Unit() = default;
 
 	virtual void Update(float deltaTime) override;
@@ -28,7 +28,7 @@ protected:
 	Vector2 m_direction{};
 	Vector2 m_lastPosition{};
 
-	///<summary>Each point goes clockwise from the top-left, so index 0 is top-left, 1 is top-right, etc...</summary>
+	//Each point goes clockwise from the top-left, so index 0 is top-left, 1 is top-right, etc...
 	std::array<Vector2, 4> m_rect{};
 
 	void ScaleBounds();

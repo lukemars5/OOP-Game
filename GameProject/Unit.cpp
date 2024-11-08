@@ -6,11 +6,6 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-Unit::Unit(ID3D11ShaderResourceView* texture, bool centreOrigin) : GameObject (texture, centreOrigin)
-{
-	
-}
-
 void Unit::Update(float deltaTime)
 {
 	UpdateRect();
@@ -78,11 +73,18 @@ void Unit::InitialiseRect()
 
 void Unit::UpdateRect()
 {
+    // Calculate the translation vector
+	Vector2 translation = m_position - m_lastPosition;
+
+	// Calculate the rotation matrix
+	Matrix rotationMatrix = Matrix::CreateRotationZ(m_rotation - m_lastRotation);
+
 	for (auto& rectPoint : m_rect)
 	{
-		rectPoint += m_position - m_lastPosition;
+		// Apply translation
+		rectPoint += translation;
 
-		// Need to fix, currently rotates around window(0,0) rather than the Unit's origin
-		rectPoint = Vector2::Transform(rectPoint, Matrix::CreateRotationZ(m_rotation - m_lastRotation));
+		// Rotate the rect
+		rectPoint = Vector2::Transform(rectPoint - m_position, rotationMatrix) + m_position;
 	}
 }
