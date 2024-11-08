@@ -10,10 +10,13 @@ Zombie::Zombie(ID3D11ShaderResourceView* texture) : Unit(texture, true)
 {
 	m_speed = 80.0f;
 	m_scale = Vector2(0.35f, 0.35f);
+	ScaleBounds();
+	InitialiseRect();
 }
 
 void Zombie::Update(float deltaTime)
 {
+	m_lastPosition = m_position;
 	m_lastRotation = m_rotation;
 
 	m_direction = Game::Get().GetPlayerPosition() - m_position;

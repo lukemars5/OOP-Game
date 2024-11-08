@@ -14,10 +14,9 @@ public:
 
 	virtual void Update(float deltaTime) = 0;
 	virtual void Render(SpriteBatch* spriteBatch);
-	//virtual void OnEnable() = 0;
+	virtual void SetActive(bool isActive) { m_isActive = isActive; }
 
 	bool IsActive() const { return m_isActive; }
-	void SetActive(bool isActive) { m_isActive = isActive; }
 	void SetPosition(const Vector2& position) { m_position = position; }
 	float GetRotation() const { return m_rotation; }
 	Vector2 GetPosition() const { return m_position; }
@@ -26,6 +25,7 @@ public:
 
 protected:
 	bool m_isActive{};
+	bool m_isOriginCentred{};
 	float m_rotation{ 0.0f };	// In radians
 	Vector2 m_position{};
 	Vector2 m_scale{ 1.0f, 1.0f };

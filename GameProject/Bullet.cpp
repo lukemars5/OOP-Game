@@ -7,11 +7,13 @@ Bullet::Bullet(ID3D11ShaderResourceView* texture) : Unit(texture, false)
 	m_speed = 750.0f;
 	m_scale = Vector2(0.1f, 0.1f);
 	m_origin = Vector2(m_bounds.x / 2.0f, m_bounds.y);
-	m_bounds *= m_scale;
+	ScaleBounds();
+	InitialiseRect();
 }
 
 void Bullet::Update(float deltaTime)
 {
+	m_lastPosition = m_position;
 	m_lastRotation = m_rotation;	// Kind of redundant, but it's here for consistency
 
 	m_position += m_direction * m_speed * deltaTime;

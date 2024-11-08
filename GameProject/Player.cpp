@@ -13,6 +13,8 @@ Player::Player(ID3D11ShaderResourceView* texture, bool centreOrigin) : Unit(text
 	m_speed = 100.0f;
 	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2, (WinUtil::Get().GetData().clientHeight / 2));
 	m_scale = Vector2(0.375f, 0.375f);
+	ScaleBounds();
+	InitialiseRect();
 }
 
 void Player::Initialise(Gun& gun)
@@ -23,13 +25,15 @@ void Player::Initialise(Gun& gun)
 
 void Player::Update(float deltaTime)
 {
+	m_lastPosition = m_position;
+	m_lastRotation = m_rotation;
+
 	Input& input = Input::Get();
 
 	m_direction = GetMovementInput(input.GetKeyboardState());
 
 	m_position += m_direction * m_speed * deltaTime;
 
-	m_lastRotation = m_rotation;
 	Vector2 playerToMouse = GetRotationInput(input.GetMouseState()) - m_position;
 	m_rotation = atan2(playerToMouse.y, playerToMouse.x);
 

@@ -1,17 +1,17 @@
 #pragma once
-#include "GameObject.h"
+#include "Unit.h"
 
 template <typename T>
 class Pool
 {
-	static_assert(std::is_base_of<GameObject, T>::value, "T must be derived from GameObject");
+	static_assert(std::is_base_of<Unit, T>::value, "T must be derived from Unit");
 
 public:
 	Pool(int initialSize, ID3D11ShaderResourceView* texture);
 	~Pool();
 
 	T* SpawnObject();
-	void DespawnObject(T* gameObject);
+	void DespawnObject(T* unit);
 
 private:
 	std::vector<T*> m_pool;
@@ -32,10 +32,10 @@ inline Pool<T>::Pool(int initialSize, ID3D11ShaderResourceView* texture) : m_tex
 template<typename T>
 inline Pool<T>::~Pool()
 {
-	for (T* gameObject : m_pool)
+	for (T* unit : m_pool)
 	{
-		delete gameObject;
-		gameObject = nullptr;
+		delete unit;
+		unit = nullptr;
 	}
 
 	m_pool.clear();
@@ -44,28 +44,28 @@ inline Pool<T>::~Pool()
 template<typename T>
 inline T* Pool<T>::SpawnObject()
 {
-	T* gameObject;
+	T* unit;
 
 	for (int i = 0; i < m_pool.size(); i++)
 	{
-		gameObject = m_pool[i];
+		unit = m_pool[i];
 
-		if (!gameObject->IsActive())
+		if (!unit->IsActive())
 		{
-			gameObject->SetActive(true);
-			return gameObject;
+			unit->SetActive(true);
+			return unit;
 		}
 	}
 
-	// Create a new GameObject if none are available
-	gameObject = new T(m_texture);
-	m_pool.emplace_back(gameObject);
-	gameObject->SetActive(true);
-	return gameObject;
+	// Create a new Unit if none are available
+	unit = new T(m_texture);
+	m_pool.emplace_back(unit);
+	unit->SetActive(true);
+	return unit;
 }
 
 template<typename T>
-inline void Pool<T>::DespawnObject(T* gameObject)
+inline void Pool<T>::DespawnObject(T* unit)
 {
-	gameObject->SetActive(false);
+	unit->SetActive(false);
 }
