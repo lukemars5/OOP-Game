@@ -25,5 +25,4 @@ void ZombieSpawner::SpawnZombie()
 {
 	Zombie* zombie = m_zombiePool.SpawnObject();
 	zombie->SetPosition(Utilities::GetRandomPosition(false));
-	zombie->OnEnable();
 }

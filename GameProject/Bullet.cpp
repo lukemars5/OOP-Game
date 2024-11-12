@@ -8,7 +8,6 @@ Bullet::Bullet(ID3D11ShaderResourceView* texture) : Unit(texture, false)
 	m_scale = Vector2(0.1f, 0.1f);
 	m_origin = Vector2(m_bounds.x / 2.0f, m_bounds.y);
 	ScaleBounds();
-	InitialiseRect();
 
 	m_colliderData = new ColliderData();
 	m_colliderData->Initialise(Vector2::Zero, 5.0f);
@@ -27,9 +26,6 @@ void Bullet::Update(float deltaTime)
 		SetActive(false);
 		m_timer = 0.0f;
 	}
-
-	Unit::Update(deltaTime);
-}
 
 void Bullet::Render(SpriteBatch* spritebatch)
 {

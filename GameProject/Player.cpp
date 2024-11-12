@@ -14,7 +14,6 @@ Player::Player(ID3D11ShaderResourceView* texture, bool centreOrigin) : Unit(text
 	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2, (WinUtil::Get().GetData().clientHeight / 2));
 	m_scale = Vector2(0.375f, 0.375f);
 	ScaleBounds();
-	InitialiseRect();
 
 	m_colliderData = new ColliderData();
 	m_colliderData->Initialise(Vector2(-10, 0), 25.0f);
@@ -46,9 +45,6 @@ void Player::Update(float deltaTime)
 	HandleInput(input);
 
 	m_gun->Update(deltaTime, m_position + m_muzzlePosition * m_scale, m_rotation);
-
-	Unit::Update(deltaTime);
-}
 
 void Player::Render(SpriteBatch* spriteBatch)
 {

@@ -11,7 +11,6 @@ Zombie::Zombie(ID3D11ShaderResourceView* texture) : Unit(texture, true)
 	m_speed = 80.0f;
 	m_scale = Vector2(0.35f, 0.35f);
 	ScaleBounds();
-	InitialiseRect();
 
 	m_colliderData = new ColliderData();
 	m_colliderData->Initialise(Vector2(-12.5f, 0), 25.0f);
@@ -27,9 +26,6 @@ void Zombie::Update(float deltaTime)
 	m_rotation = atan2(m_direction.y, m_direction.x);
 
 	m_position += m_direction * m_speed * deltaTime;
-
-	Unit::Update(deltaTime);
-}
 
 void Zombie::Render(SpriteBatch* spriteBatch)
 {
