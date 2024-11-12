@@ -2,6 +2,19 @@
 #include "Unit.h"
 #include "Line.h"
 
-bool OrientedBoxTest(const Unit& unitA, const Unit& unitB);
-bool AxisAlignedBoxTest(const Unit& unitA, const Unit& unitB);
+class Unit;
+
 bool LineAlignedBoxTest(const Line& line, const Unit& unit);
+bool CircleCircleTest(const Unit& unitA, const Unit& unitB);
+
+struct ColliderData
+{
+	void Initialise(Vector2 offset, float radius)
+	{
+		this->offset = offset;
+		this->radius = radius;
+	}
+
+	Vector2 offset{};
+	float radius{};
+};

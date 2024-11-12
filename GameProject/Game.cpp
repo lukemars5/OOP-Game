@@ -130,7 +130,7 @@ void Game::CheckCollisions(int gameObjIndex)
 			continue;
 		}
 
-		if (AxisAlignedBoxTest(*unitA, *unitB))
+		if (CircleCircleTest(*unitA, *unitB))
 		{
 			unitA->ResolveCollision(unitB);
 			unitB->ResolveCollision(unitA);

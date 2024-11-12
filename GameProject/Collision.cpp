@@ -4,25 +4,6 @@
 
 using namespace DirectX::SimpleMath;
 
-bool OrientedBoxTest(const Unit& unitA, const Unit& unitB)
-{
-	return false;
-}
-
-bool AxisAlignedBoxTest(const Unit& unitA, const Unit& unitB)
-{
-	Vector2 boundsA{ unitA.GetBounds() };
-	Vector2 boundsB{ unitB.GetBounds() };
-
-	Vector2 positionA{ unitA.GetPosition() };
-	Vector2 positionB{ unitB.GetPosition() };
-
-	return positionA.x < positionB.x + boundsB.x
-		&& positionA.x + boundsA.x > positionB.x
-		&& positionA.y < positionB.y + boundsB.y
-		&& positionA.y + boundsA.y > positionB.y;
-}
-
 bool LineAlignedBoxTest(const Line& line, const Unit& unit)
 {
 	Vector2 bounds{ unit.GetBounds() * unit.GetScale() };
@@ -66,4 +47,19 @@ bool LineAlignedBoxTest(const Line& line, const Unit& unit)
 	}
 
 	return minX < 1.0f && maxX > 0.0f;
+}
+
+bool CircleCircleTest(const Unit& unitA, const Unit& unitB)
+{
+	const auto colliderA = unitA.GetColliderData();
+	const auto colliderB = unitB.GetColliderData();
+
+	Vector2 positionA{ unitA.GetPosition() + colliderA->offset };
+	Vector2 positionB{ unitB.GetPosition() + colliderB->offset };
+
+	positionA = Vector2::Transform(positionA - unitA.GetPosition(), Matrix::CreateRotationZ(unitA.GetRotation())) + unitA.GetPosition();
+	positionB = Vector2::Transform(positionB - unitB.GetPosition(), Matrix::CreateRotationZ(unitB.GetRotation())) + unitB.GetPosition();
+
+	const float distance{ (positionA - positionB).Length()};
+	return distance < colliderA->radius + colliderB->radius;
 }

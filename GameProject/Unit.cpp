@@ -16,9 +16,12 @@ void Unit::Render(SpriteBatch* spriteBatch)
 	GameObject::Render(spriteBatch);
 
 #ifdef _DEBUG
-	for (auto& rectPoint : m_rect)
+	float circleStep = XM_2PI / 20.0f;
+	for (float angle = 0; angle < XM_2PI; angle += circleStep)
 	{
-		spriteBatch->Draw(m_texture, rectPoint, nullptr, Colors::White, 0.0f, Vector2::Zero, m_scale * 0.1f);
+		Vector2 point = m_position + m_colliderData->offset + Vector2(cos(angle), sin(angle)) * m_colliderData->radius;
+		point = Vector2::Transform(point - m_position, Matrix::CreateRotationZ(m_rotation)) + m_position;
+		spriteBatch->Draw(m_texture, point, nullptr, Colors::White, 0.0f, Vector2::Zero, m_scale * 0.1f);
 	}
 #endif
 }

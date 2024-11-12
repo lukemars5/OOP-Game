@@ -12,6 +12,9 @@ Zombie::Zombie(ID3D11ShaderResourceView* texture) : Unit(texture, true)
 	m_scale = Vector2(0.35f, 0.35f);
 	ScaleBounds();
 	InitialiseRect();
+
+	m_colliderData = new ColliderData();
+	m_colliderData->Initialise(Vector2(-12.5f, 0), 25.0f);
 }
 
 void Zombie::Update(float deltaTime)

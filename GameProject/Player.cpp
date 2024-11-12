@@ -15,6 +15,9 @@ Player::Player(ID3D11ShaderResourceView* texture, bool centreOrigin) : Unit(text
 	m_scale = Vector2(0.375f, 0.375f);
 	ScaleBounds();
 	InitialiseRect();
+
+	m_colliderData = new ColliderData();
+	m_colliderData->Initialise(Vector2(-10, 0), 25.0f);
 }
 
 void Player::Initialise(Gun& gun)
