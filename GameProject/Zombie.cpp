@@ -14,6 +14,9 @@ Zombie::Zombie(ID3D11ShaderResourceView* texture) : Unit(texture, true)
 
 	m_colliderData = new ColliderData();
 	m_colliderData->Initialise(Vector2(-12.5f, 0), 25.0f);
+
+	m_healthComponent = new HealthComponent();
+	m_healthComponent->Initialise(100.0f);
 }
 
 void Zombie::Update(float deltaTime)

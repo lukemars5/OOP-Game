@@ -8,20 +8,23 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-Player::Player(ID3D11ShaderResourceView* texture, bool centreOrigin) : Unit(texture, centreOrigin)
-{
-	m_speed = 100.0f;
-	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2, (WinUtil::Get().GetData().clientHeight / 2));
-	m_scale = Vector2(0.375f, 0.375f);
-	ScaleBounds();
-
-	m_colliderData = new ColliderData();
-	m_colliderData->Initialise(Vector2(-10, 0), 25.0f);
-}
+Player::Player(ID3D11ShaderResourceView* texture, bool centreOrigin) : Unit(texture, centreOrigin) {}
 
 void Player::Initialise(Gun& gun)
 {
 	m_gun = &gun;
+
+	m_speed = 100.0f;
+	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2, (WinUtil::Get().GetData().clientHeight / 2));
+	m_scale = Vector2(0.375f, 0.375f);
+
+	m_colliderData = new ColliderData();
+	m_colliderData->Initialise(Vector2(-10, 0), 25.0f);
+
+	m_healthComponent = new HealthComponent();
+	m_healthComponent->Initialise(100.0f);
+
+	ScaleBounds();
 	SetActive(true);
 }
 

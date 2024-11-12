@@ -3,6 +3,7 @@
 #include "D3D.h"
 #include "SpriteBatch.h"
 #include <array>
+#include "HealthComponent.h"
 
 class Zombie : public Unit
 {
@@ -12,4 +13,7 @@ public:
 
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;
+
+private:
+	HealthComponent* m_healthComponent{ nullptr };
 };

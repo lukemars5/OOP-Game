@@ -3,6 +3,7 @@
 #include "D3D.h"
 #include "Input.h"
 #include "Gun.h"
+#include "HealthComponent.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -22,6 +23,7 @@ private:
 
 	Vector2 m_muzzlePosition{};
 	Gun* m_gun{ nullptr };
+	HealthComponent* m_healthComponent{ nullptr };
 
 	/// <returns>WASD vector</returns>
 	Vector2 GetMovementInput(const Keyboard::State& keyboard);
