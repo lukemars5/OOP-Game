@@ -49,13 +49,13 @@ void Gun::Fire()
 
 void Gun::Reload()
 {
-	if (m_currentAmmo <= MAGAZINE_SIZE)
-	{
-		WDBOUT("Reloading...");
-		m_reloadTimer = RELOAD_TIME;
-		m_isReloading = true;
-		m_canFire = false;
-	}
+	if (m_currentAmmo > MAGAZINE_SIZE) return;	// Early return if magazine + chamber is full
+
+	WDBOUT("Reloading...");
+	m_reloadTimer = (m_currentAmmo > 0) ? TACTICAL_RELOAD_TIME : EMPTY_RELOAD_TIME;		// Tactical reload if there's still ammo, otherwise empty reload which is slower
+	WDBOUT("Reload time: " << m_reloadTimer);
+	m_isReloading = true;
+	m_canFire = false;
 }
 
 void Gun::FinishReload()

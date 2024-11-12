@@ -29,7 +29,8 @@ private:
 	const int MAGAZINE_SIZE{ 17 };
 	const int FIRE_RATE{ 1100 };									// Rounds per minute
 	const float ACTUAL_FIRE_RATE{ 1.0f / (FIRE_RATE / 60.0f) };		// Rounds per second
-	const float RELOAD_TIME{ 2.5f };
+	const float TACTICAL_RELOAD_TIME{ 2.165f };
+	const float EMPTY_RELOAD_TIME{ 3.0f };
 	int m_currentAmmo{ MAGAZINE_SIZE };
 	float m_damage{ 35.0f };
 	float m_reloadTimer{ 0.0f };

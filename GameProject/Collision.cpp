@@ -11,8 +11,8 @@ bool OrientedBoxTest(const Unit& unitA, const Unit& unitB)
 
 bool AxisAlignedBoxTest(const Unit& unitA, const Unit& unitB)
 {
-	Vector2 boundsA{ unitA.GetBounds() * unitA.GetScale() };
-	Vector2 boundsB{ unitB.GetBounds() * unitB.GetScale() };
+	Vector2 boundsA{ unitA.GetBounds() };
+	Vector2 boundsB{ unitB.GetBounds() };
 
 	Vector2 positionA{ unitA.GetPosition() };
 	Vector2 positionB{ unitB.GetPosition() };
