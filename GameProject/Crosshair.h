@@ -10,7 +10,6 @@ public:
 	~Crosshair() = default;
 
 	void Update(float deltaTime) override;
-	void Render(SpriteBatch* spriteBatch) override;
 	void SetOffset(const Vector2& offset) { m_offset = offset; }
 
 private:

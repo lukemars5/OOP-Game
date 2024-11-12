@@ -15,7 +15,6 @@ public:
 	
 	void Initialise(Gun& gun);
 	void Update(float deltaTime) override;
-	void Render(SpriteBatch* spriteBatch);
 	void ResolveCollision(Unit* otherUnit) override;
 
 private:

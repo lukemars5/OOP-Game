@@ -11,6 +11,5 @@ public:
 	Zombie(ID3D11ShaderResourceView* texture);
 
 	void Update(float deltaTime) override;
-	void Render(SpriteBatch* spriteBatch);
 	void ResolveCollision(Unit* otherUnit) override;
 };

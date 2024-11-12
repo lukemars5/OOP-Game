@@ -14,7 +14,6 @@ public:
 	~Bullet() = default;
 
 	void Update(float deltaTime) override;
-	void Render(SpriteBatch* spritebatch);
 	void ResolveCollision(Unit* otherUnit) override;
 
 	void OnEnable();

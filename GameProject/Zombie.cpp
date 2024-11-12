@@ -26,10 +26,6 @@ void Zombie::Update(float deltaTime)
 	m_rotation = atan2(m_direction.y, m_direction.x);
 
 	m_position += m_direction * m_speed * deltaTime;
-
-void Zombie::Render(SpriteBatch* spriteBatch)
-{
-	Unit::Render(spriteBatch);
 }
 
 void Zombie::ResolveCollision(Unit* otherUnit)

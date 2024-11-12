@@ -26,10 +26,6 @@ void Bullet::Update(float deltaTime)
 		SetActive(false);
 		m_timer = 0.0f;
 	}
-
-void Bullet::Render(SpriteBatch* spritebatch)
-{
-	Unit::Render(spritebatch);
 }
 
 void Bullet::ResolveCollision(Unit* otherUnit)

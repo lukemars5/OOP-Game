@@ -16,8 +16,8 @@ public:
 	Unit(ID3D11ShaderResourceView* texture, bool centreOrigin) : GameObject(texture, centreOrigin) {}
 	~Unit() = default;
 
-	virtual void Render(SpriteBatch* spriteBatch) override;
 	virtual void Update(float deltaTime) override = 0;
+	void Render(SpriteBatch* spriteBatch) override;
 	virtual void ResolveCollision(Unit* otherUnit);
 
 	Vector2 GetDirection() const { return m_direction; }

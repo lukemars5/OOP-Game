@@ -45,10 +45,6 @@ void Player::Update(float deltaTime)
 	HandleInput(input);
 
 	m_gun->Update(deltaTime, m_position + m_muzzlePosition * m_scale, m_rotation);
-
-void Player::Render(SpriteBatch* spriteBatch)
-{
-	Unit::Render(spriteBatch);
 }
 
 void Player::ResolveCollision(Unit* otherUnit)
