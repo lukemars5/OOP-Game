@@ -17,9 +17,10 @@ public:
 	void ResolveCollision(Unit* otherUnit) override;
 
 	void OnEnable();
-	void SetTransform(const Vector2& position, float rotation);
+	void SetAttributes(const Vector2& position, float rotation, float damage);
 
 private:
 	const float LIFETIME{ 1.5f };
 	float m_timer{ 0.0f };
+	float m_damage{};
 };

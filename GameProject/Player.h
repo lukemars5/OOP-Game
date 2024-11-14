@@ -3,6 +3,7 @@
 #include "D3D.h"
 #include "Input.h"
 #include "Gun.h"
+#include "HealthComponent.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -17,11 +18,14 @@ public:
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;
 
+	HealthComponent* GetHealthComponent() const { return m_healthComponent; }
+
 private:
 	const Vector2 MUZZLE_OFFSET{ 95, 46 };		// From origin
 
 	Vector2 m_muzzlePosition{};
 	Gun* m_gun{ nullptr };
+	HealthComponent* m_healthComponent{ nullptr };
 
 	/// <returns>WASD vector</returns>
 	Vector2 GetMovementInput(const Keyboard::State& keyboard);

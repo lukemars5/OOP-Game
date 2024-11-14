@@ -14,6 +14,8 @@ Zombie::Zombie(ID3D11ShaderResourceView* texture) : Unit(texture, true)
 
 	m_colliderData = new ColliderData();
 	m_colliderData->Initialise(Vector2(-12.5f, 0), 25.0f);
+
+	m_healthComponent = new HealthComponent(*this, 100.0f);
 }
 
 void Zombie::Update(float deltaTime)
@@ -32,6 +34,6 @@ void Zombie::ResolveCollision(Unit* otherUnit)
 {
 	if (dynamic_cast<Bullet*>(otherUnit))
 	{
-		m_isActive = false;
+		//m_isActive = false;
 	}
 }
