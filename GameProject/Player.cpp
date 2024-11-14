@@ -11,7 +11,7 @@ using namespace DirectX::SimpleMath;
 Player::Player(ID3D11ShaderResourceView* texture, bool centreOrigin) : Unit(texture, centreOrigin)
 {
 	m_speed = 100.0f;
-	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2, (WinUtil::Get().GetData().clientHeight / 2));
+	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2.0f, (WinUtil::Get().GetData().clientHeight / 2.0f));
 	m_scale = Vector2(0.375f, 0.375f);
 	ScaleBounds();
 

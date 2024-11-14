@@ -14,7 +14,7 @@ Vector2 Utilities::GetTextureBounds(ID3D11ShaderResourceView* texture)
 	textureInterface->Release();
 	resource->Release();
 
-	return Vector2(desc.Width, desc.Height);
+	return Vector2(static_cast<float>(desc.Width), static_cast<float>(desc.Height));
 }
 
 Vector2 Utilities::GetRandomPosition(bool insideWindow)

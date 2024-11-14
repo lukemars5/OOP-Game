@@ -46,7 +46,7 @@ inline T* Pool<T>::SpawnObject()
 {
 	T* unit;
 
-	for (int i = 0; i < m_pool.size(); i++)
+	for (size_t i = 0; i < m_pool.size(); i++)
 	{
 		unit = m_pool[i];
 
