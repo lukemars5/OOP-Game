@@ -83,7 +83,7 @@ void Game::Update(float deltaTime)
 
 	m_zombieSpawner->Update(deltaTime);
 
-	for (int i = 0; i < m_gameObjects.size(); i++)
+	for (size_t i = 0; i < m_gameObjects.size(); i++)
 	{
 		GameObject* gameObject{ m_gameObjects[i] };
 
@@ -104,7 +104,7 @@ void Game::Render()
 	m_d3d->BeginRender(Vector4(0, 0, 0, 0));
 	m_spriteBatch->Begin();
 
-	for (int i = 0; i < m_gameObjects.size(); i++)
+	for (size_t i = 0; i < m_gameObjects.size(); i++)
 	{
 		GameObject* gameObject{ m_gameObjects[i] };
 

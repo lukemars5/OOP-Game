@@ -23,8 +23,8 @@ private:
 		bool      maximized = false;
 		bool      resizing = false;
 		std::string mainWndCaption;
-		int clientWidth;
-		int clientHeight;
+		int clientWidth{};
+		int clientHeight{};
 		const int minClientWidth = 200;
 		const int minClientHeight = 200;
 	};
