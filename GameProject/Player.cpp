@@ -8,8 +8,6 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-Player::Player(ID3D11ShaderResourceView* texture, bool centreOrigin) : Unit(texture, centreOrigin) {}
-
 void Player::Initialise(Gun& gun)
 {
 	m_gun = &gun;

@@ -12,7 +12,7 @@ class Player : public Unit
 {
 public:
 	Player() = delete;
-	Player(ID3D11ShaderResourceView* texture, bool centreOrigin);
+	Player(ID3D11ShaderResourceView* texture, bool centreOrigin) : Unit(texture, centreOrigin) {}
 	
 	void Initialise(Gun& gun);
 	void Update(float deltaTime) override;
