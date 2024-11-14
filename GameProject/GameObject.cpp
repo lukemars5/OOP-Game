@@ -2,7 +2,7 @@
 #include "Utilities.h"
 #include "Game.h"
 
-GameObject::GameObject(ID3D11ShaderResourceView* texture, bool centreOrigin) : m_texture(texture), m_isOriginCentred(centreOrigin)
+GameObject::GameObject(ID3D11ShaderResourceView* texture, bool centreOrigin) : m_texture(texture)
 {
 	m_bounds = Utilities::GetTextureBounds(m_texture);
 

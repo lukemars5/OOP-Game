@@ -25,7 +25,6 @@ public:
 
 protected:
 	bool m_isActive{};
-	bool m_isOriginCentred{};
 	float m_rotation{ 0.0f };	// In radians
 	Vector2 m_position{};
 	Vector2 m_scale{ 1.0f, 1.0f };
