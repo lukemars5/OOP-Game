@@ -15,12 +15,17 @@ public:
 
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;
-
+	float CalculateDamage() const;
 	void OnEnable();
+
 	void SetAttributes(const Vector2& position, float rotation, float damage);
 
 private:
 	const float LIFETIME{ 1.5f };
+	const float FALLOFF_MODIFIER{ 0.25f };
+
 	float m_timer{ 0.0f };
-	float m_damage{};
+	float m_baseDamage{};
+
+	Vector2 m_initialPosition{};
 };

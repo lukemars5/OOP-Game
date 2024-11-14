@@ -32,9 +32,17 @@ void Bullet::ResolveCollision(Unit* otherUnit)
 {
 	if (Zombie* zombie = dynamic_cast<Zombie*>(otherUnit))
 	{
-		zombie->GetHealthComponent()->Damage(m_damage);
+		zombie->GetHealthComponent()->Damage(CalculateDamage());
 		m_isActive = false;
 	}
+}
+
+float Bullet::CalculateDamage() const
+{
+	const float distance{ (m_position - m_initialPosition).Length() };
+
+	// https://counterstrike.fandom.com/wiki/Damage_dropoff#Overview
+	return m_baseDamage * (pow(FALLOFF_MODIFIER, distance / 500));
 }
 
 void Bullet::OnEnable()
@@ -47,8 +55,9 @@ void Bullet::SetAttributes(const Vector2& position, float rotation, float damage
 	using namespace Utilities;
 
 	m_position = position;
+	m_initialPosition = position;
 	m_rotation = rotation + DegreesToRadians(90.0f);
 	m_direction = AngleToVector2(rotation);
-	m_damage = damage;
+	m_baseDamage = damage;
 }
 

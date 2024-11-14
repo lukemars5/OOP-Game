@@ -32,7 +32,7 @@ private:
 	const float TACTICAL_RELOAD_TIME{ 2.165f };
 	const float EMPTY_RELOAD_TIME{ 3.0f };
 	int m_currentAmmo{ MAGAZINE_SIZE };
-	float m_damage{ 35.0f };
+	float m_damage{ 55.0f };
 	float m_reloadTimer{ 0.0f };
 	float m_fireTimer{ 0.0f };
 	bool m_canFire{ true };
