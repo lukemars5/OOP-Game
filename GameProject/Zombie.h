@@ -14,6 +14,8 @@ public:
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;
 
+	HealthComponent* GetHealthComponent() const { return m_healthComponent; }
+
 private:
 	HealthComponent* m_healthComponent{ nullptr };
 };

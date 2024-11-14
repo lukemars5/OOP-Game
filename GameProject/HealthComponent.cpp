@@ -1,24 +1,25 @@
 #include "HealthComponent.h"
 
-void HealthComponent::Initialise(float maxHealth)
+HealthComponent::HealthComponent(Unit& owner, float maxHealth)
+	: m_owner(owner), m_maxHealth(maxHealth)
 {
-	m_maxHealth = maxHealth;
-	m_currentHealth = maxHealth;
+	m_currentHealth = m_maxHealth;
 }
 
-void HealthComponent::Damage(float damage)
+void HealthComponent::Damage(float amount)
 {
-	m_currentHealth -= damage;
+	m_currentHealth -= amount;
 
-	if (m_currentHealth < 0.0f)
+	if (m_currentHealth <= 0.0f)
 	{
-		m_currentHealth = 0.0f;
+		m_owner.SetActive(false);
+		m_currentHealth = m_maxHealth;
 	}
 }
 
-void HealthComponent::Heal(float heal)
+void HealthComponent::Heal(float amount)
 {
-	m_currentHealth += heal;
+	m_currentHealth += amount;
 
 	if (m_currentHealth > m_maxHealth)
 	{

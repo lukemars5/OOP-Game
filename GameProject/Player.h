@@ -18,6 +18,8 @@ public:
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;
 
+	HealthComponent* GetHealthComponent() const { return m_healthComponent; }
+
 private:
 	const Vector2 MUZZLE_OFFSET{ 95, 46 };		// From origin
 

@@ -30,8 +30,9 @@ void Bullet::Update(float deltaTime)
 
 void Bullet::ResolveCollision(Unit* otherUnit)
 {
-	if (dynamic_cast<Zombie*>(otherUnit))
+	if (Zombie* zombie = dynamic_cast<Zombie*>(otherUnit))
 	{
+		zombie->GetHealthComponent()->Damage(m_damage);
 		m_isActive = false;
 	}
 }
@@ -41,12 +42,13 @@ void Bullet::OnEnable()
 	m_timer = 0.0f;
 }
 
-void Bullet::SetTransform(const Vector2& position, float rotation)
+void Bullet::SetAttributes(const Vector2& position, float rotation, float damage)
 {
 	using namespace Utilities;
 
 	m_position = position;
 	m_rotation = rotation + DegreesToRadians(90.0f);
 	m_direction = AngleToVector2(rotation);
+	m_damage = damage;
 }
 

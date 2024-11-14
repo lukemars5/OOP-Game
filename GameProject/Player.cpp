@@ -21,8 +21,7 @@ void Player::Initialise(Gun& gun)
 	m_colliderData = new ColliderData();
 	m_colliderData->Initialise(Vector2(-10, 0), 25.0f);
 
-	m_healthComponent = new HealthComponent();
-	m_healthComponent->Initialise(100.0f);
+	m_healthComponent = new HealthComponent(*this, 100.0f);
 
 	ScaleBounds();
 	SetActive(true);
