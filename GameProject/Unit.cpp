@@ -26,6 +26,11 @@ void Unit::ResolveCollision(Unit* otherUnit)
 	WDBOUT("Collision detected");
 }
 
+void Unit::ResolveCollision(Unit* otherUnit, const Vector2& overlap, float deltaTime)
+{
+	m_position += overlap / 2.0f * deltaTime;
+}
+
 void Unit::ScaleBounds()
 {
 	m_bounds *= m_scale;

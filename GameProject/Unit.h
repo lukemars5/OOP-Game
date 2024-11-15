@@ -19,6 +19,7 @@ public:
 	virtual void Update(float deltaTime) override = 0;
 	void Render(SpriteBatch* spriteBatch) override;
 	virtual void ResolveCollision(Unit* otherUnit);
+	virtual void ResolveCollision(Unit* otherUnit, const Vector2& overlap, float deltaTime);
 
 	Vector2 GetDirection() const { return m_direction; }
 	ColliderData* GetColliderData() const { return m_colliderData; }

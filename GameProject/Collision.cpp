@@ -60,6 +60,27 @@ bool CircleCircleTest(const Unit& unitA, const Unit& unitB)
 	positionA = Vector2::Transform(positionA - unitA.GetPosition(), Matrix::CreateRotationZ(unitA.GetRotation())) + unitA.GetPosition();
 	positionB = Vector2::Transform(positionB - unitB.GetPosition(), Matrix::CreateRotationZ(unitB.GetRotation())) + unitB.GetPosition();
 
-	const float distance{ (positionA - positionB).Length()};
+	const float distance{ (positionA - positionB).Length() };
 	return distance < colliderA->radius + colliderB->radius;
+}
+
+bool CircleCircleTest(const Unit& unitA, const Unit& unitB, Vector2& overlap)
+{
+	const auto colliderA = unitA.GetColliderData();
+	const auto colliderB = unitB.GetColliderData();
+
+	Vector2 positionA{ unitA.GetPosition() + colliderA->offset };
+	Vector2 positionB{ unitB.GetPosition() + colliderB->offset };
+
+	positionA = Vector2::Transform(positionA - unitA.GetPosition(), Matrix::CreateRotationZ(unitA.GetRotation())) + unitA.GetPosition();
+	positionB = Vector2::Transform(positionB - unitB.GetPosition(), Matrix::CreateRotationZ(unitB.GetRotation())) + unitB.GetPosition();
+
+	const float distance{ (positionA - positionB).Length()};
+	if (distance < colliderA->radius + colliderB->radius)
+	{
+		overlap = Vector2((positionA.x + colliderA->radius - positionB.x + colliderB->radius), (positionA.y + colliderA->radius - positionB.y + colliderB->radius));
+		return true;
+	}
+
+	return false;
 }
