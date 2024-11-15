@@ -42,7 +42,7 @@ float Bullet::CalculateDamage() const
 	const float distance{ (m_position - m_initialPosition).Length() };
 
 	// https://counterstrike.fandom.com/wiki/Damage_dropoff#Overview
-	return m_baseDamage * (pow(FALLOFF_MODIFIER, distance / 500));
+	return m_baseDamage * (pow(RANGE_MODIFIER, distance / 500));
 }
 
 void Bullet::OnEnable()

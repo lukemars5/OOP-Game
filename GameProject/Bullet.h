@@ -21,7 +21,7 @@ public:
 
 private:
 	const float LIFETIME{ 1.5f };
-	const float FALLOFF_MODIFIER{ 0.25f };
+	const float RANGE_MODIFIER{ 0.45f };
 
 	float m_timer{ 0.0f };
 	float m_baseDamage{};
