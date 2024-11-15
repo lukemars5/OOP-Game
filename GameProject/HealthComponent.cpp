@@ -1,4 +1,7 @@
 #include "HealthComponent.h"
+#include "Game.h"
+#include "Zombie.h"
+#include "Player.h"
 
 HealthComponent::HealthComponent(Unit& owner, float maxHealth)
 	: m_owner(owner), m_maxHealth(maxHealth)
@@ -9,6 +12,15 @@ HealthComponent::HealthComponent(Unit& owner, float maxHealth)
 void HealthComponent::Damage(float amount)
 {
 	m_currentHealth -= amount;
+
+	if (dynamic_cast<Zombie*>(&m_owner))
+	{
+		Game::Get().IncreaseScore(amount);
+	}
+	else if (dynamic_cast<Player*>(&m_owner))
+	{
+		Game::Get().DecreaseScore(amount);
+	}
 
 	if (m_currentHealth <= 0.0f)
 	{

@@ -35,9 +35,13 @@ public:
 	void AddObject(GameObject* gameObject) { m_gameObjects.emplace_back(gameObject); }
 	void SetCrosshairOffset(const Vector2& offset);
 	Vector2 GetPlayerPosition() { return m_player->GetPosition(); }
+	void IncreaseScore(float amount);
+	void DecreaseScore(float amount);
 
 private:
 	Game() : m_d3d(nullptr) {}
+
+	float m_score{};
 
 	WinUtil& m_winUtil{ WinUtil::Get() };
 	MyD3D* m_d3d;

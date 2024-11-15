@@ -51,7 +51,7 @@ void Player::ResolveCollision(Unit* otherUnit)
 {
 	if (dynamic_cast<Zombie*>(otherUnit))	// Replace with an actual attack system in the Zombie class
 	{
-		m_isActive = false;
+		m_healthComponent->Damage(40.0f);
 	}
 }
 
