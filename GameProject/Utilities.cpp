@@ -55,6 +55,11 @@ float Utilities::DegreesToRadians(float angle)
 	return angle * PI / 180.0f;
 }
 
+float Utilities::GetRandomRange(float min, float max)
+{
+	return (max - min) * ((float)rand() / (float)RAND_MAX) + min;
+}
+
 bool Utilities::IsOnScreen(const Vector2& position, const Vector2& halfSize)
 {
 	Vector2 screen{ (float)WinUtil::Get().GetData().clientWidth, (float)WinUtil::Get().GetData().clientHeight };

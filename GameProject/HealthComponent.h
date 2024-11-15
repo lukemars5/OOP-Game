@@ -1,6 +1,13 @@
 #pragma once
 #include "Unit.h"
 
+enum class HealthUpdate
+{
+	NO_UPDATE,
+	PROPORTIONAL,
+	FULL,
+};
+
 class HealthComponent
 {
 public:
@@ -8,6 +15,8 @@ public:
 
 	void Damage(float damage);
 	void Heal(float heal);
+
+	void SetMaxHealth(float health, HealthUpdate healthUpdateMode);
 
 private:
 	float m_maxHealth{};

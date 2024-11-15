@@ -25,4 +25,5 @@ void ZombieSpawner::SpawnZombie()
 {
 	Zombie* zombie = m_zombiePool.SpawnObject();
 	zombie->SetPosition(Utilities::GetRandomPosition(false));
+	zombie->GetHealthComponent()->SetMaxHealth(Utilities::GetRandomRange(BASE_HEALTH * HEALTH_MIN_MULTIPLIER, BASE_HEALTH * HEALTH_MAX_MULTIPLIER), HealthUpdate::FULL);
 }

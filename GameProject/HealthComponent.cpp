@@ -13,7 +13,6 @@ void HealthComponent::Damage(float amount)
 	if (m_currentHealth <= 0.0f)
 	{
 		m_owner.SetActive(false);
-		m_currentHealth = m_maxHealth;
 	}
 }
 
@@ -25,4 +24,23 @@ void HealthComponent::Heal(float amount)
 	{
 		m_currentHealth = m_maxHealth;
 	}
+}
+
+void HealthComponent::SetMaxHealth(float health, HealthUpdate healthUpdateMode)
+{
+	switch (healthUpdateMode)
+	{
+	case HealthUpdate::NO_UPDATE:
+		break;
+	case HealthUpdate::PROPORTIONAL:
+		m_currentHealth *= health / m_maxHealth;
+		break;
+	case HealthUpdate::FULL:
+		m_currentHealth = health;
+		break;
+	default:
+		break;
+	}
+
+	m_maxHealth = health;
 }
