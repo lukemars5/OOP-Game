@@ -22,6 +22,8 @@ public:
 	bool IsReloading() const { return m_isReloading; }
 
 private:
+	void FinishReload();
+
 	MuzzleFlash& m_muzzleFlash;
 	Pool<Bullet>& m_bulletPool;
 
@@ -38,5 +40,4 @@ private:
 	bool m_canFire{ true };
 	bool m_isReloading{ false };
 
-	void FinishReload();
 };

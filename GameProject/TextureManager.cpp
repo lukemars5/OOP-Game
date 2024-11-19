@@ -35,7 +35,9 @@ void TextureManager::LoadTextures(MyD3D& d3d)
 			}
 			else
 			{
+#ifdef _DEBUG
 				WDBOUT(L"Unsupported texture format: " << filename << '\n');
+#endif
 				assert(false);
 			}
 		}

@@ -21,17 +21,19 @@ public:
 	HealthComponent* GetHealthComponent() const { return m_healthComponent; }
 
 private:
-	const Vector2 MUZZLE_OFFSET{ 95, 46 };		// From origin
 
-	Vector2 m_muzzlePosition{};
-	Gun* m_gun{ nullptr };
-	HealthComponent* m_healthComponent{ nullptr };
+	void HandleInput(const Input& input);
 
 	/// <returns>WASD vector</returns>
 	Vector2 GetMovementInput(const Keyboard::State& keyboard);
 	/// <returns>Absolute mouse coordinates</returns>
 	Vector2 GetRotationInput(const Mouse::State& mouse);
-	void HandleInput(const Input& input);
 	/// <returns>New muzzle position after rotation</returns>
 	Vector2 CalculateMuzzlePosition() const;
+
+	const Vector2 MUZZLE_OFFSET{ 95, 46 };		// From origin
+
+	Vector2 m_muzzlePosition{};
+	Gun* m_gun{ nullptr };
+	HealthComponent* m_healthComponent{ nullptr };
 };

@@ -23,12 +23,9 @@ void Unit::Render(SpriteBatch* spriteBatch)
 
 void Unit::ResolveCollision(Unit* otherUnit)
 {
+#ifdef _DEBUG
 	WDBOUT("Collision detected");
-}
-
-void Unit::ResolveCollision(Unit* otherUnit, const Vector2& overlap, float deltaTime)
-{
-	m_position += overlap / 2.0f * deltaTime;
+#endif
 }
 
 void Unit::ScaleBounds()

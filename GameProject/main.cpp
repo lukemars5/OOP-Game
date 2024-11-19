@@ -42,7 +42,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance, PSTR cmdLine, in
 
 	// No need to cache any singletons because this code is only run once
 	TextureManager::Get().LoadTextures(d3d);
+#ifdef _DEBUG
 	TextureManager::Get().ListTextures();
+#endif
 
 	Game::Get().Initialise(d3d);
 	Game::Get().Start();

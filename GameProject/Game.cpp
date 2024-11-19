@@ -101,14 +101,14 @@ void Game::Update(float deltaTime)
 
 void Game::Render()
 {
-	m_d3d->BeginRender(Vector4(0, 0, 0, 0));
+	m_d3d->BeginRender(Vector4::Zero);
 	m_spriteBatch->Begin();
 
 	for (size_t i = 0; i < m_gameObjects.size(); i++)
 	{
 		GameObject* gameObject{ m_gameObjects[i] };
 
-		if (gameObject->IsActive() && Utilities::IsOnScreen(gameObject->GetPosition(), gameObject->GetBounds() * gameObject->GetScale() / 2))
+		if (gameObject->IsActive())
 		{
 			gameObject->Render(m_spriteBatch);
 		}

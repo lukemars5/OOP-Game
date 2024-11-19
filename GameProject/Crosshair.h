@@ -10,10 +10,10 @@ public:
 	~Crosshair() = default;
 
 	void Update(float deltaTime) override;
+
 	void SetOffset(const Vector2& offset) { m_offset = offset; }
 
 private:
 	Input& m_input{ Input::Get() };
-
 	Vector2 m_offset{};
 };

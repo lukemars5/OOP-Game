@@ -2,6 +2,7 @@
 #include "Game.h"
 #include "Zombie.h"
 #include "Player.h"
+#include "D3DUtil.h"
 
 HealthComponent::HealthComponent(Unit& owner, float maxHealth)
 	: m_owner(owner), m_maxHealth(maxHealth)
@@ -16,6 +17,7 @@ void HealthComponent::Damage(float amount)
 	if (dynamic_cast<Zombie*>(&m_owner))
 	{
 		Game::Get().IncreaseScore(amount);
+		WDBOUT("Score: " << Game::Get().GetScore() / 10.0f);
 	}
 	else if (dynamic_cast<Player*>(&m_owner))
 	{

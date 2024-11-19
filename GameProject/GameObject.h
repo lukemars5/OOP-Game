@@ -14,10 +14,11 @@ public:
 
 	virtual void Update(float deltaTime) = 0;
 	virtual void Render(SpriteBatch* spriteBatch);
+
 	void SetActive(bool isActive) { m_isActive = isActive; }
+	void SetPosition(const Vector2& position) { m_position = position; }
 
 	bool IsActive() const { return m_isActive; }
-	void SetPosition(const Vector2& position) { m_position = position; }
 	float GetRotation() const { return m_rotation; }
 	Vector2 GetPosition() const { return m_position; }
 	Vector2 GetScale() const { return m_scale; }

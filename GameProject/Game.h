@@ -33,10 +33,13 @@ public:
 	void Render();
 	void CheckCollisions(int objectIndex, float deltaTime);
 	void AddObject(GameObject* gameObject) { m_gameObjects.emplace_back(gameObject); }
+	
 	void SetCrosshairOffset(const Vector2& offset);
-	Vector2 GetPlayerPosition() { return m_player->GetPosition(); }
 	void IncreaseScore(float amount);
 	void DecreaseScore(float amount);
+
+	Vector2 GetPlayerPosition() { return m_player->GetPosition(); }
+	float GetScore() { return m_score; }
 
 private:
 	Game() : m_d3d(nullptr) {}

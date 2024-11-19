@@ -45,15 +45,11 @@ float Bullet::CalculateDamage() const
 	return m_baseDamage * (pow(RANGE_MODIFIER, distance / 500));
 }
 
-void Bullet::OnEnable()
-{
-	m_timer = 0.0f;
-}
-
 void Bullet::SetAttributes(const Vector2& position, float rotation, float damage)
 {
 	using namespace Utilities;
 
+	m_timer = 0.0f;
 	m_position = position;
 	m_initialPosition = position;
 	m_rotation = rotation + DegreesToRadians(90.0f);
