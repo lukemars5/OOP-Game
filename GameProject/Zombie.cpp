@@ -24,16 +24,47 @@ void Zombie::Update(float deltaTime)
 	m_lastRotation = m_rotation;
 
 	m_direction = Game::Get().GetPlayerPosition() - m_position;
+	float distance = m_direction.Length();
 	m_direction.Normalize();
 	m_rotation = atan2(m_direction.y, m_direction.x);
 
 	m_position += m_direction * m_speed * deltaTime;
+
+	if (!m_isAttacking && distance <= ATTACK_DISTANCE)
+	{
+		StartAttack();
+	}
+
+	if (m_attackTimer > 0.0f)
+	{
+		m_attackTimer -= deltaTime;
+
+		if (distance > ATTACK_DISTANCE)
+		{
+			m_attackTimer = 0.0f;
+			m_isAttacking = false;
+		}
+		else if (m_attackTimer <= 0.0f)
+		{
+			FinishAttack(Game::Get().GetPlayer());
+		}
+	}
 }
 
 void Zombie::ResolveCollision(Unit* otherUnit)
 {
-	if (dynamic_cast<Bullet*>(otherUnit))
-	{
-		//m_isActive = false;
-	}
+	Unit::ResolveCollision(otherUnit);
+}
+
+void Zombie::StartAttack()
+{
+	m_attackTimer = ATTACK_DELAY;
+	m_isAttacking = true;
+}
+
+void Zombie::FinishAttack(Player* player)
+{
+	player->GetHealthComponent()->Damage(m_damage);
+	m_attackTimer = 0.0f;
+	m_isAttacking = false;
 }

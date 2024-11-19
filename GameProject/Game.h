@@ -39,7 +39,8 @@ public:
 	void DecreaseScore(float amount);
 
 	Vector2 GetPlayerPosition() { return m_player->GetPosition(); }
-	float GetScore() { return m_score; }
+	Player* GetPlayer() { return m_player; }
+	float GetScore() const { return m_score; }
 
 private:
 	Game() : m_d3d(nullptr) {}
