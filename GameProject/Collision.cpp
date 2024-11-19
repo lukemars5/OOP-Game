@@ -51,8 +51,8 @@ bool LineAlignedBoxTest(const Line& line, const Unit& unit)
 
 bool CircleCircleTest(const Unit& unitA, const Unit& unitB)
 {
-	const auto colliderA = unitA.GetColliderData();
-	const auto colliderB = unitB.GetColliderData();
+	const auto& colliderA = unitA.GetColliderData();
+	const auto& colliderB = unitB.GetColliderData();
 
 	Vector2 positionA{ unitA.GetPosition() + colliderA->offset };
 	Vector2 positionB{ unitB.GetPosition() + colliderB->offset };
@@ -64,23 +64,23 @@ bool CircleCircleTest(const Unit& unitA, const Unit& unitB)
 	return distance < colliderA->radius + colliderB->radius;
 }
 
-bool CircleCircleTest(const Unit& unitA, const Unit& unitB, Vector2& overlap)
+void ResolveCollision(Unit* unitA, Unit* unitB, float deltaTime)
 {
-	const auto colliderA = unitA.GetColliderData();
-	const auto colliderB = unitB.GetColliderData();
+	const auto& colliderA = unitA->GetColliderData();
+	const auto& colliderB = unitB->GetColliderData();
 
-	Vector2 positionA{ unitA.GetPosition() + colliderA->offset };
-	Vector2 positionB{ unitB.GetPosition() + colliderB->offset };
+	Vector2 positionA = unitA->GetPosition() + Vector2::Transform(colliderA->offset, Matrix::CreateRotationZ(unitA->GetRotation()));
+	Vector2 positionB = unitB->GetPosition() + Vector2::Transform(colliderB->offset, Matrix::CreateRotationZ(unitB->GetRotation()));
 
-	positionA = Vector2::Transform(positionA - unitA.GetPosition(), Matrix::CreateRotationZ(unitA.GetRotation())) + unitA.GetPosition();
-	positionB = Vector2::Transform(positionB - unitB.GetPosition(), Matrix::CreateRotationZ(unitB.GetRotation())) + unitB.GetPosition();
+	Vector2 direction = positionB - positionA;
+	float distance = direction.Length();
+	float overlap = (colliderA->radius + colliderB->radius) - distance;
 
-	const float distance{ (positionA - positionB).Length()};
-	if (distance < colliderA->radius + colliderB->radius)
+	if (overlap > 0)
 	{
-		overlap = Vector2((positionA.x + colliderA->radius - positionB.x + colliderB->radius), (positionA.y + colliderA->radius - positionB.y + colliderB->radius));
-		return true;
-	}
+		Vector2 collisionNormal = direction / distance;
 
-	return false;
+		unitA->SetPosition(unitA->GetPosition() - collisionNormal * (overlap / 2.0f));
+		unitB->SetPosition(unitB->GetPosition() + collisionNormal * (overlap / 2.0f));
+	}
 }

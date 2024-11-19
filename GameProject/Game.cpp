@@ -120,8 +120,6 @@ void Game::Render()
 
 void Game::CheckCollisions(int gameObjIndex, float deltaTime)
 {
-	// TODO: Implement a do...while loop to make sure there are no collisions before proceeding
-
 	for (size_t i = 0; i < m_gameObjects.size(); i++)
 	{
 		Unit* unitA{ dynamic_cast<Unit*>(m_gameObjects[gameObjIndex]) };
@@ -153,11 +151,9 @@ void Game::CheckCollisions(int gameObjIndex, float deltaTime)
 		}
 		else
 		{
-			Vector2 overlap{};
-			if (CircleCircleTest(*unitA, *unitB, overlap))
+			if (CircleCircleTest(*unitA, *unitB))
 			{
-				unitA->ResolveCollision(unitB, overlap, deltaTime);
-				unitB->ResolveCollision(unitA, -overlap, deltaTime);
+				ResolveCollision(unitA, unitB, deltaTime);
 				continue;
 			}
 		}
