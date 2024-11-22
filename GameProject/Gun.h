@@ -23,6 +23,7 @@ public:
 
 private:
 	void FinishReload();
+	void UpdateHUD();
 
 	MuzzleFlash& m_muzzleFlash;
 	Pool<Bullet>& m_bulletPool;

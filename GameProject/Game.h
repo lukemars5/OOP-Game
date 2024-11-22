@@ -11,6 +11,7 @@
 #include "Zombie.h"
 #include "ZombieSpawner.h"
 #include "Splat.h"
+#include "HUD.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -40,9 +41,10 @@ public:
 	void IncreaseScore(float amount);
 	void DecreaseScore(float amount);
 
-	Vector2 GetPlayerPosition() { return m_player->GetPosition(); }
-	Player* GetPlayer() { return m_player; }
+	Vector2 GetPlayerPosition() const { return m_player->GetPosition(); }
+	Player* GetPlayer() const { return m_player; }
 	float GetScore() const { return m_score; }
+	HUD* GetHUD() const { return m_hud; }
 
 private:
 	Game() : m_d3d(nullptr) {}
@@ -63,4 +65,5 @@ private:
 	Pool<Bullet>* m_bulletPool{ nullptr };
 	Pool<Zombie>* m_zombiePool{ nullptr };
 	Pool<Splat>* m_splatPool{ nullptr };
+	HUD* m_hud{ nullptr };
 };

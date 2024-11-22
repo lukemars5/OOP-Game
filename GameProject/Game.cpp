@@ -62,6 +62,8 @@ void Game::Initialise(MyD3D& d3d)
 	m_crosshair = new Crosshair(TextureManager::Get().GetTexture(L"crosshair.png"), true);
 	assert(m_crosshair);
 
+	m_hud = new HUD(d3d, L"../bin/fonts/agency_fb.spritefont");
+
 	m_zombieSpawner->SpawnZombie();
 }
 
@@ -116,6 +118,8 @@ void Game::Render()
 			gameObject->Render(m_spriteBatch);
 		}
 	}
+
+	m_hud->Render(m_spriteBatch);
 
 	m_spriteBatch->End();
 	m_d3d->EndRender();

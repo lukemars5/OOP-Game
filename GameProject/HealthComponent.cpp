@@ -26,8 +26,11 @@ void HealthComponent::Damage(float amount)
 
 	if (m_currentHealth <= 0.0f)
 	{
+		m_currentHealth = 0.0f;
 		m_owner.SetActive(false);
 	}
+
+	UpdateHUD();
 }
 
 void HealthComponent::Heal(float amount)
@@ -38,6 +41,8 @@ void HealthComponent::Heal(float amount)
 	{
 		m_currentHealth = m_maxHealth;
 	}
+
+	UpdateHUD();
 }
 
 void HealthComponent::SetMaxHealth(float health, HealthUpdate healthUpdateMode)
@@ -57,4 +62,12 @@ void HealthComponent::SetMaxHealth(float health, HealthUpdate healthUpdateMode)
 	}
 
 	m_maxHealth = health;
+}
+
+void HealthComponent::UpdateHUD()
+{
+	if (dynamic_cast<Player*>(&m_owner))
+	{
+		Game::Get().GetHUD()->GetHealthLabel()->SetContent("Health: " + std::to_string((int)m_currentHealth));
+	}
 }

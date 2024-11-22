@@ -1,6 +1,7 @@
 #include "Gun.h"
 #include "D3DUtil.h"
 #include "TextureManager.h"
+#include "Game.h"
 
 using namespace DirectX::SimpleMath;
 
@@ -42,7 +43,7 @@ void Gun::Fire()
 		Bullet* bullet = m_bulletPool.SpawnObject();
 		bullet->SetAttributes(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation(), m_damage);
 
-		WDBOUT("Ammo: " << m_currentAmmo << "/" << MAGAZINE_SIZE);
+		UpdateHUD();
 	}
 }
 
@@ -50,7 +51,6 @@ void Gun::Reload()
 {
 	if (m_currentAmmo > MAGAZINE_SIZE) return;	// Early return if magazine + chamber is full
 
-	WDBOUT("Reloading...");
 	m_reloadTimer = (m_currentAmmo > 0) ? TACTICAL_RELOAD_TIME : EMPTY_RELOAD_TIME;		// Tactical reload if there's still ammo, otherwise empty reload which is slower
 	WDBOUT("Reload time: " << m_reloadTimer);
 	m_isReloading = true;
@@ -64,14 +64,19 @@ void Gun::FinishReload()
 	if (m_currentAmmo > 0)
 	{
 		m_currentAmmo = MAGAZINE_SIZE + 1;	// Bullet in chamber for realism
-		WDBOUT("Ammo: " << m_currentAmmo - 1 << "+1/" << MAGAZINE_SIZE);
 	}
 	else
 	{
 		m_currentAmmo = MAGAZINE_SIZE;
-		WDBOUT("Ammo: " << m_currentAmmo << "/" << MAGAZINE_SIZE);
 	}
 
 	m_isReloading = false;
 	m_canFire = true;
+	UpdateHUD();
 }
+
+void Gun::UpdateHUD()
+{
+	Game::Get().GetHUD()->GetAmmoLabel()->SetContent("Ammo: " + std::to_string(m_currentAmmo));
+}
+

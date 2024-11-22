@@ -26,7 +26,7 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance, PSTR cmdLine, int showCmd)
 {
 	WinUtil& winUtil = WinUtil::Get();
-	int w(1024), h(768);
+	int w(1280), h(960);
 	if (!winUtil.InitMainWindow(w, h, hInstance, "Window", MainWndProc, true))
 	{
 		assert(false);
