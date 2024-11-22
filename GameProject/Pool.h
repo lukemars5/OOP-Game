@@ -1,17 +1,17 @@
 #pragma once
-#include "Unit.h"
+#include "GameObject.h"
 
 template <typename T>
 class Pool
 {
-	static_assert(std::is_base_of<Unit, T>::value, "T must be derived from Unit");
+	static_assert(std::is_base_of<GameObject, T>::value, "T must be derived from GameObject");
 
 public:
 	Pool(int initialSize, ID3D11ShaderResourceView* texture);
 	~Pool();
 
-	T* SpawnObject();
-	void DespawnObject(T* unit);
+	T* SpawnObject(bool createIfEmpty = true);
+	void DespawnObject(T* gameObject);
 
 private:
 	std::vector<T*> m_pool;
@@ -32,40 +32,58 @@ inline Pool<T>::Pool(int initialSize, ID3D11ShaderResourceView* texture) : m_tex
 template<typename T>
 inline Pool<T>::~Pool()
 {
-	for (T* unit : m_pool)
+	for (T* gameObject : m_pool)
 	{
-		delete unit;
-		unit = nullptr;
+		delete gameObject;
+		gameObject = nullptr;
 	}
 
 	m_pool.clear();
 }
 
 template<typename T>
-inline T* Pool<T>::SpawnObject()
+inline T* Pool<T>::SpawnObject(bool createIfEmpty)
 {
-	T* unit;
+	T* gameObject;
+	float highestLifeTime{};
+	int highestLifeTimeIndex{};
 
 	for (size_t i = 0; i < m_pool.size(); i++)
 	{
-		unit = m_pool[i];
+		gameObject = m_pool[i];
 
-		if (!unit->IsActive())
+		if (!gameObject->IsActive())
 		{
-			unit->SetActive(true);
-			return unit;
+			gameObject->SetActive(true);
+			return gameObject;
+		}
+		else if (gameObject->GetLifeTime() > highestLifeTime)
+		{
+			highestLifeTime = gameObject->GetLifeTime();
+			highestLifeTimeIndex = i;
 		}
 	}
 
-	// Create a new Unit if none are available
-	unit = new T(m_texture);
-	m_pool.emplace_back(unit);
-	unit->SetActive(true);
-	return unit;
+	// Create a new GameObject if none are available
+	if (createIfEmpty)
+	{
+		gameObject = new T(m_texture);
+		m_pool.emplace_back(gameObject);
+		gameObject->SetActive(true);
+		return gameObject;
+	}
+	else
+	{
+		gameObject = m_pool[highestLifeTimeIndex];
+
+		// Ensure variables are reset
+		gameObject->SetActive(false);
+		gameObject->SetActive(true);
+	}
 }
 
 template<typename T>
-inline void Pool<T>::DespawnObject(T* unit)
+inline void Pool<T>::DespawnObject(T* gameObject)
 {
-	unit->SetActive(false);
+	gameObject->SetActive(false);
 }

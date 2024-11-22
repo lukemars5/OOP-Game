@@ -34,6 +34,9 @@ void Game::Initialise(MyD3D& d3d)
 	Input::Get().Initialise();
 	srand(static_cast<unsigned>(time(nullptr)));
 
+	m_splatPool = new Pool<Splat>(50, TextureManager::Get().GetTexture(L"splatter.dds"));
+	assert(m_splatPool);
+
 	m_bulletPool = new Pool<Bullet>(25, TextureManager::Get().GetTexture(L"bullet.dds"));
 	assert(m_bulletPool);
 
@@ -158,6 +161,12 @@ void Game::CheckCollisions(int gameObjIndex, float deltaTime)
 			}
 		}
 	}
+}
+
+void Game::SpawnSplat(const Vector2& position, float rotation)
+{
+	Splat* splat{ m_splatPool->SpawnObject(false) };
+	splat->SetTransform(position, rotation);
 }
 
 void Game::SetCrosshairOffset(const Vector2& offset)

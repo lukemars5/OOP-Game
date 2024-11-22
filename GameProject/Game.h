@@ -10,6 +10,7 @@
 #include "Pool.h"
 #include "Zombie.h"
 #include "ZombieSpawner.h"
+#include "Splat.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -33,7 +34,8 @@ public:
 	void Render();
 	void CheckCollisions(int objectIndex, float deltaTime);
 	void AddObject(GameObject* gameObject) { m_gameObjects.emplace_back(gameObject); }
-	
+
+	void SpawnSplat(const Vector2& position, float rotation);
 	void SetCrosshairOffset(const Vector2& offset);
 	void IncreaseScore(float amount);
 	void DecreaseScore(float amount);
@@ -60,4 +62,5 @@ private:
 	ZombieSpawner* m_zombieSpawner{ nullptr };
 	Pool<Bullet>* m_bulletPool{ nullptr };
 	Pool<Zombie>* m_zombiePool{ nullptr };
+	Pool<Splat>* m_splatPool{ nullptr };
 };

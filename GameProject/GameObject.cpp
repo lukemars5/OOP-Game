@@ -18,10 +18,24 @@ GameObject::GameObject(ID3D11ShaderResourceView* texture, bool centreOrigin) : m
 	Game::Get().AddObject(this);
 }
 
+void GameObject::Update(float deltaTime)
+{
+	if (m_isActive)
+	{
+		m_lifeTime += deltaTime;
+	}
+}
+
 void GameObject::Render(SpriteBatch* spriteBatch)
 {
 	if (m_isActive)
 	{
 		spriteBatch->Draw(m_texture, m_position, nullptr, Colors::White, m_rotation, m_origin, m_scale);
 	}
+}
+
+void GameObject::SetActive(bool isActive)
+{
+	m_isActive = isActive;
+	m_lifeTime = 0.0f;
 }

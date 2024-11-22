@@ -16,7 +16,7 @@ public:
 	Unit(ID3D11ShaderResourceView* texture, bool centreOrigin) : GameObject(texture, centreOrigin) {}
 	~Unit() = default;
 
-	virtual void Update(float deltaTime) override = 0;
+	virtual void Update(float deltaTime) { GameObject::Update(deltaTime); }
 	void Render(SpriteBatch* spriteBatch) override;
 	virtual void ResolveCollision(Unit* otherUnit);
 

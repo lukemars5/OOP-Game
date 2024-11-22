@@ -49,6 +49,8 @@ void Zombie::Update(float deltaTime)
 			FinishAttack(Game::Get().GetPlayer());
 		}
 	}
+
+	Unit::Update(deltaTime);
 }
 
 void Zombie::ResolveCollision(Unit* otherUnit)

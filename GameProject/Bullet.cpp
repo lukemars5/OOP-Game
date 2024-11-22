@@ -1,6 +1,7 @@
 #include "Bullet.h"
 #include "Utilities.h"
 #include "Zombie.h"
+#include "Game.h"
 
 Bullet::Bullet(ID3D11ShaderResourceView* texture) : Unit(texture, false)
 {
@@ -10,7 +11,7 @@ Bullet::Bullet(ID3D11ShaderResourceView* texture) : Unit(texture, false)
 	ScaleBounds();
 
 	m_colliderData = new ColliderData();
-	m_colliderData->Initialise(Vector2::Zero, 5.0f);
+	m_colliderData->Initialise(Vector2::Zero, 2.5f);
 }
 
 void Bullet::Update(float deltaTime)
@@ -26,6 +27,8 @@ void Bullet::Update(float deltaTime)
 		SetActive(false);
 		m_timer = 0.0f;
 	}
+
+	Unit::Update(deltaTime);
 }
 
 void Bullet::ResolveCollision(Unit* otherUnit)
@@ -33,6 +36,7 @@ void Bullet::ResolveCollision(Unit* otherUnit)
 	if (Zombie* zombie = dynamic_cast<Zombie*>(otherUnit))
 	{
 		zombie->GetHealthComponent()->Damage(CalculateDamage());
+		Game::Get().SpawnSplat(m_position + (m_direction * zombie->GetColliderData()->radius * 2), m_rotation);
 		m_isActive = false;
 	}
 }

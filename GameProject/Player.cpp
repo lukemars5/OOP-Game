@@ -45,6 +45,8 @@ void Player::Update(float deltaTime)
 	HandleInput(input);
 
 	m_gun->Update(deltaTime, m_position + m_muzzlePosition * m_scale, m_rotation);
+
+	Unit::Update(deltaTime);
 }
 
 void Player::ResolveCollision(Unit* otherUnit)
