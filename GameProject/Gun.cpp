@@ -5,6 +5,11 @@
 
 using namespace DirectX::SimpleMath;
 
+Gun::Gun(MuzzleFlash& muzzleFlash, Pool<Bullet>& bulletPool) : m_muzzleFlash(muzzleFlash), m_bulletPool(bulletPool)
+{
+	UpdateHUD();
+}
+
 void Gun::Update(float deltaTime, const Vector2& position, float rotation)
 {
 	m_muzzleFlash.SetTransform(position, rotation);

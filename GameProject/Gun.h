@@ -12,7 +12,7 @@ using namespace DirectX::SimpleMath;
 class Gun
 {
 public:
-	Gun(MuzzleFlash& muzzleFlash, Pool<Bullet>& bulletPool) : m_muzzleFlash(muzzleFlash), m_bulletPool(bulletPool) {}
+	Gun(MuzzleFlash& muzzleFlash, Pool<Bullet>& bulletPool);
 
 	void Update(float deltaTime, const Vector2& position, float rotation);
 	void Fire();

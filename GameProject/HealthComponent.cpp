@@ -8,6 +8,7 @@ HealthComponent::HealthComponent(Unit& owner, float maxHealth)
 	: m_owner(owner), m_maxHealth(maxHealth)
 {
 	m_currentHealth = m_maxHealth;
+	UpdateHUD();
 }
 
 void HealthComponent::Damage(float amount)

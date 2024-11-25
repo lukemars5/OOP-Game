@@ -1,0 +1,11 @@
+#include "Label.h"
+#include <string>
+#include <SimpleMath.h>
+
+using namespace DirectX;
+using namespace DirectX::SimpleMath;
+
+void Label::SetContent(const std::string& text)
+{
+	m_content = text;
+}

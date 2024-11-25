@@ -34,6 +34,9 @@ void Game::Initialise(MyD3D& d3d)
 	Input::Get().Initialise();
 	srand(static_cast<unsigned>(time(nullptr)));
 
+	m_hud = new HUD(d3d, L"../bin/fonts/agency_fb.spritefont");
+	assert(m_hud);
+
 	m_splatPool = new Pool<Splat>(50, TextureManager::Get().GetTexture(L"splatter.dds"));
 	assert(m_splatPool);
 
@@ -61,8 +64,6 @@ void Game::Initialise(MyD3D& d3d)
 
 	m_crosshair = new Crosshair(TextureManager::Get().GetTexture(L"crosshair.png"), true);
 	assert(m_crosshair);
-
-	m_hud = new HUD(d3d, L"../bin/fonts/agency_fb.spritefont");
 
 	m_zombieSpawner->SpawnZombie();
 }

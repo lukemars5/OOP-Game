@@ -1,26 +1,13 @@
 #pragma once
-#include "GameObject.h"
+#include <vector>
 #include <SpriteFont.h>
-#include <string>
 #include <SimpleMath.h>
+#include <SpriteBatch.h>
 #include "D3D.h"
+#include "Label.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
-
-struct Label
-{
-	Label(std::string content, Vector2 position)
-	{
-		this->content = content;
-		this->position = position;
-	}
-
-	void SetContent(const std::string& text);
-
-	std::string content{};
-	Vector2 position{};
-};
 
 class HUD
 {
@@ -33,8 +20,8 @@ public:
 	Label* GetAmmoLabel() { return m_ammoLabel; }
 
 private:
-	Label* m_healthLabel = new Label("Health: 100", Vector2(500, 850));
-	Label* m_ammoLabel = new Label("Ammo: 17", Vector2(700, 850));
+	Label* m_healthLabel = new Label("Health: 0", Vector2(500, 850));
+	Label* m_ammoLabel = new Label("Ammo: 0", Vector2(700, 850));
 
 	DirectX::SpriteFont* m_font = nullptr;
 	std::vector<Label*> m_labels;
