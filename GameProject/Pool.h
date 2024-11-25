@@ -70,7 +70,6 @@ inline T* Pool<T>::SpawnObject(bool createIfEmpty)
 		gameObject = new T(m_texture);
 		m_pool.emplace_back(gameObject);
 		gameObject->SetActive(true);
-		return gameObject;
 	}
 	else
 	{
@@ -80,6 +79,8 @@ inline T* Pool<T>::SpawnObject(bool createIfEmpty)
 		gameObject->SetActive(false);
 		gameObject->SetActive(true);
 	}
+
+	return gameObject;
 }
 
 template<typename T>
