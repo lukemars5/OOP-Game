@@ -117,6 +117,7 @@
     <ClCompile Include="Splat.cpp" />
     <ClCompile Include="TextureManager.cpp" />
     <ClCompile Include="Unit.cpp" />
+    <ClCompile Include="Upgrade.cpp" />
     <ClCompile Include="Utilities.cpp" />
     <ClCompile Include="MuzzleFlash.cpp" />
     <ClCompile Include="WindowUtils.cpp" />
@@ -131,6 +132,7 @@
     <ClInclude Include="D3DUtil.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Gun.h" />
+    <ClInclude Include="Constants.h" />
     <ClInclude Include="HealthComponent.h" />
     <ClInclude Include="HUD.h" />
     <ClInclude Include="Input.h" />
@@ -143,6 +145,7 @@
     <ClInclude Include="TextureManager.h" />
     <ClInclude Include="Timer.h" />
     <ClInclude Include="Unit.h" />
+    <ClInclude Include="Upgrade.h" />
     <ClInclude Include="Utilities.h" />
     <ClInclude Include="MuzzleFlash.h" />
     <ClInclude Include="WindowUtils.h" />

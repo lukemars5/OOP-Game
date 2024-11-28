@@ -18,7 +18,7 @@ void HealthComponent::Damage(float amount)
 	if (dynamic_cast<Zombie*>(&m_owner))
 	{
 		Game::Get().IncreaseScore(amount);
-		WDBOUT("Score: " << Game::Get().GetScore() / 10.0f);
+		WDBOUT("Score: " << Game::Get().GetScore());
 	}
 	else if (dynamic_cast<Player*>(&m_owner))
 	{
@@ -27,6 +27,11 @@ void HealthComponent::Damage(float amount)
 
 	if (m_currentHealth <= 0.0f)
 	{
+		if (dynamic_cast<Zombie*>(&m_owner))
+		{
+			Game::Get().HandleZombieDeath(m_owner.GetPosition());
+		}
+
 		m_currentHealth = 0.0f;
 		m_owner.SetActive(false);
 	}

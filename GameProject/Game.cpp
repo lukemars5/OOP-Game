@@ -19,6 +19,8 @@
 #include "Zombie.h"
 #include "ZombieSpawner.h"
 #include "Line.h"
+#include "Upgrade.h"
+#include "Constants.h"
 
 Game::~Game()
 {
@@ -39,6 +41,9 @@ void Game::Initialise(MyD3D& d3d)
 
 	m_splatPool = new Pool<Splat>(50, TextureManager::Get().GetTexture(L"splatter.dds"));
 	assert(m_splatPool);
+
+	m_upgradePool = new Pool<Upgrade>(5, TextureManager::Get().GetTexture(L"upgrade.png"));
+	assert(m_upgradePool);
 
 	m_bulletPool = new Pool<Bullet>(25, TextureManager::Get().GetTexture(L"bullet.dds"));
 	assert(m_bulletPool);
@@ -159,11 +164,33 @@ void Game::CheckCollisions(int gameObjIndex, float deltaTime)
 		}
 		else
 		{
-			if (CircleCircleTest(*unitA, *unitB))
+			if ((dynamic_cast<Player*>(unitA) && dynamic_cast<Upgrade*>(unitB)) || (dynamic_cast<Player*>(unitB) && dynamic_cast<Upgrade*>(unitA)))
+			{
+				if (CircleCircleTest(*unitA, *unitB))
+				{
+					unitA->ResolveCollision(unitB);
+					unitB->ResolveCollision(unitA);
+					continue;
+				}
+			}
+			else if (CircleCircleTest(*unitA, *unitB))
 			{
 				ResolveCollision(unitA, unitB, deltaTime);
 				continue;
 			}
+		}
+	}
+}
+
+void Game::HandleZombieDeath(const Vector2& position)
+{
+	const int random{ rand() % 100 };
+	if (random < UPGRADE_CHANCE)
+	{
+		if (auto upgrade = m_upgradePool->SpawnObject(false))
+		{
+			upgrade->SetRandomUpgrade();
+			upgrade->SetPosition(position);
 		}
 	}
 }

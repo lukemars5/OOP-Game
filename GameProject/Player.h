@@ -4,6 +4,7 @@
 #include "Input.h"
 #include "Gun.h"
 #include "HealthComponent.h"
+#include "Upgrade.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -17,6 +18,8 @@ public:
 	void Initialise(Gun& gun);
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;
+
+	void ApplyUpgrade(EUpgradeType upgrade);
 
 	HealthComponent* GetHealthComponent() const { return m_healthComponent; }
 

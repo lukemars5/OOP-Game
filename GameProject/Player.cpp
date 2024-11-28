@@ -4,6 +4,7 @@
 #include "WindowUtils.h"
 #include "Game.h"
 #include "Zombie.h"
+#include "Upgrade.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -54,6 +55,23 @@ void Player::ResolveCollision(Unit* otherUnit)
 	if (dynamic_cast<Zombie*>(otherUnit))	// Replace with an actual attack system in the Zombie class
 	{
 		m_healthComponent->Damage(40.0f);
+	}
+}
+
+void Player::ApplyUpgrade(EUpgradeType upgrade)
+{
+	switch (upgrade)
+	{
+	case EUpgradeType::MINIGUN:
+		break;
+	case EUpgradeType::QUICK_RELOAD:
+		break;
+	case EUpgradeType::FULL_HEALTH:
+		break;
+	case EUpgradeType::SPEED_BOOST:
+		break;
+	default:
+		break;
 	}
 }
 

@@ -26,7 +26,7 @@ public:
 protected:
 	void ScaleBounds();
 
-	float m_speed{ 200.0f };
+	float m_speed{};
 	float m_lastRotation{};
 	Vector2 m_direction{};
 	Vector2 m_lastPosition{};
