@@ -17,12 +17,12 @@ public:
 	void Update(float deltaTime, const Vector2& position, float rotation);
 	void Fire();
 	void Reload();
+	void FinishReload();
 
 	bool CanFire() const { return m_canFire; }
 	bool IsReloading() const { return m_isReloading; }
 
 private:
-	void FinishReload();
 	void UpdateHUD();
 
 	MuzzleFlash& m_muzzleFlash;

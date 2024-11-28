@@ -5,6 +5,8 @@
 #include "Game.h"
 #include "Zombie.h"
 #include "Upgrade.h"
+#include "D3DUtil.h"
+#include "Constants.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -14,6 +16,7 @@ void Player::Initialise(Gun& gun)
 	m_gun = &gun;
 
 	m_speed = 100.0f;
+	m_baseSpeed = m_speed;
 	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2.0f, (WinUtil::Get().GetData().clientHeight / 2.0f));
 	m_scale = Vector2(0.375f, 0.375f);
 
@@ -47,6 +50,17 @@ void Player::Update(float deltaTime)
 
 	m_gun->Update(deltaTime, m_position + m_muzzlePosition * m_scale, m_rotation);
 
+	if (m_upgradeTimer > 0.0f)
+	{
+		m_upgradeTimer -= deltaTime;
+
+		if (m_upgradeTimer <= 0.0f)
+		{
+			m_hasActiveUpgrade = false;
+			ResetUpgrade();
+		}
+	}
+
 	Unit::Update(deltaTime);
 }
 
@@ -63,12 +77,20 @@ void Player::ApplyUpgrade(EUpgradeType upgrade)
 	switch (upgrade)
 	{
 	case EUpgradeType::MINIGUN:
+		if (m_upgradeTimer > 0.0f) return;
+		StartUpgrade(upgrade);
+		WDBOUT("Ability: minigun");
 		break;
 	case EUpgradeType::QUICK_RELOAD:
+		m_gun->FinishReload();
 		break;
 	case EUpgradeType::FULL_HEALTH:
+		m_healthComponent->Heal(500.0f);
 		break;
 	case EUpgradeType::SPEED_BOOST:
+		if (m_upgradeTimer > 0.0f) return;
+		StartUpgrade(upgrade);
+		m_speed *= SPEED_BOOST_MULT;
 		break;
 	default:
 		break;
@@ -116,6 +138,30 @@ void Player::HandleInput(const Input& input)
 	{
 		m_gun->Reload();
 	}
+}
+
+void Player::StartUpgrade(EUpgradeType upgrade)
+{
+	m_upgradeTimer = UPGRADE_TIME;
+	m_currentUpgrade = upgrade;
+	m_hasActiveUpgrade = true;
+}
+
+void Player::ResetUpgrade()
+{
+	switch (m_currentUpgrade)
+	{
+	case EUpgradeType::MINIGUN:
+		break;
+	case EUpgradeType::SPEED_BOOST:
+		m_speed = m_baseSpeed;
+		break;
+	default:
+		break;
+	}
+
+	m_currentUpgrade = static_cast<EUpgradeType>(-1);
+	m_hasActiveUpgrade = false;
 }
 
 Vector2 Player::CalculateMuzzlePosition() const

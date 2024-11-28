@@ -26,6 +26,8 @@ public:
 private:
 
 	void HandleInput(const Input& input);
+	void StartUpgrade(EUpgradeType upgrade);
+	void ResetUpgrade();
 
 	/// <returns>WASD vector</returns>
 	Vector2 GetMovementInput(const Keyboard::State& keyboard);
@@ -35,6 +37,12 @@ private:
 	Vector2 CalculateMuzzlePosition() const;
 
 	const Vector2 MUZZLE_OFFSET{ 95, 46 };		// From origin
+	const float UPGRADE_TIME{ 7.5f };
+
+	float m_baseSpeed{};
+	float m_upgradeTimer{};
+	bool m_hasActiveUpgrade{};
+	EUpgradeType m_currentUpgrade{};
 
 	Vector2 m_muzzlePosition{};
 	Gun* m_gun{ nullptr };
