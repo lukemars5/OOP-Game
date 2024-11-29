@@ -39,16 +39,16 @@ void Game::Initialise(MyD3D& d3d)
 	m_hud = new HUD(d3d, L"../bin/fonts/agency_fb.spritefont");
 	assert(m_hud);
 
-	m_splatPool = new Pool<Splat>(50, TextureManager::Get().GetTexture(L"splatter.dds"));
+	m_splatPool = new Pool<Splat>(125, TextureManager::Get().GetTexture(L"splatter.dds"));
 	assert(m_splatPool);
 
 	m_upgradePool = new Pool<Upgrade>(5, TextureManager::Get().GetTexture(L"upgrade.png"));
 	assert(m_upgradePool);
 
-	m_bulletPool = new Pool<Bullet>(25, TextureManager::Get().GetTexture(L"bullet.dds"));
+	m_bulletPool = new Pool<Bullet>(65, TextureManager::Get().GetTexture(L"bullet.dds"));
 	assert(m_bulletPool);
 
-	m_zombiePool = new Pool<Zombie>(50, TextureManager::Get().GetTexture(L"zombie.dds"));
+	m_zombiePool = new Pool<Zombie>(75, TextureManager::Get().GetTexture(L"zombie.dds"));
 	assert(m_zombiePool);
 
 	m_zombieSpawner = new ZombieSpawner(*m_zombiePool);

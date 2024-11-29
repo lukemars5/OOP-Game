@@ -40,13 +40,13 @@ void Gun::Fire()
 	if (m_currentAmmo > 0 && m_fireTimer <= 0.0f)
 	{
 		m_currentAmmo--;
-		m_fireTimer = ACTUAL_FIRE_RATE;
+		m_fireTimer = FIRE_RATE;
 		m_canFire = false;
 
 		m_muzzleFlash.StartFlash();
 
 		Bullet* bullet = m_bulletPool.SpawnObject();
-		bullet->SetAttributes(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation(), m_damage);
+		bullet->SetAttributes(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation(), BASE_DAMAGE);
 
 		UpdateHUD();
 	}
@@ -66,7 +66,11 @@ void Gun::FinishReload()
 {
 	m_reloadTimer = 0.0f;
 
-	if (m_currentAmmo > 0)
+	if (m_isMinigunActive)
+	{
+		m_currentAmmo = MINIGUN_MAGAZINE_SIZE;
+	}
+	else if (m_currentAmmo > 0)
 	{
 		m_currentAmmo = MAGAZINE_SIZE + 1;	// Bullet in chamber for realism
 	}
@@ -78,6 +82,34 @@ void Gun::FinishReload()
 	m_isReloading = false;
 	m_canFire = true;
 	UpdateHUD();
+}
+
+void Gun::ActivateMinigun()
+{
+	m_isMinigunActive = true;
+	m_fireMode = EFireMode::FullAuto;
+	m_damage = MINIGUN_DAMAGE;
+	m_fireRate = MINIGUN_FIRE_RATE;
+
+	if (!m_isReloading)
+	{
+		FinishReload();
+	}
+}
+
+void Gun::DeactivateMinigun()
+{
+	m_isMinigunActive = false;
+	m_fireMode = EFireMode::SemiAuto;
+	m_damage = BASE_DAMAGE;
+	m_fireRate = FIRE_RATE;
+	m_currentAmmo = MAGAZINE_SIZE;
+	UpdateHUD();
+}
+
+void Gun::SetFireMode(EFireMode fireMode)
+{
+	m_fireMode = fireMode;
 }
 
 void Gun::UpdateHUD()

@@ -77,9 +77,9 @@ void Player::ApplyUpgrade(EUpgradeType upgrade)
 	switch (upgrade)
 	{
 	case EUpgradeType::MINIGUN:
-		if (m_upgradeTimer > 0.0f) return;
+		if (m_hasActiveUpgrade) return;
 		StartUpgrade(upgrade);
-		WDBOUT("Ability: minigun");
+		m_gun->ActivateMinigun();
 		break;
 	case EUpgradeType::QUICK_RELOAD:
 		m_gun->FinishReload();
@@ -88,7 +88,7 @@ void Player::ApplyUpgrade(EUpgradeType upgrade)
 		m_healthComponent->Heal(500.0f);
 		break;
 	case EUpgradeType::SPEED_BOOST:
-		if (m_upgradeTimer > 0.0f) return;
+		if (m_hasActiveUpgrade) return;
 		StartUpgrade(upgrade);
 		m_speed *= SPEED_BOOST_MULT;
 		break;
@@ -129,9 +129,22 @@ Vector2 Player::GetRotationInput(const Mouse::State& mouse)
 
 void Player::HandleInput(const Input& input)
 {
-	if (input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::PRESSED && m_gun->CanFire())
+	switch (m_gun->GetFireMode())
 	{
-		m_gun->Fire();
+	case EFireMode::SemiAuto:
+		if (input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::PRESSED && m_gun->CanFire())
+		{
+			m_gun->Fire();
+		}
+		break;
+	case EFireMode::FullAuto:
+		if (input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::HELD && m_gun->CanFire())
+		{
+			m_gun->Fire();
+		}
+		break;
+	default:
+		assert(false);
 	}
 
 	if (input.GetKeyboardTracker().pressed.R && !m_gun->IsReloading())
@@ -152,6 +165,7 @@ void Player::ResetUpgrade()
 	switch (m_currentUpgrade)
 	{
 	case EUpgradeType::MINIGUN:
+		m_gun->DeactivateMinigun();
 		break;
 	case EUpgradeType::SPEED_BOOST:
 		m_speed = m_baseSpeed;

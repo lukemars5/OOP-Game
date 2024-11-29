@@ -9,6 +9,12 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
+enum class EFireMode
+{
+	SemiAuto,
+	FullAuto,
+};
+
 class Gun
 {
 public:
@@ -18,9 +24,14 @@ public:
 	void Fire();
 	void Reload();
 	void FinishReload();
+	void ActivateMinigun();
+	void DeactivateMinigun();
 
 	bool CanFire() const { return m_canFire; }
 	bool IsReloading() const { return m_isReloading; }
+	EFireMode GetFireMode() const { return m_fireMode; }
+
+	void SetFireMode(EFireMode fireMode);
 
 private:
 	void UpdateHUD();
@@ -30,15 +41,20 @@ private:
 
 	// Weapon data
 	const int MAGAZINE_SIZE{ 17 };
-	const int FIRE_RATE{ 1100 };									// Rounds per minute
-	const float ACTUAL_FIRE_RATE{ 1.0f / (FIRE_RATE / 60.0f) };		// Rounds per second
+	const int MINIGUN_MAGAZINE_SIZE{ 1500 };
+	const float FIRE_RATE{ 1.0f / (1100.0f / 60.0f) };		// Rounds per second
+	const float MINIGUN_FIRE_RATE{ 1.0f / (2500.0f / 60.0f) };		// Rounds per second
 	const float TACTICAL_RELOAD_TIME{ 2.165f };
 	const float EMPTY_RELOAD_TIME{ 3.0f };
+	const float BASE_DAMAGE{ 65.0f };
+	const float MINIGUN_DAMAGE{ 35.0f };
 	int m_currentAmmo{ MAGAZINE_SIZE };
-	float m_damage{ 65.0f };
+	float m_damage{ BASE_DAMAGE };
+	float m_fireRate{ FIRE_RATE };
 	float m_reloadTimer{ 0.0f };
 	float m_fireTimer{ 0.0f };
 	bool m_canFire{ true };
 	bool m_isReloading{ false };
-
+	bool m_isMinigunActive{ false };
+	EFireMode m_fireMode{ EFireMode::SemiAuto };
 };
