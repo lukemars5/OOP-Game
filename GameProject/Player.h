@@ -43,6 +43,7 @@ private:
 	float m_upgradeTimer{};
 	bool m_hasActiveUpgrade{};
 	EUpgradeType m_currentUpgrade{};
+	std::string m_currentUpgradeText{};
 
 	Vector2 m_muzzlePosition{};
 	Gun* m_gun{ nullptr };

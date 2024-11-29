@@ -9,3 +9,8 @@ void Label::SetContent(const std::string& text)
 {
 	m_content = text;
 }
+
+void Label::SetActive(bool active)
+{
+	m_isActive = active;
+}

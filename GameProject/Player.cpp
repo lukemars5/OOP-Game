@@ -79,6 +79,7 @@ void Player::ApplyUpgrade(EUpgradeType upgrade)
 		if (m_hasActiveUpgrade) return;
 		StartUpgrade(upgrade);
 		m_gun->ActivateMinigun();
+		m_currentUpgradeText = "Minigun";
 		break;
 	case EUpgradeType::QUICK_RELOAD:
 		m_gun->FinishReload();
@@ -90,15 +91,20 @@ void Player::ApplyUpgrade(EUpgradeType upgrade)
 		if (m_hasActiveUpgrade) return;
 		StartUpgrade(upgrade);
 		m_speed *= SPEED_BOOST_MULT;
+		m_currentUpgradeText = "Speed Boost";
 		break;
 	case EUpgradeType::INSTA_KILL:
 		if (m_hasActiveUpgrade) return;
 		StartUpgrade(upgrade);
 		m_gun->SetDamageMultiplier(1000.0f);
+		m_currentUpgradeText = "Insta-Kill";
 		break;
 	default:
 		break;
 	}
+
+	Game::Get().GetHUD()->GetUpgradeLabel()->SetContent("Upgrade: " + m_currentUpgradeText);
+	Game::Get().GetHUD()->GetUpgradeLabel()->SetActive(true);
 }
 
 Vector2 Player::GetMovementInput(const Keyboard::State& keyboard)
@@ -183,6 +189,7 @@ void Player::ResetUpgrade()
 
 	m_currentUpgrade = static_cast<EUpgradeType>(-1);
 	m_hasActiveUpgrade = false;
+	Game::Get().GetHUD()->GetUpgradeLabel()->SetActive(false);
 }
 
 Vector2 Player::CalculateMuzzlePosition() const
