@@ -7,6 +7,7 @@ enum class EUpgradeType
 	QUICK_RELOAD,
 	FULL_HEALTH,
 	SPEED_BOOST,
+	INSTA_KILL,
 	COUNT,
 };
 

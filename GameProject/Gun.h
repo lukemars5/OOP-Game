@@ -32,6 +32,7 @@ public:
 	EFireMode GetFireMode() const { return m_fireMode; }
 
 	void SetFireMode(EFireMode fireMode);
+	void SetDamageMultiplier(float multiplier);
 
 private:
 	void UpdateHUD();
@@ -50,6 +51,7 @@ private:
 	const float MINIGUN_DAMAGE{ 35.0f };
 	int m_currentAmmo{ MAGAZINE_SIZE };
 	float m_damage{ BASE_DAMAGE };
+	float m_damageMulitplier{ 1.0f };
 	float m_fireRate{ FIRE_RATE };
 	float m_reloadTimer{ 0.0f };
 	float m_fireTimer{ 0.0f };

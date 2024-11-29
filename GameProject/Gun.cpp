@@ -46,7 +46,7 @@ void Gun::Fire()
 		m_muzzleFlash.StartFlash();
 
 		Bullet* bullet = m_bulletPool.SpawnObject();
-		bullet->SetAttributes(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation(), BASE_DAMAGE);
+		bullet->SetAttributes(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation(), m_damage * m_damageMulitplier);
 
 		UpdateHUD();
 	}
@@ -110,6 +110,11 @@ void Gun::DeactivateMinigun()
 void Gun::SetFireMode(EFireMode fireMode)
 {
 	m_fireMode = fireMode;
+}
+
+void Gun::SetDamageMultiplier(float multiplier)
+{
+	m_damageMulitplier = multiplier;
 }
 
 void Gun::UpdateHUD()

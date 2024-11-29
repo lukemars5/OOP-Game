@@ -5,7 +5,6 @@
 #include "Game.h"
 #include "Zombie.h"
 #include "Upgrade.h"
-#include "D3DUtil.h"
 #include "Constants.h"
 
 using namespace DirectX;
@@ -92,6 +91,11 @@ void Player::ApplyUpgrade(EUpgradeType upgrade)
 		StartUpgrade(upgrade);
 		m_speed *= SPEED_BOOST_MULT;
 		break;
+	case EUpgradeType::INSTA_KILL:
+		if (m_hasActiveUpgrade) return;
+		StartUpgrade(upgrade);
+		m_gun->SetDamageMultiplier(1000.0f);
+		break;
 	default:
 		break;
 	}
@@ -169,6 +173,9 @@ void Player::ResetUpgrade()
 		break;
 	case EUpgradeType::SPEED_BOOST:
 		m_speed = m_baseSpeed;
+		break;
+	case EUpgradeType::INSTA_KILL:
+		m_gun->SetDamageMultiplier(1.0f);
 		break;
 	default:
 		break;
