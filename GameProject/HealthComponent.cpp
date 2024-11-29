@@ -11,9 +11,9 @@ HealthComponent::HealthComponent(Unit& owner, float maxHealth)
 	UpdateHUD();
 }
 
-void HealthComponent::Damage(float amount)
+void HealthComponent::Damage(float amount, float multiplier)
 {
-	m_currentHealth -= amount;
+	m_currentHealth -= amount * multiplier;
 
 	if (dynamic_cast<Zombie*>(&m_owner))
 	{

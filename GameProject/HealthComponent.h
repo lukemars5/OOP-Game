@@ -13,7 +13,7 @@ class HealthComponent
 public:
 	HealthComponent(Unit& owner, float maxHealth);
 
-	void Damage(float damage);
+	void Damage(float damage, float multiplier = 1.0f);
 	void Heal(float heal);
 
 	void SetMaxHealth(float health, HealthUpdate healthUpdateMode);

@@ -16,7 +16,7 @@ public:
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;
 
-	void SetAttributes(const Vector2& position, float rotation, float damage);
+	void SetAttributes(const Vector2& position, float rotation, float damage, float multiplier);
 
 private:
 	float CalculateDamage() const;
@@ -26,5 +26,6 @@ private:
 
 	float m_timer{ 0.0f };
 	float m_baseDamage{};
+	float m_multiplier{};
 	Vector2 m_initialPosition{};
 };

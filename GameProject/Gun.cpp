@@ -46,7 +46,7 @@ void Gun::Fire()
 		m_muzzleFlash.StartFlash();
 
 		Bullet* bullet = m_bulletPool.SpawnObject();
-		bullet->SetAttributes(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation(), m_damage * m_damageMulitplier);
+		bullet->SetAttributes(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation(), m_damage, m_damageMulitplier);
 
 		UpdateHUD();
 	}
