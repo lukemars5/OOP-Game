@@ -16,6 +16,8 @@ public:
 
 	void Render(SpriteBatch* spriteBatch);
 
+	void CentreLabelOrigin(Label* label);
+
 	Label* GetHealthLabel() { return m_healthLabel; }
 	Label* GetAmmoLabel() { return m_ammoLabel; }
 	Label* GetUpgradeLabel() { return m_upgradeLabel; }
@@ -23,8 +25,8 @@ public:
 private:
 	Label* m_healthLabel = new Label("Health: 0", Vector2(500, 850));
 	Label* m_ammoLabel = new Label("Ammo: 0", Vector2(700, 850));
-	Label* m_upgradeLabel = new Label("0", Vector2(640, 64));
+	Label* m_upgradeLabel = new Label("Upgrade: Speed Boost", Vector2(640, 64));
 
-	DirectX::SpriteFont* m_font = nullptr;
+	SpriteFont* m_font = nullptr;
 	std::vector<Label*> m_labels;
 };

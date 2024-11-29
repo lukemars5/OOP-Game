@@ -14,3 +14,13 @@ void Label::SetActive(bool active)
 {
 	m_isActive = active;
 }
+
+void Label::SetPosition(Vector2 position)
+{
+	m_position = position;
+}
+
+void Label::SetOrigin(Vector2 origin)
+{
+	m_origin = origin;
+}

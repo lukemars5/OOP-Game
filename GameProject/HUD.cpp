@@ -4,6 +4,7 @@
 #include <SpriteFont.h>
 #include "D3D.h"
 #include "Label.h"
+#include "WindowUtils.h"
 
 HUD::HUD(MyD3D& d3d, const wchar_t* filePath)
 {
@@ -13,6 +14,17 @@ HUD::HUD(MyD3D& d3d, const wchar_t* filePath)
 	m_labels.emplace_back(m_ammoLabel);
 	m_labels.emplace_back(m_upgradeLabel);
 	m_upgradeLabel->SetActive(false);
+
+	const Vector2 windowSize{ static_cast<float>(WinUtil::Get().GetData().clientWidth), static_cast<float>(WinUtil::Get().GetData().clientHeight) };
+
+	for (auto& label : m_labels)
+	{
+		CentreLabelOrigin(label);
+	}
+
+	m_healthLabel->SetPosition(Vector2(windowSize.x * 0.25f, windowSize.y * 0.85f));
+	m_ammoLabel->SetPosition(Vector2(windowSize.x * 0.75f, windowSize.y * 0.85f));
+	m_upgradeLabel->SetPosition(Vector2(windowSize.x * 0.5f, windowSize.y * 0.15f));
 }
 
 void HUD::Render(SpriteBatch* spriteBatch)
@@ -21,6 +33,11 @@ void HUD::Render(SpriteBatch* spriteBatch)
 	{
 		if (!label->IsActive()) return;
 
-		m_font->DrawString(spriteBatch, label->GetContent().c_str(), label->GetPosition());
+		m_font->DrawString(spriteBatch, label->GetContent().c_str(), label->GetPosition(), Colors::White, 0.0f, label->GetOrigin());
 	}
+}
+
+void HUD::CentreLabelOrigin(Label* label)
+{
+	label->SetOrigin(m_font->MeasureString(label->GetContent().c_str()) * 0.5f);
 }
