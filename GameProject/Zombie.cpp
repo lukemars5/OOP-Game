@@ -23,6 +23,12 @@ Zombie::~Zombie()
 	delete m_healthComponent;
 }
 
+void Zombie::Reset()
+{
+	m_isActive = false;
+	Unit::Reset();
+}
+
 void Zombie::Update(float deltaTime)
 {
 	m_lastPosition = m_position;

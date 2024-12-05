@@ -33,6 +33,18 @@ void Player::Initialise(Gun& gun)
 	SetActive(true);
 }
 
+void Player::Reset()
+{
+	m_speed = m_baseSpeed;
+	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2.0f, (WinUtil::Get().GetData().clientHeight / 2.0f));
+	m_healthComponent->SetCurrentHealth(100.0f);
+	m_isActive = true;
+	ResetUpgrade();
+
+	m_gun->Reset();
+	Unit::Reset();
+}
+
 void Player::Update(float deltaTime)
 {
 	m_lastPosition = m_position;

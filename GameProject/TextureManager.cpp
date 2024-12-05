@@ -14,6 +14,8 @@ TextureManager::~TextureManager()
 		texture.second->Release();
 		WDBOUT(L"Released texture: " << texture.first);
 	}
+
+	m_textures.clear();
 }
 
 void TextureManager::LoadTextures(MyD3D& d3d)

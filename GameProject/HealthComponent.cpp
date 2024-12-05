@@ -33,7 +33,7 @@ void HealthComponent::Damage(float amount, float multiplier)
 		}
 		else if (dynamic_cast<Player*>(&m_owner))
 		{
-			Game::Get().EndGameplay();	// Replace with game-over
+			Game::Get().GameOver();	// Replace with game-over
 		}
 
 		m_currentHealth = 0.0f;
@@ -72,6 +72,13 @@ void HealthComponent::SetMaxHealth(float health, HealthUpdate healthUpdateMode)
 	}
 
 	m_maxHealth = health;
+	UpdateHUD();
+}
+
+void HealthComponent::SetCurrentHealth(float health)
+{
+	m_currentHealth = health;
+	UpdateHUD();
 }
 
 void HealthComponent::UpdateHUD()

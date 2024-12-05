@@ -17,6 +17,7 @@ public:
 	~Player();
 	
 	void Initialise(Gun& gun);
+	void Reset() override;
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;
 

@@ -21,6 +21,12 @@ void ZombieSpawner::Update(float deltaTime)
 	}
 }
 
+void ZombieSpawner::Reset()
+{
+	m_currentSpawnTimer = INITIAL_SPAWN_TIMER;
+	m_spawnTimer = INITIAL_SPAWN_TIMER;
+}
+
 void ZombieSpawner::SpawnZombie()
 {
 	Zombie* zombie = m_zombiePool.SpawnObject();

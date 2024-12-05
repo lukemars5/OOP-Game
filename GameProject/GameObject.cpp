@@ -34,6 +34,11 @@ void GameObject::Render(SpriteBatch* spriteBatch)
 	}
 }
 
+void GameObject::Reset()
+{
+	m_lifeTime = 0.0f;
+}
+
 void GameObject::SetActive(bool isActive)
 {
 	m_isActive = isActive;

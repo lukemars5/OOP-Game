@@ -17,6 +17,7 @@ public:
 	void Heal(float heal);
 
 	void SetMaxHealth(float health, HealthUpdate healthUpdateMode);
+	void SetCurrentHealth(float health);
 
 private:
 	void UpdateHUD();

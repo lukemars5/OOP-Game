@@ -10,6 +10,19 @@ Gun::Gun(MuzzleFlash& muzzleFlash, Pool<Bullet>& bulletPool) : m_muzzleFlash(muz
 	UpdateHUD();
 }
 
+void Gun::Reset()
+{
+	m_currentAmmo = MAGAZINE_SIZE;
+	m_damage = BASE_DAMAGE;
+	m_fireRate = FIRE_RATE;
+	m_reloadTimer = 0.0f;
+	m_fireTimer = 0.0f;
+	m_canFire = true;
+	m_isReloading = false;
+	m_isMinigunActive = false;
+	m_fireMode = EFireMode::SemiAuto;
+}
+
 void Gun::Update(float deltaTime, const Vector2& position, float rotation)
 {
 	m_muzzleFlash.SetTransform(position, rotation);

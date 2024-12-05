@@ -33,6 +33,12 @@ void Unit::ResolveCollision(Unit* otherUnit)
 #endif
 }
 
+void Unit::Reset()
+{
+	GameObject::Reset();
+	m_lastPosition = Vector2::Zero;
+}
+
 void Unit::ScaleBounds()
 {
 	m_bounds *= m_scale;

@@ -14,6 +14,7 @@ public:
 
 	virtual void Update(float deltaTime);
 	virtual void Render(SpriteBatch* spriteBatch);
+	virtual void Reset();
 
 	void SetActive(bool isActive);
 	void SetPosition(const Vector2& position) { m_position = position; }

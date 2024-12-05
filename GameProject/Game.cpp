@@ -24,6 +24,8 @@
 
 Game::~Game()
 {
+	delete m_hud;
+	m_hud = nullptr;
 	ReleaseObjects();
 }
 
@@ -33,7 +35,9 @@ void Game::Initialise(MyD3D& d3d)
 	Input::Get().Initialise();
 	srand(static_cast<unsigned>(time(nullptr)));
 
-	LoadObjects(d3d);
+	m_hud = new HUD(*m_d3d, L"../bin/fonts/agency_fb.spritefont");
+	assert(m_hud);
+
 	Start();
 }
 
@@ -52,11 +56,14 @@ void Game::Start()
 	}
 }
 
-void Game::LoadObjects(MyD3D& d3d)
+void Game::StartGame()
 {
-	m_hud = new HUD(d3d, L"../bin/fonts/agency_fb.spritefont");
-	assert(m_hud);
+	m_gameState = EGameState::GAMEPLAY;
+	m_zombieSpawner->SpawnZombie();
+}
 
+void Game::LoadObjects()
+{
 	m_splatPool = new Pool<Splat>(125, TextureManager::Get().GetTexture(L"splatter.dds"));
 	assert(m_splatPool);
 
@@ -72,7 +79,7 @@ void Game::LoadObjects(MyD3D& d3d)
 	m_zombieSpawner = new ZombieSpawner(*m_zombiePool);
 	assert(m_zombieSpawner);
 
-	m_spriteBatch = new SpriteBatch(&d3d.GetDeviceCtx());
+	m_spriteBatch = new SpriteBatch(&m_d3d->GetDeviceCtx());
 	assert(m_spriteBatch);
 
 	m_muzzleFlash = new MuzzleFlash(TextureManager::Get().GetTexture(L"muzzle_flash.dds"));
@@ -87,78 +94,133 @@ void Game::LoadObjects(MyD3D& d3d)
 
 	m_crosshair = new Crosshair(TextureManager::Get().GetTexture(L"crosshair.png"), true);
 	assert(m_crosshair);
-
-	m_zombieSpawner->SpawnZombie();
 }
 
 void Game::ReleaseObjects()
 {
 	delete m_crosshair;
+	m_crosshair = nullptr;
 	delete m_player;
+	m_player = nullptr;
 	delete m_gun;
+	m_gun = nullptr;
 	delete m_muzzleFlash;
+	m_muzzleFlash = nullptr;
 	delete m_spriteBatch;
+	m_spriteBatch = nullptr;
 	delete m_zombieSpawner;
+	m_zombieSpawner = nullptr;
 	delete m_bulletPool;
+	m_bulletPool = nullptr;
+	delete m_zombiePool;
+	m_zombiePool = nullptr;
+	delete m_upgradePool;
+	m_upgradePool = nullptr;
 	delete m_splatPool;
-	delete m_hud;
+	m_splatPool = nullptr;
 
-	for (unsigned i = 0; i < m_gameObjects.size(); i++)
-	{
-		if (m_gameObjects[i])
-		{
-			delete m_gameObjects[i];
-		}
-	}
 	m_gameObjects.clear();
+}
+
+void Game::Restart()
+{
+	for (auto& gameObject : m_gameObjects)
+	{
+		gameObject->Reset();
+	}
+
+	m_zombieSpawner->Reset();
+	m_score = 0.0f;
+
+	StartGame();
 }
 
 void Game::EndGameplay()
 {
+	m_gameState = EGameState::MENU;
+
 	PostQuitMessage(0); // For testing, remove when game-over is implemented
 	ReleaseObjects();
 }
 
+void Game::GameOver()
+{
+	m_gameState = EGameState::GAME_OVER;
+
+	m_hud->ShowGameOverScreen(m_score);
+}
+
 void Game::Update(float deltaTime)
 {
-	Input::Get().Update();
+	Input& input = Input::Get();
+	input.Update();
 
-	m_zombieSpawner->Update(deltaTime);
-
-	for (size_t i = 0; i < m_gameObjects.size(); i++)
+	switch (m_gameState)
 	{
-		GameObject* gameObject{ m_gameObjects[i] };
-
-		if (gameObject->IsActive())
+	case EGameState::MENU:
+		if (input.GetKeyboardTracker().pressed.Space)
 		{
-			gameObject->Update(deltaTime);
+			LoadObjects();
+			StartGame();
+		}
+		break;
+	case EGameState::GAMEPLAY:
+		m_zombieSpawner->Update(deltaTime);
 
-			if (dynamic_cast<Unit*>(gameObject))
+		for (size_t i = 0; i < m_gameObjects.size(); i++)
+		{
+			GameObject* gameObject{ m_gameObjects[i] };
+
+			if (gameObject->IsActive())
 			{
-				CheckCollisions(i, deltaTime);
+				gameObject->Update(deltaTime);
+
+				if (dynamic_cast<Unit*>(gameObject))
+				{
+					CheckCollisions(i, deltaTime);
+				}
 			}
 		}
+		break;
+	case EGameState::GAME_OVER:
+		if (input.GetKeyboardTracker().pressed.Space)
+		{
+			Restart();
+		}
+		break;
+	default:
+		break;
+	}
+
+	if (input.GetKeyboardTracker().pressed.Q || input.GetKeyboardTracker().pressed.Escape)
+	{
+		PostQuitMessage(0);
 	}
 }
 
 void Game::Render()
 {
 	m_d3d->BeginRender(Vector4::Zero);
-	m_spriteBatch->Begin();
 
-	for (size_t i = 0; i < m_gameObjects.size(); i++)
+	if (m_gameState == EGameState::GAMEPLAY)
 	{
-		GameObject* gameObject{ m_gameObjects[i] };
+		m_spriteBatch->Begin();
 
-		if (gameObject->IsActive())
+		for (size_t i = 0; i < m_gameObjects.size(); i++)
 		{
-			gameObject->Render(m_spriteBatch);
+			GameObject* gameObject{ m_gameObjects[i] };
+
+			if (gameObject->IsActive())
+			{
+				gameObject->Render(m_spriteBatch);
+			}
 		}
+
+		m_hud->Render(m_spriteBatch);
+
+		m_spriteBatch->End();
 	}
 
-	m_hud->Render(m_spriteBatch);
-
-	m_spriteBatch->End();
 	m_d3d->EndRender();
 }
 

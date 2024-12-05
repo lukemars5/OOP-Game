@@ -20,6 +20,7 @@ class Gun
 public:
 	Gun(MuzzleFlash& muzzleFlash, Pool<Bullet>& bulletPool);
 
+	void Reset();
 	void Update(float deltaTime, const Vector2& position, float rotation);
 	void Fire();
 	void Reload();

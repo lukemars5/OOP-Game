@@ -18,6 +18,7 @@ public:
 	Upgrade() = delete;
 	Upgrade(ID3D11ShaderResourceView* texture);
 
+	void Reset() override;
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;
 

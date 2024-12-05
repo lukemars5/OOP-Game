@@ -19,6 +19,7 @@ public:
 	virtual void Update(float deltaTime) { GameObject::Update(deltaTime); }
 	void Render(SpriteBatch* spriteBatch) override;
 	virtual void ResolveCollision(Unit* otherUnit);
+	virtual void Reset();
 
 	Vector2 GetDirection() const { return m_direction; }
 	ColliderData* GetColliderData() const { return m_colliderData; }

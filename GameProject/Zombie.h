@@ -13,6 +13,7 @@ public:
 	Zombie(ID3D11ShaderResourceView* texture);
 	~Zombie();
 
+	void Reset() override;
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;
 

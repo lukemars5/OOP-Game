@@ -15,6 +15,7 @@ public:
 
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;
+	void Reset() override;
 
 	void SetAttributes(const Vector2& position, float rotation, float damage, float multiplier);
 

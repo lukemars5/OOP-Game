@@ -8,6 +8,7 @@ public:
 	MuzzleFlash(ID3D11ShaderResourceView* texture);
 	~MuzzleFlash() = default;
 
+	void Reset() override {}
 	void Update(float deltaTime) override;
 	void Render(SpriteBatch* spriteBatch) override;
 	void StartFlash();

@@ -41,6 +41,13 @@ void Bullet::ResolveCollision(Unit* otherUnit)
 	}
 }
 
+void Bullet::Reset()
+{
+	m_isActive = false;
+	m_timer = 0.0f;
+	Unit::Reset();
+}
+
 float Bullet::CalculateDamage() const
 {
 	const float distance{ (m_position - m_initialPosition).Length() };

@@ -6,6 +6,12 @@ Splat::Splat(ID3D11ShaderResourceView* texture) : GameObject(texture, false)
 	m_isActive = false;
 }
 
+void Splat::Reset()
+{
+	m_isActive = false;
+	GameObject::Reset();
+}
+
 void Splat::Render(SpriteBatch* spriteBatch)
 {
 	spriteBatch->Draw(m_texture, m_position, nullptr, m_colour, m_rotation + 1.5708f, m_origin, m_scale);

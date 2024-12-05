@@ -13,7 +13,9 @@ HUD::HUD(MyD3D& d3d, const wchar_t* filePath)
 	m_labels.emplace_back(m_healthLabel);
 	m_labels.emplace_back(m_ammoLabel);
 	m_labels.emplace_back(m_upgradeLabel);
+	m_labels.emplace_back(m_scoreLabel);
 	m_upgradeLabel->SetActive(false);
+	m_scoreLabel->SetActive(false);
 
 	const Vector2 windowSize{ static_cast<float>(WinUtil::Get().GetData().clientWidth), static_cast<float>(WinUtil::Get().GetData().clientHeight) };
 
@@ -46,6 +48,12 @@ void HUD::Render(SpriteBatch* spriteBatch)
 
 		m_font->DrawString(spriteBatch, label->GetContent().c_str(), label->GetPosition(), Colors::White, 0.0f, label->GetOrigin());
 	}
+}
+
+void HUD::ShowGameOverScreen(float m_score)
+{
+	m_scoreLabel->SetActive(true);
+	m_scoreLabel->SetContent("Score: " + std::to_string(static_cast<int>((m_score))));
 }
 
 void HUD::CentreLabelOrigin(Label* label)

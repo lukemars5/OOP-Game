@@ -12,6 +12,12 @@ Upgrade::Upgrade(ID3D11ShaderResourceView* texture) : Unit(texture, true)
 	m_isActive = false;
 }
 
+void Upgrade::Reset()
+{
+	m_isActive = false;
+	Unit::Reset();
+}
+
 void Upgrade::Update(float deltaTime)
 {
 	if (m_isActive)

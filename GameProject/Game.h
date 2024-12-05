@@ -17,6 +17,13 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
+enum class EGameState
+{
+	MENU,
+	GAMEPLAY,
+	GAME_OVER,
+};
+
 class Game
 {
 public:
@@ -31,9 +38,10 @@ public:
 	}
 
 	void Initialise(MyD3D& d3d);
-	void EndGameplay();
 	void Update(float deltaTime);
 	void Render();
+	void EndGameplay();
+	void GameOver();
 	void CheckCollisions(int objectIndex, float deltaTime);
 	void AddObject(GameObject* gameObject) { m_gameObjects.emplace_back(gameObject); }
 	void HandleZombieDeath(const Vector2& position);
@@ -51,9 +59,11 @@ public:
 private:
 	Game() : m_d3d(nullptr) {}
 
-	void LoadObjects(MyD3D& d3d);
+	void LoadObjects();
 	void Start();
+	void StartGame();
 	void ReleaseObjects();
+	void Restart();
 
 	float m_score{};
 
@@ -73,4 +83,5 @@ private:
 	Pool<Splat>* m_splatPool{ nullptr };
 	Pool<Upgrade>* m_upgradePool{ nullptr };
 	HUD* m_hud{ nullptr };
+	EGameState m_gameState{ EGameState::MENU };
 };

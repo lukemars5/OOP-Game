@@ -8,6 +8,7 @@ public:
 	ZombieSpawner(Pool<Zombie>& zombiePool) : m_zombiePool(zombiePool) {}
 	~ZombieSpawner() = default;
 
+	void Reset();
 	void Update(float deltaTime);
 	void SpawnZombie();
 
