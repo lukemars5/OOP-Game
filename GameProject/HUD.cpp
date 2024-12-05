@@ -27,6 +27,7 @@ HUD::HUD(MyD3D& d3d, const wchar_t* filePath)
 	m_healthLabel->SetPosition(Vector2(windowSize.x * 0.25f, windowSize.y * 0.85f));
 	m_ammoLabel->SetPosition(Vector2(windowSize.x * 0.75f, windowSize.y * 0.85f));
 	m_upgradeLabel->SetPosition(Vector2(windowSize.x * 0.5f, windowSize.y * 0.15f));
+	m_scoreLabel->SetPosition(Vector2(windowSize.x * 0.5f, windowSize.y * 0.15f));
 }
 
 HUD::~HUD()
@@ -44,16 +45,32 @@ void HUD::Render(SpriteBatch* spriteBatch)
 {
 	for each (Label* label in m_labels)
 	{
-		if (!label->IsActive()) return;
+		if (!label->IsActive()) continue;
 
 		m_font->DrawString(spriteBatch, label->GetContent().c_str(), label->GetPosition(), Colors::White, 0.0f, label->GetOrigin());
 	}
 }
 
-void HUD::ShowGameOverScreen(float m_score)
+void HUD::GameOver(float score)
 {
+	for (auto& label : m_labels)
+	{
+		label->SetActive(false);
+	}
+
 	m_scoreLabel->SetActive(true);
-	m_scoreLabel->SetContent("Score: " + std::to_string(static_cast<int>((m_score))));
+	m_scoreLabel->SetContent("Score: " + std::to_string(static_cast<int>((score))));
+}
+
+void HUD::Reset()
+{
+	for (auto& label : m_labels)
+	{
+		label->SetActive(true);
+	}
+
+	m_scoreLabel->SetActive(false);
+	m_scoreLabel->SetContent("Score: " + 0);
 }
 
 void HUD::CentreLabelOrigin(Label* label)

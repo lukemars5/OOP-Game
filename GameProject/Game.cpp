@@ -130,6 +130,7 @@ void Game::Restart()
 	}
 
 	m_zombieSpawner->Reset();
+	m_hud->Reset();
 	m_score = 0.0f;
 
 	StartGame();
@@ -147,7 +148,7 @@ void Game::GameOver()
 {
 	m_gameState = EGameState::GAME_OVER;
 
-	m_hud->ShowGameOverScreen(m_score);
+	m_hud->GameOver(m_score);
 }
 
 void Game::Update(float deltaTime)
@@ -202,17 +203,20 @@ void Game::Render()
 {
 	m_d3d->BeginRender(Vector4::Zero);
 
-	if (m_gameState == EGameState::GAMEPLAY)
+	if (m_gameState != EGameState::MENU)
 	{
 		m_spriteBatch->Begin();
 
-		for (size_t i = 0; i < m_gameObjects.size(); i++)
+		if (m_gameState == EGameState::GAMEPLAY)
 		{
-			GameObject* gameObject{ m_gameObjects[i] };
-
-			if (gameObject->IsActive())
+			for (size_t i = 0; i < m_gameObjects.size(); i++)
 			{
-				gameObject->Render(m_spriteBatch);
+				GameObject* gameObject{ m_gameObjects[i] };
+
+				if (gameObject->IsActive())
+				{
+					gameObject->Render(m_spriteBatch);
+				}
 			}
 		}
 

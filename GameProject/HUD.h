@@ -16,7 +16,8 @@ public:
 	~HUD();
 
 	void Render(SpriteBatch* spriteBatch);
-	void ShowGameOverScreen(float m_score);
+	void GameOver(float m_score);
+	void Reset();
 
 	void CentreLabelOrigin(Label* label);
 
