@@ -31,7 +31,7 @@ public:
 	}
 
 	void Initialise(MyD3D& d3d);
-	void Start();
+	void EndGameplay();
 	void Update(float deltaTime);
 	void Render();
 	void CheckCollisions(int objectIndex, float deltaTime);
@@ -50,6 +50,10 @@ public:
 
 private:
 	Game() : m_d3d(nullptr) {}
+
+	void LoadObjects(MyD3D& d3d);
+	void Start();
+	void ReleaseObjects();
 
 	float m_score{};
 

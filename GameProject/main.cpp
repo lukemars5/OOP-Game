@@ -47,7 +47,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance, PSTR cmdLine, in
 #endif
 
 	Game::Get().Initialise(d3d);
-	Game::Get().Start();
 
 #ifdef _DEBUG
 	d3d.ReleaseD3D(true);

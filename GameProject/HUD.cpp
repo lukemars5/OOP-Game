@@ -27,6 +27,17 @@ HUD::HUD(MyD3D& d3d, const wchar_t* filePath)
 	m_upgradeLabel->SetPosition(Vector2(windowSize.x * 0.5f, windowSize.y * 0.15f));
 }
 
+HUD::~HUD()
+{
+	delete m_font;
+
+	for (unsigned i = 0; i < m_labels.size(); i++)
+	{
+		delete m_labels[i];
+	}
+	m_labels.clear();
+}
+
 void HUD::Render(SpriteBatch* spriteBatch)
 {
 	for each (Label* label in m_labels)

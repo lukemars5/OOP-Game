@@ -31,6 +31,10 @@ void HealthComponent::Damage(float amount, float multiplier)
 		{
 			Game::Get().HandleZombieDeath(m_owner.GetPosition());
 		}
+		else if (dynamic_cast<Player*>(&m_owner))
+		{
+			Game::Get().EndGameplay();	// Replace with game-over
+		}
 
 		m_currentHealth = 0.0f;
 		m_owner.SetActive(false);

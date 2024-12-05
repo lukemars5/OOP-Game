@@ -11,6 +11,7 @@ class Zombie : public Unit
 public:
 	Zombie() = delete;
 	Zombie(ID3D11ShaderResourceView* texture);
+	~Zombie();
 
 	void Update(float deltaTime) override;
 	void ResolveCollision(Unit* otherUnit) override;

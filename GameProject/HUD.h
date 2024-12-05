@@ -13,6 +13,7 @@ class HUD
 {
 public:
 	HUD(MyD3D& d3d, const wchar_t* filePath);
+	~HUD();
 
 	void Render(SpriteBatch* spriteBatch);
 

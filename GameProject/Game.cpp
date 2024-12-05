@@ -24,10 +24,7 @@
 
 Game::~Game()
 {
-	delete m_spriteBatch;
-	m_spriteBatch = nullptr;
-
-	m_gameObjects.clear();
+	ReleaseObjects();
 }
 
 void Game::Initialise(MyD3D& d3d)
@@ -36,6 +33,27 @@ void Game::Initialise(MyD3D& d3d)
 	Input::Get().Initialise();
 	srand(static_cast<unsigned>(time(nullptr)));
 
+	LoadObjects(d3d);
+	Start();
+}
+
+void Game::Start()
+{
+	bool canUpdateRender;
+	float deltaTime = 0;
+	while (m_winUtil.BeginLoop(canUpdateRender))
+	{
+		if (canUpdateRender)
+		{
+			Update(deltaTime);
+			Render();
+		}
+		deltaTime = m_winUtil.EndLoop(canUpdateRender);
+	}
+}
+
+void Game::LoadObjects(MyD3D& d3d)
+{
 	m_hud = new HUD(d3d, L"../bin/fonts/agency_fb.spritefont");
 	assert(m_hud);
 
@@ -73,19 +91,32 @@ void Game::Initialise(MyD3D& d3d)
 	m_zombieSpawner->SpawnZombie();
 }
 
-void Game::Start()
+void Game::ReleaseObjects()
 {
-	bool canUpdateRender;
-	float deltaTime = 0;
-	while (m_winUtil.BeginLoop(canUpdateRender))
+	delete m_crosshair;
+	delete m_player;
+	delete m_gun;
+	delete m_muzzleFlash;
+	delete m_spriteBatch;
+	delete m_zombieSpawner;
+	delete m_bulletPool;
+	delete m_splatPool;
+	delete m_hud;
+
+	for (unsigned i = 0; i < m_gameObjects.size(); i++)
 	{
-		if (canUpdateRender)
+		if (m_gameObjects[i])
 		{
-			Update(deltaTime);
-			Render();
+			delete m_gameObjects[i];
 		}
-		deltaTime = m_winUtil.EndLoop(canUpdateRender);
 	}
+	m_gameObjects.clear();
+}
+
+void Game::EndGameplay()
+{
+	PostQuitMessage(0); // For testing, remove when game-over is implemented
+	ReleaseObjects();
 }
 
 void Game::Update(float deltaTime)

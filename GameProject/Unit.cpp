@@ -6,6 +6,11 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
+Unit::~Unit()
+{
+	delete m_colliderData;
+}
+
 void Unit::Render(SpriteBatch* spriteBatch)
 {
 	GameObject::Render(spriteBatch);

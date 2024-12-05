@@ -14,7 +14,7 @@ class Unit : public GameObject
 public:
 	Unit() = delete;
 	Unit(ID3D11ShaderResourceView* texture, bool centreOrigin) : GameObject(texture, centreOrigin) {}
-	~Unit() = default;
+	~Unit();
 
 	virtual void Update(float deltaTime) { GameObject::Update(deltaTime); }
 	void Render(SpriteBatch* spriteBatch) override;

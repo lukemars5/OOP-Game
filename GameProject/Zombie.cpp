@@ -18,6 +18,11 @@ Zombie::Zombie(ID3D11ShaderResourceView* texture) : Unit(texture, true)
 	m_healthComponent = new HealthComponent(*this, 100.0f);
 }
 
+Zombie::~Zombie()
+{
+	delete m_healthComponent;
+}
+
 void Zombie::Update(float deltaTime)
 {
 	m_lastPosition = m_position;

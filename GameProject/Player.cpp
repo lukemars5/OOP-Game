@@ -10,6 +10,11 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
+Player::~Player()
+{
+	delete m_healthComponent;
+}
+
 void Player::Initialise(Gun& gun)
 {
 	m_gun = &gun;

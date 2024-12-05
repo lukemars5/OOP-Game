@@ -14,6 +14,7 @@ class Player : public Unit
 public:
 	Player() = delete;
 	Player(ID3D11ShaderResourceView* texture, bool centreOrigin) : Unit(texture, centreOrigin) {}
+	~Player();
 	
 	void Initialise(Gun& gun);
 	void Update(float deltaTime) override;
