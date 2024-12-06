@@ -6,15 +6,21 @@
 
 using namespace std::literals;
 
-constexpr unsigned int iterations{ 100 };
+constexpr unsigned int iterations{ 500u };
+
 class Timer
 {
-protected:
+private:
 	std::chrono::time_point<std::chrono::high_resolution_clock> m_start;
 	std::chrono::time_point<std::chrono::high_resolution_clock> m_end;
-	std::chrono::nanoseconds m_elapsed{};
+	std::vector<std::chrono::nanoseconds> m_times{};
 
 public:
+	Timer()
+	{
+		m_times.reserve(iterations);
+	}
+
 	void start()
 	{
 		m_start = std::chrono::high_resolution_clock::now();
@@ -23,49 +29,13 @@ public:
 	void stop()
 	{
 		m_end = std::chrono::high_resolution_clock::now();
-		m_elapsed = m_end - m_start;
-	}
-
-	auto get_elapsed()
-	{
-		return m_elapsed;
-	}
-
-	/// <returns>Elapsed time in nanoseconds</returns>
-	long long get_elapsed_ns() const
-	{
-		return m_elapsed.count();
-	}
-
-	/// <returns>Elapsed time in milliseconds</returns>
-	long long get_elapsed_ms() const
-	{
-		return m_elapsed.count() * 1e-6;
-	}
-
-	/// <returns>Elapsed time in seconds</returns>
-	float get_elapsed_s() const
-	{
-		return m_elapsed.count() * 1e-9;
-	}
-};
-
-class AverageTimer : public Timer
-{
-private:
-	std::vector<std::chrono::nanoseconds> m_times{};
-
-public:
-	AverageTimer()
-	{
-		m_times.reserve(iterations);
-	}
-
-	void stop()
-	{
-		m_end = std::chrono::high_resolution_clock::now();
 
 		m_times.emplace_back(m_end - m_start);
+	}
+
+	void clear()
+	{
+		m_times.clear();
 	}
 
 	long long get_total_time_ns()
@@ -89,7 +59,7 @@ public:
 	long long get_min_time()
 	{
 		long long min_time{ LLONG_MAX };
-		for (int i = 0; i < m_times.size(); i++)
+		for (int i = 0; i < iterations; i++)
 		{
 			if (m_times[i].count() < min_time)
 			{
@@ -104,7 +74,7 @@ public:
 	long long get_max_time()
 	{
 		long long max_time{ 0 };
-		for (int i = 0; i < m_times.size(); i++)
+		for (int i = 0; i < iterations; i++)
 		{
 			if (m_times[i].count() > max_time)
 			{
@@ -113,6 +83,11 @@ public:
 		}
 
 		return max_time;
+	}
+
+	size_t get_times_size() const
+	{
+		return m_times.size();
 	}
 
 	void write_to_file(std::string test_name)
