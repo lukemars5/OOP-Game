@@ -101,15 +101,17 @@ void Gun::FinishReload()
 
 void Gun::ActivateMinigun()
 {
+	if (m_isReloading)
+	{
+		FinishReload();
+	}
+
 	m_isMinigunActive = true;
 	m_fireMode = EFireMode::FullAuto;
 	m_damage = MINIGUN_DAMAGE;
 	m_fireRate = MINIGUN_FIRE_RATE;
 
-	if (!m_isReloading)
-	{
-		FinishReload();
-	}
+	FinishReload();
 }
 
 void Gun::DeactivateMinigun()
