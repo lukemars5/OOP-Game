@@ -27,7 +27,7 @@ HUD::HUD(MyD3D& d3d, const wchar_t* filePath)
 	m_healthLabel->SetPosition(Vector2(windowSize.x * 0.25f, windowSize.y * 0.85f));
 	m_ammoLabel->SetPosition(Vector2(windowSize.x * 0.75f, windowSize.y * 0.85f));
 	m_upgradeLabel->SetPosition(Vector2(windowSize.x * 0.5f, windowSize.y * 0.15f));
-	m_scoreLabel->SetPosition(Vector2(windowSize.x * 0.5f, windowSize.y * 0.15f));
+	m_scoreLabel->SetPosition(Vector2(windowSize.x * 0.5f, windowSize.y * 0.5f));
 }
 
 HUD::~HUD()
@@ -47,7 +47,7 @@ void HUD::Render(SpriteBatch* spriteBatch)
 	{
 		if (!label->IsActive()) continue;
 
-		m_font->DrawString(spriteBatch, label->GetContent().c_str(), label->GetPosition(), Colors::White, 0.0f, label->GetOrigin());
+		m_font->DrawString(spriteBatch, label->GetContent().c_str(), label->GetPosition(), Colors::White, 0.0f, label->GetOrigin(), label->GetScale());
 	}
 }
 
@@ -72,5 +72,5 @@ void HUD::Reset()
 
 void HUD::CentreLabelOrigin(Label* label)
 {
-	label->SetOrigin(m_font->MeasureString(label->GetContent().c_str()) * 0.5f);
+	label->SetOrigin(m_font->MeasureString(label->GetContent().c_str()) * 0.5f * label->GetScale());
 }

@@ -24,3 +24,9 @@ void Label::SetOrigin(Vector2 origin)
 {
 	m_origin = origin;
 }
+
+void Label::SetFontScale(float scale)
+{
+	assert(scale > 0.0f);
+	m_scale = scale;
+}

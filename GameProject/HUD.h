@@ -27,10 +27,10 @@ public:
 	Label* GetScoreLabel() const { return m_scoreLabel; }
 
 private:
-	Label* m_healthLabel = new Label("Health: 0", Vector2(500, 850));
-	Label* m_ammoLabel = new Label("Ammo: 0", Vector2(700, 850));
-	Label* m_upgradeLabel = new Label("Upgrade: Speed Boost", Vector2(640, 64));
-	Label* m_scoreLabel = new Label("Score: 0", Vector2(640, 64));
+	Label* m_healthLabel = new Label("Health: 0");
+	Label* m_ammoLabel = new Label("Ammo: 0");
+	Label* m_upgradeLabel = new Label("Upgrade: Speed Boost");
+	Label* m_scoreLabel = new Label("Score: 0", 1.5f);
 
 	SpriteFont* m_font = nullptr;
 	std::vector<Label*> m_labels;
