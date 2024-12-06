@@ -21,6 +21,8 @@ void Gun::Reset()
 	m_isReloading = false;
 	m_isMinigunActive = false;
 	m_fireMode = EFireMode::SemiAuto;
+
+	UpdateHUD();
 }
 
 void Gun::Update(float deltaTime, const Vector2& position, float rotation)

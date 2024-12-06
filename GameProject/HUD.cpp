@@ -64,13 +64,10 @@ void HUD::GameOver(float score)
 
 void HUD::Reset()
 {
-	for (auto& label : m_labels)
-	{
-		label->SetActive(true);
-	}
-
+	m_ammoLabel->SetActive(true);
+	m_healthLabel->SetActive(true);
+	m_upgradeLabel->SetActive(false);
 	m_scoreLabel->SetActive(false);
-	m_scoreLabel->SetContent("Score: " + 0);
 }
 
 void HUD::CentreLabelOrigin(Label* label)
