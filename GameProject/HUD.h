@@ -23,12 +23,14 @@ public:
 
 	Label* GetHealthLabel() const { return m_healthLabel; }
 	Label* GetAmmoLabel() const { return m_ammoLabel; }
+	Label* GetReloadLabel() const { return m_reloadLabel; }
 	Label* GetUpgradeLabel() const { return m_upgradeLabel; }
 	Label* GetScoreLabel() const { return m_scoreLabel; }
 
 private:
 	Label* m_healthLabel = new Label("Health: 0");
 	Label* m_ammoLabel = new Label("Ammo: 0");
+	Label* m_reloadLabel = new Label("Reloading...");
 	Label* m_upgradeLabel = new Label("Upgrade: Speed Boost");
 	Label* m_scoreLabel = new Label("Score: 0", 1.5f);
 

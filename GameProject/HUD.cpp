@@ -12,8 +12,11 @@ HUD::HUD(MyD3D& d3d, const wchar_t* filePath)
 
 	m_labels.emplace_back(m_healthLabel);
 	m_labels.emplace_back(m_ammoLabel);
+	m_labels.emplace_back(m_reloadLabel);
 	m_labels.emplace_back(m_upgradeLabel);
 	m_labels.emplace_back(m_scoreLabel);
+
+	m_reloadLabel->SetActive(false);
 	m_upgradeLabel->SetActive(false);
 	m_scoreLabel->SetActive(false);
 
@@ -26,6 +29,7 @@ HUD::HUD(MyD3D& d3d, const wchar_t* filePath)
 
 	m_healthLabel->SetPosition(Vector2(windowSize.x * 0.25f, windowSize.y * 0.85f));
 	m_ammoLabel->SetPosition(Vector2(windowSize.x * 0.75f, windowSize.y * 0.85f));
+	m_reloadLabel->SetPosition(Vector2(windowSize.x * 0.5f, windowSize.y * 0.85f));
 	m_upgradeLabel->SetPosition(Vector2(windowSize.x * 0.5f, windowSize.y * 0.15f));
 	m_scoreLabel->SetPosition(Vector2(windowSize.x * 0.5f, windowSize.y * 0.5f));
 }

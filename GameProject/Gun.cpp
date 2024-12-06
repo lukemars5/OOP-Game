@@ -7,7 +7,7 @@ using namespace DirectX::SimpleMath;
 
 Gun::Gun(MuzzleFlash& muzzleFlash, Pool<Bullet>& bulletPool) : m_muzzleFlash(muzzleFlash), m_bulletPool(bulletPool)
 {
-	UpdateHUD();
+	UpdateAmmoLabel();
 }
 
 void Gun::Reset()
@@ -22,7 +22,7 @@ void Gun::Reset()
 	m_isMinigunActive = false;
 	m_fireMode = EFireMode::SemiAuto;
 
-	UpdateHUD();
+	UpdateAmmoLabel();
 }
 
 void Gun::Update(float deltaTime, const Vector2& position, float rotation)
@@ -63,7 +63,7 @@ void Gun::Fire()
 		Bullet* bullet = m_bulletPool.SpawnObject();
 		bullet->SetAttributes(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation(), m_damage, m_damageMulitplier);
 
-		UpdateHUD();
+		UpdateAmmoLabel();
 	}
 }
 
@@ -75,6 +75,7 @@ void Gun::Reload()
 	WDBOUT("Reload time: " << m_reloadTimer);
 	m_isReloading = true;
 	m_canFire = false;
+	UpdateReloadLabel();
 }
 
 void Gun::FinishReload()
@@ -96,7 +97,8 @@ void Gun::FinishReload()
 
 	m_isReloading = false;
 	m_canFire = true;
-	UpdateHUD();
+	UpdateAmmoLabel();
+	UpdateReloadLabel();
 }
 
 void Gun::ActivateMinigun()
@@ -121,7 +123,7 @@ void Gun::DeactivateMinigun()
 	m_damage = BASE_DAMAGE;
 	m_fireRate = FIRE_RATE;
 	m_currentAmmo = MAGAZINE_SIZE;
-	UpdateHUD();
+	UpdateAmmoLabel();
 }
 
 void Gun::SetFireMode(EFireMode fireMode)
@@ -134,8 +136,12 @@ void Gun::SetDamageMultiplier(float multiplier)
 	m_damageMulitplier = multiplier;
 }
 
-void Gun::UpdateHUD()
+void Gun::UpdateAmmoLabel()
 {
 	Game::Get().GetHUD()->GetAmmoLabel()->SetContent("Ammo: " + std::to_string(m_currentAmmo));
 }
 
+void Gun::UpdateReloadLabel()
+{
+	Game::Get().GetHUD()->GetReloadLabel()->SetActive(m_isReloading);
+}

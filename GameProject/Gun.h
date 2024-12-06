@@ -36,7 +36,8 @@ public:
 	void SetDamageMultiplier(float multiplier);
 
 private:
-	void UpdateHUD();
+	void UpdateAmmoLabel();
+	void UpdateReloadLabel();
 
 	MuzzleFlash& m_muzzleFlash;
 	Pool<Bullet>& m_bulletPool;
