@@ -246,7 +246,7 @@ HWND WinUtil::GetMainWnd() const
 }
 float WinUtil::GetAspectRatio() const
 {
-	return static_cast<float>(m_winData.clientWidth) / m_winData.clientHeight;
+	return static_cast<float>(m_winData.clientWidth) / static_cast<float>(m_winData.clientHeight);
 }
 
 int WinUtil::GetClientWidth() const
@@ -260,5 +260,5 @@ int WinUtil::GetClientHeight() const
 
 DirectX::SimpleMath::Vector2 WinUtil::GetWindowSize() const
 {
-	return DirectX::SimpleMath::Vector2(m_winData.clientWidth, m_winData.clientHeight);
+	return DirectX::SimpleMath::Vector2(static_cast<float>(m_winData.clientWidth), static_cast<float>(m_winData.clientHeight));
 }

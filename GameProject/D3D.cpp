@@ -264,6 +264,9 @@ void MyD3D::OnResize_Default(int clientWidth, int clientHeight)
 
 void MyD3D::ReleaseD3D(bool extraReporting)
 {
+	delete m_textureManager;
+	m_textureManager = nullptr;
+
 	//check if full screen - not advisable to exit in full screen mode
 	if (m_swapChain)
 	{
