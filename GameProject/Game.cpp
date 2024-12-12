@@ -64,16 +64,16 @@ void Game::StartGame()
 
 void Game::LoadObjects()
 {
-	m_splatPool = new Pool<Splat>(125, TextureManager::Get().GetTexture(L"splatter.dds"));
+	m_splatPool = new Pool<Splat>(125, m_d3d->GetTextureManager()->GetTexture("splatter.dds"));
 	assert(m_splatPool);
 
-	m_upgradePool = new Pool<Upgrade>(5, TextureManager::Get().GetTexture(L"upgrade.png"));
+	m_upgradePool = new Pool<Upgrade>(5, m_d3d->GetTextureManager()->GetTexture("upgrade.png"));
 	assert(m_upgradePool);
 
-	m_bulletPool = new Pool<Bullet>(65, TextureManager::Get().GetTexture(L"bullet.dds"));
+	m_bulletPool = new Pool<Bullet>(65, m_d3d->GetTextureManager()->GetTexture("bullet.dds"));
 	assert(m_bulletPool);
 
-	m_zombiePool = new Pool<Zombie>(75, TextureManager::Get().GetTexture(L"zombie.dds"));
+	m_zombiePool = new Pool<Zombie>(75, m_d3d->GetTextureManager()->GetTexture("zombie.dds"));
 	assert(m_zombiePool);
 
 	m_zombieSpawner = new ZombieSpawner(*m_zombiePool);
@@ -82,17 +82,17 @@ void Game::LoadObjects()
 	m_spriteBatch = new SpriteBatch(&m_d3d->GetDeviceCtx());
 	assert(m_spriteBatch);
 
-	m_muzzleFlash = new MuzzleFlash(TextureManager::Get().GetTexture(L"muzzle_flash.dds"));
+	m_muzzleFlash = new MuzzleFlash(m_d3d->GetTextureManager()->GetTexture("muzzle_flash.dds"));
 	assert(m_muzzleFlash);
 
 	m_gun = new Gun(*m_muzzleFlash, *m_bulletPool);
 	assert(m_gun);
 
-	m_player = new Player(TextureManager::Get().GetTexture(L"player.dds"), true);
+	m_player = new Player(m_d3d->GetTextureManager()->GetTexture("player.dds"), true);
 	m_player->Initialise(*m_gun);
 	assert(m_player);
 
-	m_crosshair = new Crosshair(TextureManager::Get().GetTexture(L"crosshair.png"), true);
+	m_crosshair = new Crosshair(m_d3d->GetTextureManager()->GetTexture("crosshair.png"), true);
 	assert(m_crosshair);
 }
 

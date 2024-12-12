@@ -4,10 +4,15 @@
 #include <string>
 #include <SimpleMath.h>
 
+#include "TextureManager.h"
+
+class TextureManager;
+
 // Wrap up DirectX11 - the minimum bits we need to render
 class MyD3D
 {
 public:
+	MyD3D() = default;
 
 	//main start up function
 	bool InitDirect3D();
@@ -29,24 +34,24 @@ public:
 	//is everything setup OK?
 	bool GetDeviceReady() const
 	{
-		return mpd3dDevice != nullptr;
+		return m_d3dDevice != nullptr;
 	}
 	ID3D11Device& GetDevice()
 	{
 		assert(GetDeviceReady());
-		return *mpd3dDevice;
+		return *m_d3dDevice;
 	}
 	ID3D11DeviceContext& GetDeviceCtx()
 	{
 		assert(GetDeviceReady());
-		return *mpd3dImmediateContext;
+		return *m_d3dImmediateContext;
 	}
-	//see mpOnResize
+	//see m_onResize
 	void OnResize(int sw, int sh, MyD3D& d3d)
 	{
-		if (mpOnResize)
+		if (m_onResize)
 		{
-			mpOnResize(sw, sh, d3d);
+			m_onResize(sw, sh, d3d);
 		}
 		else
 		{
@@ -55,37 +60,41 @@ public:
 	}
 	const std::wstring& GetGPUDesc() const
 	{
-		return mGPUDesc;
+		return m_gpuDesc;
 	}
 
+	TextureManager* GetTextureManager();
+
 private:
+	TextureManager* m_textureManager{ nullptr };
+
 	//what type of gpu have we got - hopefully a hardware one
-	D3D_DRIVER_TYPE md3dDriverType = D3D_DRIVER_TYPE_UNKNOWN;
+	D3D_DRIVER_TYPE m_d3dDriverType = D3D_DRIVER_TYPE_UNKNOWN;
 	//texture multisampling quality level supported
-	UINT m4xMsaaQuality = 0;
+	UINT m_4xMsaaQuality = 0;
 	//depth buffer for sorting pixels by distance from camera
-	ID3D11Texture2D* mpDepthStencilBuffer = nullptr;
-	bool mEnable4xMsaa = true;
+	ID3D11Texture2D* m_depthStencilBuffer = nullptr;
+	bool m_enable4xMsaa = true;
 	//running in a window?
-	bool mWindowed = false;
+	bool m_windowed = false;
 	//main handle used to create resources and access D3D
-	ID3D11Device* mpd3dDevice = nullptr;
+	ID3D11Device* m_d3dDevice = nullptr;
 	//a handle off the device we can use to give rendering commands
-	ID3D11DeviceContext* mpd3dImmediateContext = nullptr;
+	ID3D11DeviceContext* m_d3dImmediateContext = nullptr;
 	//a number of surfaces we can render onto and then display
-	IDXGISwapChain* mpSwapChain = nullptr;
+	IDXGISwapChain* m_swapChain = nullptr;
 	//when we render things, where do the go?
-	ID3D11RenderTargetView* mpRenderTargetView = nullptr;
+	ID3D11RenderTargetView* m_renderTargetView = nullptr;
 	//when rendering we can test the depth of pixels, usually so we
 	//avoid rendering anything that is behind something else
-	ID3D11DepthStencilView* mpDepthStencilView = nullptr;
+	ID3D11DepthStencilView* m_depthStencilView = nullptr;
 	//position, height, width, min+max depth of the view we are rendering
-	D3D11_VIEWPORT mScreenViewport;
+	D3D11_VIEWPORT m_screenViewport;
 	//a function to call when we ALT+ENTER or drag the window
 	//two parameters are width/height of the new window and this
-	void(*mpOnResize)(int, int, MyD3D&) = nullptr;
+	void(*m_onResize)(int, int, MyD3D&) = nullptr;
 	//gpu description
-	std::wstring mGPUDesc;
+	std::wstring m_gpuDesc;
 
 	//heavy lifting to start D3D11
 	void CreateD3D(D3D_FEATURE_LEVEL desiredFeatureLevel = D3D_FEATURE_LEVEL_11_0);

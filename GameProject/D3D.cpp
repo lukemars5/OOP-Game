@@ -8,24 +8,54 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
+bool MyD3D::InitDirect3D()
+{
+	// Create the device and device context.
+	CreateD3D();
+
+	CheckMultiSamplingSupport(m_4xMsaaQuality);
+
+	WinUtil& winUtil = WinUtil::Get();
+	int w = winUtil.GetClientWidth();
+	int h = winUtil.GetClientHeight();
+	DXGI_SWAP_CHAIN_DESC sd;
+	CreateSwapChainDescription(sd, winUtil.GetMainWnd(), true, w, h);
+	CreateSwapChain(sd);
+
+	m_textureManager = new TextureManager(*this);
+
+	// The remaining steps that need to be carried out for d3d creation
+	// also need to be executed every time the window is resized.  So
+	// just call the OnResize method here to avoid code duplication.
+
+	OnResize(w, h, *this);
+
+	return true;
+}
+
 void MyD3D::BeginRender(const Vector4& colour)
 {
-	mpd3dImmediateContext->ClearRenderTargetView(mpRenderTargetView, reinterpret_cast<const float*>(&colour));
-	mpd3dImmediateContext->ClearDepthStencilView(mpDepthStencilView, D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.0f, 0);
+	m_d3dImmediateContext->ClearRenderTargetView(m_renderTargetView, reinterpret_cast<const float*>(&colour));
+	m_d3dImmediateContext->ClearDepthStencilView(m_depthStencilView, D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.0f, 0);
 }
 
 void MyD3D::EndRender()
 {
-	HR(mpSwapChain->Present(0, 0));
+	HR(m_swapChain->Present(0, 0));
+}
+
+TextureManager* MyD3D::GetTextureManager()
+{
+	return m_textureManager;
 }
 
 // Resize the swap chain and recreate the render target view.
 void MyD3D::ResizeSwapChain(int screenWidth, int screenHeight)
 {
-	HR(mpSwapChain->ResizeBuffers(2, screenWidth, screenHeight, DXGI_FORMAT_R8G8B8A8_UNORM, 0));
+	HR(m_swapChain->ResizeBuffers(2, screenWidth, screenHeight, DXGI_FORMAT_R8G8B8A8_UNORM, 0));
 	ID3D11Texture2D* backBuffer;
-	HR(mpSwapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), reinterpret_cast<void**>(&backBuffer)));
-	HR(mpd3dDevice->CreateRenderTargetView(backBuffer, 0, &mpRenderTargetView));
+	HR(m_swapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), reinterpret_cast<void**>(&backBuffer)));
+	HR(m_d3dDevice->CreateRenderTargetView(backBuffer, 0, &m_renderTargetView));
 	ReleaseCOM(backBuffer);
 }
 
@@ -42,7 +72,7 @@ void MyD3D::CreateDepthStencilDescription(D3D11_TEXTURE2D_DESC& dsd, int screenW
 	if (msaa4X)
 	{
 		dsd.SampleDesc.Count = 4;
-		dsd.SampleDesc.Quality = m4xMsaaQuality - 1;
+		dsd.SampleDesc.Quality = m_4xMsaaQuality - 1;
 	}
 	// No MSAA
 	else
@@ -59,26 +89,26 @@ void MyD3D::CreateDepthStencilDescription(D3D11_TEXTURE2D_DESC& dsd, int screenW
 
 void MyD3D::CreateDepthStencilBufferAndView(D3D11_TEXTURE2D_DESC& dsd)
 {
-	HR(mpd3dDevice->CreateTexture2D(&dsd, 0, &mpDepthStencilBuffer));
-	HR(mpd3dDevice->CreateDepthStencilView(mpDepthStencilBuffer, 0, &mpDepthStencilView));
+	HR(m_d3dDevice->CreateTexture2D(&dsd, 0, &m_depthStencilBuffer));
+	HR(m_d3dDevice->CreateDepthStencilView(m_depthStencilBuffer, 0, &m_depthStencilView));
 }
 
 void MyD3D::BindRenderTargetViewAndDepthStencilView()
 {
-	mpd3dImmediateContext->OMSetRenderTargets(1, &mpRenderTargetView, mpDepthStencilView);
+	m_d3dImmediateContext->OMSetRenderTargets(1, &m_renderTargetView, m_depthStencilView);
 }
 
 // Set the viewport transform.
 void MyD3D::SetViewportDimensions(int screenWidth, int screenHeight)
 {
-	mScreenViewport.TopLeftX = 0;
-	mScreenViewport.TopLeftY = 0;
-	mScreenViewport.Width = static_cast<float>(screenWidth);
-	mScreenViewport.Height = static_cast<float>(screenHeight);
-	mScreenViewport.MinDepth = 0.0f;
-	mScreenViewport.MaxDepth = 1.0f;
+	m_screenViewport.TopLeftX = 0;
+	m_screenViewport.TopLeftY = 0;
+	m_screenViewport.Width = static_cast<float>(screenWidth);
+	m_screenViewport.Height = static_cast<float>(screenHeight);
+	m_screenViewport.MinDepth = 0.0f;
+	m_screenViewport.MaxDepth = 1.0f;
 
-	mpd3dImmediateContext->RSSetViewports(1, &mScreenViewport);
+	m_d3dImmediateContext->RSSetViewports(1, &m_screenViewport);
 }
 
 //start your engines!
@@ -89,7 +119,7 @@ void MyD3D::CreateD3D(D3D_FEATURE_LEVEL desiredFeatureLevel)
 	createDeviceFlags |= D3D11_CREATE_DEVICE_DEBUG;
 #endif
 
-	md3dDriverType = D3D_DRIVER_TYPE_UNKNOWN;// D3D_DRIVER_TYPE_HARDWARE;
+	m_d3dDriverType = D3D_DRIVER_TYPE_UNKNOWN;// D3D_DRIVER_TYPE_HARDWARE;
 
 	//figure out how many gpus we have
 	IDXGIAdapter* pAdapter;
@@ -107,7 +137,7 @@ void MyD3D::CreateD3D(D3D_FEATURE_LEVEL desiredFeatureLevel)
 		{
 			useIdx = i;
 			mostRam = desc.DedicatedVideoMemory;
-			mGPUDesc = desc.Description;
+			m_gpuDesc = desc.Description;
 		}
 	}
 	if (pFactory)
@@ -117,14 +147,14 @@ void MyD3D::CreateD3D(D3D_FEATURE_LEVEL desiredFeatureLevel)
 	D3D_FEATURE_LEVEL featureLevel;
 	HR(D3D11CreateDevice(
 		vAdapters[useIdx],                 // default adapter
-		md3dDriverType,
+		m_d3dDriverType,
 		0,                 // no software device
 		createDeviceFlags,
 		0, 0,              // default feature level array
 		D3D11_SDK_VERSION,
-		&mpd3dDevice,
+		&m_d3dDevice,
 		&featureLevel,
-		&mpd3dImmediateContext));
+		&m_d3dImmediateContext));
 
 	if (featureLevel != desiredFeatureLevel)
 	{
@@ -140,7 +170,7 @@ void MyD3D::CheckMultiSamplingSupport(UINT& quality4xMsaa)
 	// All Direct3D 11 capable devices support 4X MSAA for all render 
 	// target formats, so we only need to check quality support.
 	// 4XMSAA looks good!
-	HR(mpd3dDevice->CheckMultisampleQualityLevels(
+	HR(m_d3dDevice->CheckMultisampleQualityLevels(
 		DXGI_FORMAT_R8G8B8A8_UNORM, 4, &quality4xMsaa));
 
 	//if zero was returned then the hardware cannot do it
@@ -160,10 +190,10 @@ void MyD3D::CreateSwapChainDescription(DXGI_SWAP_CHAIN_DESC& sd, HWND hMainWnd, 
 	sd.BufferDesc.Scaling = DXGI_MODE_SCALING_UNSPECIFIED;
 
 	// Use 4X MSAA? 
-	if (mEnable4xMsaa)
+	if (m_enable4xMsaa)
 	{
 		sd.SampleDesc.Count = 4;
-		sd.SampleDesc.Quality = m4xMsaaQuality - 1;
+		sd.SampleDesc.Quality = m_4xMsaaQuality - 1;
 	}
 	// No MSAA
 	else
@@ -179,7 +209,7 @@ void MyD3D::CreateSwapChainDescription(DXGI_SWAP_CHAIN_DESC& sd, HWND hMainWnd, 
 	sd.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
 	sd.Flags = 0;
 
-	mWindowed = windowed;
+	m_windowed = windowed;
 }
 
 void MyD3D::CreateSwapChain(DXGI_SWAP_CHAIN_DESC& sd)
@@ -190,7 +220,7 @@ void MyD3D::CreateSwapChain(DXGI_SWAP_CHAIN_DESC& sd)
 	// This function is being called with a device from a different IDXGIFactory."
 
 	IDXGIDevice* dxgiDevice = 0;
-	HR(mpd3dDevice->QueryInterface(__uuidof(IDXGIDevice), (void**)&dxgiDevice));
+	HR(m_d3dDevice->QueryInterface(__uuidof(IDXGIDevice), (void**)&dxgiDevice));
 
 	IDXGIAdapter* dxgiAdapter = 0;
 	HR(dxgiDevice->GetParent(__uuidof(IDXGIAdapter), (void**)&dxgiAdapter));
@@ -198,7 +228,7 @@ void MyD3D::CreateSwapChain(DXGI_SWAP_CHAIN_DESC& sd)
 	IDXGIFactory* dxgiFactory = 0;
 	HR(dxgiAdapter->GetParent(__uuidof(IDXGIFactory), (void**)&dxgiFactory));
 
-	HR(dxgiFactory->CreateSwapChain(mpd3dDevice, &sd, &mpSwapChain));
+	HR(dxgiFactory->CreateSwapChain(m_d3dDevice, &sd, &m_swapChain));
 
 	//now it's been created these factory objects are no longer needed
 	ReleaseCOM(dxgiDevice);
@@ -208,22 +238,22 @@ void MyD3D::CreateSwapChain(DXGI_SWAP_CHAIN_DESC& sd)
 
 void MyD3D::OnResize_Default(int clientWidth, int clientHeight)
 {
-	assert(mpd3dImmediateContext);
-	assert(mpd3dDevice);
-	assert(mpSwapChain);
+	assert(m_d3dImmediateContext);
+	assert(m_d3dDevice);
+	assert(m_swapChain);
 
 	// Release the old views, as they hold references to the buffers we
 	// will be destroying.  Also release the old depth/stencil buffer.
 
-	ReleaseCOM(mpRenderTargetView);
-	ReleaseCOM(mpDepthStencilView);
-	ReleaseCOM(mpDepthStencilBuffer);
+	ReleaseCOM(m_renderTargetView);
+	ReleaseCOM(m_depthStencilView);
+	ReleaseCOM(m_depthStencilBuffer);
 
 
 	ResizeSwapChain(clientWidth, clientHeight);
 
 	D3D11_TEXTURE2D_DESC depthStencilDesc;
-	CreateDepthStencilDescription(depthStencilDesc, clientWidth, clientHeight, mEnable4xMsaa, m4xMsaaQuality - 1);
+	CreateDepthStencilDescription(depthStencilDesc, clientWidth, clientHeight, m_enable4xMsaa, m_4xMsaaQuality - 1);
 	CreateDepthStencilBufferAndView(depthStencilDesc);
 
 	BindRenderTargetViewAndDepthStencilView();
@@ -232,60 +262,36 @@ void MyD3D::OnResize_Default(int clientWidth, int clientHeight)
 
 }
 
-bool MyD3D::InitDirect3D()
-{
-	// Create the device and device context.
-	CreateD3D();
-
-	CheckMultiSamplingSupport(m4xMsaaQuality);
-
-	WinUtil& winUtil = WinUtil::Get();
-	int w = winUtil.GetClientWidth();
-	int h = winUtil.GetClientHeight();
-	DXGI_SWAP_CHAIN_DESC sd;
-	CreateSwapChainDescription(sd, winUtil.GetMainWnd(), true, w, h);
-	CreateSwapChain(sd);
-
-
-	// The remaining steps that need to be carried out for d3d creation
-	// also need to be executed every time the window is resized.  So
-	// just call the OnResize method here to avoid code duplication.
-
-	OnResize(w, h, *this);
-
-	return true;
-}
-
 void MyD3D::ReleaseD3D(bool extraReporting)
 {
 	//check if full screen - not advisable to exit in full screen mode
-	if (mpSwapChain)
+	if (m_swapChain)
 	{
 		BOOL fullscreen = false;
-		HR(mpSwapChain->GetFullscreenState(&fullscreen, nullptr));
+		HR(m_swapChain->GetFullscreenState(&fullscreen, nullptr));
 		if (fullscreen) //go for a window
-			mpSwapChain->SetFullscreenState(false, nullptr);
+			m_swapChain->SetFullscreenState(false, nullptr);
 	}
 
-	ReleaseCOM(mpRenderTargetView);
-	ReleaseCOM(mpDepthStencilView);
-	ReleaseCOM(mpSwapChain);
-	ReleaseCOM(mpDepthStencilBuffer);
+	ReleaseCOM(m_renderTargetView);
+	ReleaseCOM(m_depthStencilView);
+	ReleaseCOM(m_swapChain);
+	ReleaseCOM(m_depthStencilBuffer);
 
 	// Restore all default settings.
-	if (mpd3dImmediateContext)
+	if (m_d3dImmediateContext)
 	{
-		mpd3dImmediateContext->ClearState();
-		mpd3dImmediateContext->Flush();
+		m_d3dImmediateContext->ClearState();
+		m_d3dImmediateContext->Flush();
 	}
 
-	ReleaseCOM(mpd3dImmediateContext);
+	ReleaseCOM(m_d3dImmediateContext);
 	if (extraReporting)
 	{
 		ID3D11Debug* pd3dDebug;
-		HR(mpd3dDevice->QueryInterface(__uuidof(ID3D11Debug), reinterpret_cast<void**>(&pd3dDebug)));
+		HR(m_d3dDevice->QueryInterface(__uuidof(ID3D11Debug), reinterpret_cast<void**>(&pd3dDebug)));
 		HR(pd3dDebug->ReportLiveDeviceObjects(D3D11_RLDO_SUMMARY));
 		ReleaseCOM(pd3dDebug);
 	}
-	ReleaseCOM(mpd3dDevice);
+	ReleaseCOM(m_d3dDevice);
 }
