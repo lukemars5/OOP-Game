@@ -1,9 +1,10 @@
-#include "Game.h"
 #include <cassert>
 #include <SimpleMath.h>
 #include <SpriteBatch.h>
 #include <cstdlib>
 #include <ctime>
+
+#include "Game.h"
 #include "Input.h"
 #include "TextureManager.h"
 #include "Collision.h"
@@ -201,18 +202,23 @@ void Game::Update(float deltaTime)
 
 void Game::Render()
 {
-	m_d3d->BeginRender(Vector4::Zero);
-
-	if (m_gameState != EGameState::MENU)
+	if (m_gameState == EGameState::MENU)
 	{
+		m_d3d->BeginRender(Vector4::Zero);
+
+		// Render 3d stuff
+
+		m_d3d->EndRender();
+	}
+	else // Gameplay or Game Over
+	{
+		m_d3d->BeginRender(Vector4::Zero);
 		m_spriteBatch->Begin();
 
 		if (m_gameState == EGameState::GAMEPLAY)
 		{
-			for (size_t i = 0; i < m_gameObjects.size(); i++)
+			for (auto& gameObject : m_gameObjects)
 			{
-				GameObject* gameObject{ m_gameObjects[i] };
-
 				if (gameObject->IsActive())
 				{
 					gameObject->Render(m_spriteBatch);
@@ -223,9 +229,8 @@ void Game::Render()
 		m_hud->Render(m_spriteBatch);
 
 		m_spriteBatch->End();
+		m_d3d->EndRender();
 	}
-
-	m_d3d->EndRender();
 }
 
 void Game::CheckCollisions(int gameObjIndex, float deltaTime)
