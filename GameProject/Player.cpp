@@ -21,7 +21,7 @@ void Player::Initialise(Gun& gun)
 
 	m_speed = 100.0f;
 	m_baseSpeed = m_speed;
-	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2.0f, (WinUtil::Get().GetData().clientHeight / 2.0f));
+	m_position = WinUtil::Get().GetWindowSize() / 2.0f;
 	m_scale = Vector2(0.375f, 0.375f);
 
 	m_colliderData = new ColliderData();
@@ -36,7 +36,7 @@ void Player::Initialise(Gun& gun)
 void Player::Reset()
 {
 	m_speed = m_baseSpeed;
-	m_position = Vector2(WinUtil::Get().GetData().clientWidth / 2.0f, (WinUtil::Get().GetData().clientHeight / 2.0f));
+	m_position = WinUtil::Get().GetWindowSize() / 2.0f;
 	m_healthComponent->SetCurrentHealth(100.0f);
 	m_isActive = true;
 	ResetUpgrade();

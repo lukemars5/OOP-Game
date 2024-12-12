@@ -8,11 +8,6 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-float MyD3D::GetAspectRatio()
-{
-	return static_cast<float>(WinUtil::Get().GetData().clientWidth) / WinUtil::Get().GetData().clientHeight;
-}
-
 void MyD3D::BeginRender(const Vector4& colour)
 {
 	mpd3dImmediateContext->ClearRenderTargetView(mpRenderTargetView, reinterpret_cast<const float*>(&colour));
@@ -237,21 +232,18 @@ void MyD3D::OnResize_Default(int clientWidth, int clientHeight)
 
 }
 
-bool MyD3D::InitDirect3D(void(*pOnResize)(int, int, MyD3D&))
+bool MyD3D::InitDirect3D()
 {
-	assert(pOnResize);
-	mpOnResize = pOnResize;
-
 	// Create the device and device context.
 	CreateD3D();
 
 	CheckMultiSamplingSupport(m4xMsaaQuality);
-	m4xMsaaQuality = 0;
 
-	WinUtil& wu = WinUtil::Get();
-	int w = wu.GetData().clientWidth, h = wu.GetData().clientHeight;
+	WinUtil& winUtil = WinUtil::Get();
+	int w = winUtil.GetClientWidth();
+	int h = winUtil.GetClientHeight();
 	DXGI_SWAP_CHAIN_DESC sd;
-	CreateSwapChainDescription(sd, wu.GetData().hMainWnd, true, w, h);
+	CreateSwapChainDescription(sd, winUtil.GetMainWnd(), true, w, h);
 	CreateSwapChain(sd);
 
 
@@ -259,7 +251,7 @@ bool MyD3D::InitDirect3D(void(*pOnResize)(int, int, MyD3D&))
 	// also need to be executed every time the window is resized.  So
 	// just call the OnResize method here to avoid code duplication.
 
-	mpOnResize(w, h, *this);
+	OnResize(w, h, *this);
 
 	return true;
 }

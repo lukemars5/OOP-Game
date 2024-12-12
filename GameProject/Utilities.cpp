@@ -19,8 +19,8 @@ Vector2 Utilities::GetTextureBounds(ID3D11ShaderResourceView* texture)
 
 Vector2 Utilities::GetRandomPosition(bool insideWindow)
 {
-	int windowX{ WinUtil::Get().GetData().clientWidth };
-	int windowY{ WinUtil::Get().GetData().clientHeight };
+	int windowX{ WinUtil::Get().GetClientWidth() };
+	int windowY{ WinUtil::Get().GetClientHeight() };
 
 	if (insideWindow)
 	{
@@ -62,7 +62,7 @@ float Utilities::GetRandomRange(float min, float max)
 
 bool Utilities::IsOnScreen(const Vector2& position, const Vector2& halfSize)
 {
-	Vector2 screen{ (float)WinUtil::Get().GetData().clientWidth, (float)WinUtil::Get().GetData().clientHeight };
+	Vector2 screen{ WinUtil::Get().GetWindowSize() };
 
 	if (position.x + halfSize.x < 0 || position.x + halfSize.x > screen.x || position.y + halfSize.y < 0 || position.y + halfSize.y > screen.y)
 	{

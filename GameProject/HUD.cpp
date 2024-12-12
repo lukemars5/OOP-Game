@@ -20,7 +20,7 @@ HUD::HUD(MyD3D& d3d, const wchar_t* filePath)
 	m_upgradeLabel->SetActive(false);
 	m_scoreLabel->SetActive(false);
 
-	const Vector2 windowSize{ static_cast<float>(WinUtil::Get().GetData().clientWidth), static_cast<float>(WinUtil::Get().GetData().clientHeight) };
+	const Vector2 windowSize{ WinUtil::Get().GetWindowSize() };
 
 	for (auto& label : m_labels)
 	{

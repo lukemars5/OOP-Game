@@ -9,7 +9,7 @@ void Input::Initialise()
 {
 	m_keyboard = std::make_unique<DirectX::Keyboard>();
 	m_mouse = std::make_unique<DirectX::Mouse>();
-	m_mouse->SetWindow(WinUtil::Get().GetData().hMainWnd);
+	m_mouse->SetWindow(WinUtil::Get().GetMainWnd());
 }
 
 void Input::Update()
@@ -30,7 +30,7 @@ void Input::HandleInput(UINT message, WPARAM wParam, LPARAM lParam)
 		Mouse::ProcessMessage(message, wParam, lParam);
 		break;
 	case WM_MOUSEACTIVATE:
-		SetFocus(WinUtil::Get().GetData().hMainWnd);
+		SetFocus(WinUtil::Get().GetMainWnd());
 		break;
 	case WM_ACTIVATE:
 	case WM_INPUT:

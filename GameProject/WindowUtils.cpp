@@ -1,5 +1,5 @@
-
 #include <cassert>
+#include <SimpleMath.h>
 
 #include "WindowUtils.h"
 #include "D3D.h"
@@ -15,53 +15,53 @@ LRESULT WinUtil::DefaultMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM l
 	case WM_ACTIVATE:
 		if (LOWORD(wParam) == WA_INACTIVE)
 		{
-			mWinData.appPaused = true;
+			m_winData.appPaused = true;
 		}
 		else
 		{
-			mWinData.appPaused = false;
+			m_winData.appPaused = false;
 		}
 		return 0;
 
 		// WM_SIZE is sent when the user resizes the window.  
 	case WM_SIZE:
 		// Save the new client area dimensions.
-		mWinData.clientWidth = LOWORD(lParam);
-		mWinData.clientHeight = HIWORD(lParam);
-		if (mpMyD3D && mpMyD3D->GetDeviceReady())
+		m_winData.clientWidth = LOWORD(lParam);
+		m_winData.clientHeight = HIWORD(lParam);
+		if (m_d3d && m_d3d->GetDeviceReady())
 		{
 			if (wParam == SIZE_MINIMIZED)
 			{
-				mWinData.appPaused = true;
-				mWinData.minimized = true;
-				mWinData.maximized = false;
+				m_winData.appPaused = true;
+				m_winData.minimized = true;
+				m_winData.maximized = false;
 			}
 			else if (wParam == SIZE_MAXIMIZED)
 			{
-				mWinData.appPaused = false;
-				mWinData.minimized = false;
-				mWinData.maximized = true;
-				mpMyD3D->OnResize(mWinData.clientWidth, mWinData.clientHeight, *mpMyD3D);
+				m_winData.appPaused = false;
+				m_winData.minimized = false;
+				m_winData.maximized = true;
+				m_d3d->OnResize(m_winData.clientWidth, m_winData.clientHeight, *m_d3d);
 			}
 			else if (wParam == SIZE_RESTORED)
 			{
 
 				// Restoring from minimized state?
-				if (mWinData.minimized)
+				if (m_winData.minimized)
 				{
-					mWinData.appPaused = false;
-					mWinData.minimized = false;
-					mpMyD3D->OnResize(mWinData.clientWidth, mWinData.clientHeight, *mpMyD3D);
+					m_winData.appPaused = false;
+					m_winData.minimized = false;
+					m_d3d->OnResize(m_winData.clientWidth, m_winData.clientHeight, *m_d3d);
 				}
 
 				// Restoring from maximized state?
-				else if (mWinData.maximized)
+				else if (m_winData.maximized)
 				{
-					mWinData.appPaused = false;
-					mWinData.maximized = false;
-					mpMyD3D->OnResize(mWinData.clientWidth, mWinData.clientHeight, *mpMyD3D);
+					m_winData.appPaused = false;
+					m_winData.maximized = false;
+					m_d3d->OnResize(m_winData.clientWidth, m_winData.clientHeight, *m_d3d);
 				}
-				else if (mWinData.resizing)
+				else if (m_winData.resizing)
 				{
 					// If user is dragging the resize bars, we do not resize 
 					// the buffers here because as the user continuously 
@@ -74,7 +74,7 @@ LRESULT WinUtil::DefaultMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM l
 				}
 				else // API call such as SetWindowPos or mSwapChain->SetFullscreenState.
 				{
-					mpMyD3D->OnResize(mWinData.clientWidth, mWinData.clientHeight, *mpMyD3D);
+					m_d3d->OnResize(m_winData.clientWidth, m_winData.clientHeight, *m_d3d);
 				}
 			}
 		}
@@ -82,17 +82,17 @@ LRESULT WinUtil::DefaultMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM l
 
 		// WM_EXITSIZEMOVE is sent when the user grabs the resize bars.
 	case WM_ENTERSIZEMOVE:
-		mWinData.appPaused = true;
-		mWinData.resizing = true;
+		m_winData.appPaused = true;
+		m_winData.resizing = true;
 		return 0;
 
 		// WM_EXITSIZEMOVE is sent when the user releases the resize bars.
 		// Here we reset everything based on the new window dimensions.
 	case WM_EXITSIZEMOVE:
-		mWinData.appPaused = false;
-		mWinData.resizing = false;
-		if (mpMyD3D)
-			mpMyD3D->OnResize(mWinData.clientWidth, mWinData.clientHeight, *mpMyD3D);
+		m_winData.appPaused = false;
+		m_winData.resizing = false;
+		if (m_d3d)
+			m_d3d->OnResize(m_winData.clientWidth, m_winData.clientHeight, *m_d3d);
 		return 0;
 
 		// WM_DESTROY is sent when the window is being destroyed.
@@ -108,8 +108,8 @@ LRESULT WinUtil::DefaultMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM l
 
 		// Catch this message so to prevent the window from becoming too small.
 	case WM_GETMINMAXINFO:
-		((MINMAXINFO*)lParam)->ptMinTrackSize.x = mWinData.minClientWidth;
-		((MINMAXINFO*)lParam)->ptMinTrackSize.y = mWinData.minClientHeight;
+		((MINMAXINFO*)lParam)->ptMinTrackSize.x = m_winData.minClientWidth;
+		((MINMAXINFO*)lParam)->ptMinTrackSize.y = m_winData.minClientHeight;
 		return 0;
 
 	}
@@ -125,17 +125,17 @@ bool WinUtil::InitMainWindow(int width, int height, HINSTANCE hInstance, const s
 #endif
 
 	assert(mssgHandler);
-	mWinData.mainWndCaption = appName;
-	mWinData.hAppInst = hInstance;
-	mWinData.clientWidth = width;
-	mWinData.clientHeight = height;
+	m_winData.mainWndCaption = appName;
+	m_winData.hAppInst = hInstance;
+	m_winData.clientWidth = width;
+	m_winData.clientHeight = height;
 
 	WNDCLASS wc;
 	wc.style = CS_HREDRAW | CS_VREDRAW;
 	wc.lpfnWndProc = mssgHandler;
 	wc.cbClsExtra = 0;
 	wc.cbWndExtra = 0;
-	wc.hInstance = mWinData.hAppInst;
+	wc.hInstance = m_winData.hAppInst;
 	wc.hIcon = LoadIcon(0, IDI_APPLICATION);
 	wc.hCursor = LoadCursor(0, IDC_ARROW);
 	wc.hbrBackground = (HBRUSH)GetStockObject(NULL_BRUSH);
@@ -149,7 +149,7 @@ bool WinUtil::InitMainWindow(int width, int height, HINSTANCE hInstance, const s
 	}
 
 	// Compute window rectangle dimensions based on requested client area dimensions.
-	RECT R = { 0, 0, mWinData.clientWidth, mWinData.clientHeight };
+	RECT R = { 0, 0, m_winData.clientWidth, m_winData.clientHeight };
 	AdjustWindowRect(&R, WS_OVERLAPPEDWINDOW & ~WS_THICKFRAME & ~WS_MAXIMIZEBOX, false);
 	int w = R.right - R.left;
 	int h = R.bottom - R.top;
@@ -160,21 +160,27 @@ bool WinUtil::InitMainWindow(int width, int height, HINSTANCE hInstance, const s
 		offsetY = (GetSystemMetrics(SM_CYSCREEN) - h) / 2;
 		offsetX = (GetSystemMetrics(SM_CXSCREEN) - w) / 2;
 	}
-	mWinData.hMainWnd = CreateWindow("D3DWndClassName", mWinData.mainWndCaption.c_str(),
-		WS_OVERLAPPEDWINDOW & ~WS_THICKFRAME & ~WS_MAXIMIZEBOX, offsetX, offsetY, w, h, 0, 0, mWinData.hAppInst, 0);
-	if (!mWinData.hMainWnd)
+	m_winData.hMainWnd = CreateWindow("D3DWndClassName", m_winData.mainWndCaption.c_str(),
+		WS_OVERLAPPEDWINDOW & ~WS_THICKFRAME & ~WS_MAXIMIZEBOX, offsetX, offsetY, w, h, 0, 0, m_winData.hAppInst, 0);
+	if (!m_winData.hMainWnd)
 	{
 		MessageBox(0, "CreateWindow Failed.", 0, 0);
 		return false;
 	}
 
-	ShowWindow(mWinData.hMainWnd, SW_SHOW);
-	UpdateWindow(mWinData.hMainWnd);
+	ShowWindow(m_winData.hMainWnd, SW_SHOW);
+	UpdateWindow(m_winData.hMainWnd);
 
 	return true;
 }
 
-bool WinUtil::BeginLoop(bool& canUpdateRender)
+void WinUtil::SetD3D(MyD3D& d3d)
+{
+	assert(m_d3d == nullptr);
+	m_d3d = &d3d;
+}
+
+bool WinUtil::BeginLoop(bool& canUpdateRender) const
 {
 	MSG msg = { 0 };
 	canUpdateRender = false;
@@ -192,7 +198,7 @@ bool WinUtil::BeginLoop(bool& canUpdateRender)
 		}
 	}
 
-	if (!mWinData.appPaused)
+	if (!m_winData.appPaused)
 	{
 		canUpdateRender = true;
 	}
@@ -200,12 +206,12 @@ bool WinUtil::BeginLoop(bool& canUpdateRender)
 	return true;
 }
 
-float WinUtil::EndLoop(bool didUpdateRender)
+float WinUtil::EndLoop(bool didUpdateRender) const
 {
 	if (!didUpdateRender)
 		return 0;
 	float deltaTime = 0;
-	if (!mWinData.appPaused)
+	if (!m_winData.appPaused)
 	{
 		__int64 countsPerSec;
 		QueryPerformanceFrequency((LARGE_INTEGER*)&countsPerSec);
@@ -224,24 +230,35 @@ float WinUtil::EndLoop(bool didUpdateRender)
 	return deltaTime;
 }
 
-void WinUtil::ChooseRes(int& w, int& h, int defaults[], int numPairs)
+MyD3D& WinUtil::GetD3D() const
 {
-	assert(defaults && numPairs > 0);
+	assert(m_d3d);
+	return *m_d3d;
+}
 
-	int sw = GetSystemMetrics(SM_CXSCREEN);
-	int sh = GetSystemMetrics(SM_CYSCREEN);
+HINSTANCE WinUtil::GetAppInstance() const
+{
+	return m_winData.hAppInst;
+}
+HWND WinUtil::GetMainWnd() const
+{
+	return m_winData.hMainWnd;
+}
+float WinUtil::GetAspectRatio() const
+{
+	return static_cast<float>(m_winData.clientWidth) / m_winData.clientHeight;
+}
 
-	w = 0;
-	h = 0;
-	for (int i = 0; i < numPairs; ++i)
-	{
-		int newW = defaults[i * 2], newH = defaults[i * 2 + 1];
+int WinUtil::GetClientWidth() const
+{
+	return m_winData.clientWidth;
+}
+int WinUtil::GetClientHeight() const
+{
+	return m_winData.clientHeight;
+}
 
-		if (w < newW && newW < sw && newH < sh)
-		{
-			w = newW;
-			h = newH;
-		}
-	}
-	assert(w > 0);
+DirectX::SimpleMath::Vector2 WinUtil::GetWindowSize() const
+{
+	return DirectX::SimpleMath::Vector2(m_winData.clientWidth, m_winData.clientHeight);
 }

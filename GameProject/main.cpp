@@ -33,12 +33,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance, PSTR cmdLine, in
 	}
 
 	MyD3D d3d;
-	if (!d3d.InitDirect3D(OnResize))
+	if (!d3d.InitDirect3D())
 	{
 		assert(false);
 	}
 
-	winUtil.Initialise(d3d);
+	winUtil.SetD3D(d3d);
 
 	// No need to cache any singletons because this code is only run once
 	TextureManager::Get().LoadTextures(d3d);

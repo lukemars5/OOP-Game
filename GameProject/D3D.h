@@ -1,9 +1,8 @@
-#ifndef D3DH
-#define D3DH
+#pragma once
 
 #include <d3d11.h>
 #include <string>
-#include "SimpleMath.h"
+#include <SimpleMath.h>
 
 // Wrap up DirectX11 - the minimum bits we need to render
 class MyD3D
@@ -11,20 +10,22 @@ class MyD3D
 public:
 
 	//main start up function
-	bool InitDirect3D(void(*pOnResize)(int, int, MyD3D&));
+	bool InitDirect3D();
+
 	//default minimum behaviour when ALT+ENTER or drag or resize
 	//parameters are new width and height of window
 	void OnResize_Default(int clientWidth, int clientHeight);
+
 	//main shutdown function, don't forget to call it
 	//extraReporting gives a bit more information about any objects
 	//that we haven't released properly
 	void ReleaseD3D(bool extraReporting = true);
-	//is the screen/window square or letterbox or?
-	float GetAspectRatio();
+
 	//don't display anything unless it's between a BeginRender() and an EndRender()
 	//there should only be ONE of each in your program
 	void BeginRender(const DirectX::SimpleMath::Vector4& colour);
 	void EndRender();
+
 	//is everything setup OK?
 	bool GetDeviceReady() const
 	{
@@ -43,8 +44,14 @@ public:
 	//see mpOnResize
 	void OnResize(int sw, int sh, MyD3D& d3d)
 	{
-		assert(mpOnResize);
-		mpOnResize(sw, sh, d3d);
+		if (mpOnResize)
+		{
+			mpOnResize(sw, sh, d3d);
+		}
+		else
+		{
+			OnResize_Default(sw, sh);
+		}
 	}
 	const std::wstring& GetGPUDesc() const
 	{
@@ -99,5 +106,3 @@ private:
 	//once you have a description you can create the swapchain needed
 	void CreateSwapChain(DXGI_SWAP_CHAIN_DESC& sd);
 };
-
-#endif
