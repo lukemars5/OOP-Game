@@ -107,6 +107,8 @@
     <ClCompile Include="D3DUtil.cpp" />
     <ClCompile Include="FX.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="GeometryBuilder.cpp" />
+    <ClCompile Include="GeometryBuilder.h" />
     <ClCompile Include="Gun.cpp" />
     <ClCompile Include="HealthComponent.cpp" />
     <ClCompile Include="HUD.cpp" />
