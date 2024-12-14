@@ -46,6 +46,15 @@ void Material::SetBlendFactors(float r, float g, float b, float a)
 	blendFactors[3] = a;
 }
 
+const Material Material::default {
+	{ { 1, 1, 1, 1 }, { 1, 1, 1, 1 }, { 1, 1, 1, 1 } },
+		nullptr,
+	{},
+		TFlags::APPEND_PATH | TFlags::LIT | TFlags::CULL | TFlags::CCW_WINDING,
+		"default",
+		""
+};
+
 Light::Light()
 {
 	type = OFF;

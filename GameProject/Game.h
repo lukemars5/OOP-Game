@@ -67,7 +67,7 @@ private:
 	void ReleaseObjects();
 	void Restart();
 
-	enum ModelID { ROCK, COUNT, };
+	enum ModelID { ROCK, LEFT_WALL, RIGHT_WALL, BACK_WALL, FLOOR, ROOF, COUNT, };
 	std::vector<Model> m_models;
 	Vector3 m_cameraPosition{ 0.0f, 2.0f, -5.0f };
 

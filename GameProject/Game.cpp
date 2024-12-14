@@ -24,6 +24,7 @@
 #include "Constants.h"
 #include "Model.h"
 #include "Mesh.h"
+#include "GeometryBuilder.h"
 
 Game::~Game()
 {
@@ -51,11 +52,34 @@ void Game::LoadModels()
 	Model model;
 	m_models.insert(m_models.begin(), ModelID::COUNT, model);
 
-	Mesh& rockMesh = m_d3d->GetMeshManager().CreateMesh("rock");
+	Mesh& quadMesh{ BuildQuad(m_d3d->GetMeshManager()) };
+
+	Mesh& rockMesh{ m_d3d->GetMeshManager().CreateMesh("rock") };
 	rockMesh.CreateFrom("../bin/meshes/TheRock2.obj", *m_d3d);
 	m_models[ModelID::ROCK].Initialise(rockMesh, Vector3::Zero, Vector3::Zero, Vector3::One * 0.005f);
 
-	m_d3d->GetFX().SetupDirectionalLight(0, true, Vector3(-0.7f, -0.7f, 0.7f), Vector3(0.47f, 0.47f, 0.47f), Vector3::One, Vector3(0.25f, 0.25f, 0.25f));
+	m_models[ModelID::FLOOR].Initialise(quadMesh, Vector3::Down, Vector3::Zero, Vector3::One * 3.0f);
+	Material material{ m_models[ModelID::FLOOR].GetMesh().GetSubMesh(0).material };
+	material.gfxData.Specular = Vector4::One * 0.05f;
+	material.pTextureRV = m_d3d->GetTextureManager()->GetTexture("floor.dds");
+	material.texture = "floor.dds";
+	m_models[ModelID::FLOOR].SetOverrideMat(&material);
+
+	m_models[ModelID::ROOF].Initialise(quadMesh, Vector3::Up * 3.5f, Vector3(PI, 0.0f, 0.0f), Vector3::One * 3.0f);
+	m_models[ModelID::ROOF].SetOverrideMat(&material);
+
+	m_models[ModelID::LEFT_WALL].Initialise(quadMesh, Vector3(-3.0f, 0.5f, 0.0f), Vector3(-PI * 0.5f, -PI * 0.5f, 0.0f), Vector3::One * 3.0f);
+	material.pTextureRV = m_d3d->GetTextureManager()->GetTexture("wall.dds");
+	material.texture = "wall.dds";
+	m_models[ModelID::LEFT_WALL].SetOverrideMat(&material);
+
+	m_models[ModelID::RIGHT_WALL].Initialise(quadMesh, Vector3(3.0f, 0.5f, 0.0f), Vector3(-PI * 0.5f, PI * 0.5f, 0.0f), Vector3::One * 3.0f);
+	m_models[ModelID::RIGHT_WALL].SetOverrideMat(&material);
+
+	m_models[ModelID::BACK_WALL].Initialise(quadMesh, Vector3(0.0f, 0.5f, 3.0f), Vector3(-PI * 0.5f, 0.0f, 0.0f), Vector3::One * 3.0f);
+	m_models[ModelID::BACK_WALL].SetOverrideMat(&material);
+
+	m_d3d->GetFX().SetupDirectionalLight(0, true, Vector3(-0.7f, -0.7f, 0.7f), Vector3::One * 0.15f, Vector3::One * 0.25f, Vector3::One * 0.25f);
 }
 
 void Game::Start()
@@ -178,7 +202,7 @@ void Game::Update(float deltaTime)
 	switch (m_gameState)
 	{
 	case EGameState::MENU:
-		g_angle += deltaTime * 0.5f;
+		g_angle += deltaTime * 5.0f;
 
 		if (input.GetKeyboardTracker().pressed.Space)
 		{
@@ -253,16 +277,17 @@ void Game::Render()
 
 		m_d3d->GetFX().SetPerFrameConsts(m_d3d->GetDeviceCtx(), m_cameraPosition);
 
-		CreateViewMatrix(m_d3d->GetFX().GetViewMatrix(), m_cameraPosition, Vector3::Zero, Vector3::Up);
+		CreateViewMatrix(m_d3d->GetFX().GetViewMatrix(), m_cameraPosition, m_models[ModelID::ROCK].GetPosition(), Vector3::Up);
 		CreateProjectionMatrix(m_d3d->GetFX().GetProjectionMatrix(), PI * 0.25f, m_winUtil.GetAspectRatio(), 0.1f, 1000.0f);
 		Matrix worldMatrix{ Matrix::CreateRotationY(g_angle) };
 		m_d3d->GetFX().SetPerObjConsts(m_d3d->GetDeviceCtx(), worldMatrix);
 
-		//m_d3d->GetFX().SetupPointLight(1, true, Vector3::Zero, Vector3(0.7f, 0.7f, 0.7f), Vector3(0.3f, 0.3f, 0.3f), Vector3(0.5f, 0.5f, 0.5f), 10000.0f);
+		m_d3d->GetFX().SetupPointLight(1, true, Vector3::One * 2.0f, Vector3::One * 0.2f, Vector3::One * 0.3f, Vector3::One * 0.5f, 15.0f, 0.75f);
 
-		//Vector3 direction{ Vector3::Right };
-		//direction = direction.TransformNormal(direction, Matrix::CreateRotationY(g_angle));
-		//m_d3d->GetFX().SetupSpotLight(2, true, Vector3::Zero, direction, Vector3(0.2f, 0.05f, 0.05f), Vector3(0.01f, 0.01f, 0.01f), Vector3(0.01f, 0.01f, 0.01f));
+		Vector3 direction{ Vector3::Right };
+		direction = direction.TransformNormal(direction, Matrix::CreateRotationY(g_angle));
+		m_d3d->GetFX().SetupSpotLight(2, true, Vector3::Zero, direction, Vector3(0.1f, 0.0f, 0.0f), Vector3(0.01f, 0.01f, 0.01f), Vector3(0.01f, 0.01f, 0.01f),
+			5.0f, 0.05f, 0.15f, 0.45f);
 
 		for (auto& model : m_models)
 		{
