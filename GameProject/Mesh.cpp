@@ -32,7 +32,7 @@ bool SubMesh::Initialise(MyD3D& d3d, const aiScene* scene, const aiMesh* mesh)
 				std::string textureName = path.C_Str();
 				StripPathAndExtension(textureName);
 				material.texture = textureName;
-				textureName += ".dds";
+				textureName += ".png";
 				material.pTextureRV = d3d.GetTextureManager()->GetTexture(textureName);
 			}
 		}

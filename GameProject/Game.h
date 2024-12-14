@@ -67,10 +67,9 @@ private:
 	void ReleaseObjects();
 	void Restart();
 
-	enum ModelID { ROCK, LEFT_WALL, RIGHT_WALL, BACK_WALL, FLOOR, ROOF, COUNT, };
+	enum ModelID { ZOMBIE, LEFT_WALL, BACK_WALL, FLOOR, COUNT, };
 	std::vector<Model> m_models;
-	Vector3 m_cameraPosition{ 0.0f, 2.0f, -5.0f };
-
+	Vector3 m_cameraPosition{ -2.5f, 4.5f, -10.0f };
 	float m_score{};
 
 	WinUtil& m_winUtil{ WinUtil::Get() };
