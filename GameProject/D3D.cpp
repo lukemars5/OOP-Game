@@ -4,9 +4,13 @@
 #include "D3DUtil.h"
 #include "D3D.h"
 #include "WindowUtils.h"
+#include "TextureManager.h"
+#include "Mesh.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
+
+MyD3D::MyD3D() : m_fx(*this) {}
 
 bool MyD3D::InitDirect3D()
 {
@@ -23,12 +27,19 @@ bool MyD3D::InitDirect3D()
 	CreateSwapChain(sd);
 
 	m_textureManager = new TextureManager(*this);
+#ifdef _DEBUG
+	m_textureManager->ListTextures();
+#endif
 
 	// The remaining steps that need to be carried out for d3d creation
 	// also need to be executed every time the window is resized.  So
 	// just call the OnResize method here to avoid code duplication.
 
 	OnResize(w, h, *this);
+
+	CreateWrapSampler(m_wrapSampler);
+
+	m_fx.Initialise();
 
 	return true;
 }
@@ -44,9 +55,58 @@ void MyD3D::EndRender()
 	HR(m_swapChain->Present(0, 0));
 }
 
+void MyD3D::OnResize(int sw, int sh, MyD3D& d3d)
+{
+	if (m_onResize)
+	{
+		m_onResize(sw, sh, d3d);
+	}
+	else
+	{
+		d3d.OnResize_Default(sw, sh);
+	}
+}
+
+void MyD3D::InitInputAssembler(ID3D11InputLayout* pInputLayout, ID3D11Buffer* pVBuffer, UINT szVertex, ID3D11Buffer* pIBuffer, D3D_PRIMITIVE_TOPOLOGY topology)
+{
+	UINT offset = 0;
+	assert(m_d3dImmediateContext);
+	m_d3dImmediateContext->IASetVertexBuffers(0, 1, &pVBuffer, &szVertex, &offset);
+	m_d3dImmediateContext->IASetInputLayout(pInputLayout);
+	m_d3dImmediateContext->IASetIndexBuffer(pIBuffer, DXGI_FORMAT_R32_UINT, 0);
+	m_d3dImmediateContext->IASetPrimitiveTopology(topology);
+}
+
+bool MyD3D::GetDeviceReady() const
+{
+	return m_d3dDevice;
+}
+
+ID3D11Device& MyD3D::GetDevice()
+{
+	assert(m_d3dDevice);
+	return *m_d3dDevice;
+}
+
+ID3D11DeviceContext& MyD3D::GetDeviceCtx()
+{
+	assert(m_d3dImmediateContext);
+	return *m_d3dImmediateContext;
+}
+
 TextureManager* MyD3D::GetTextureManager()
 {
 	return m_textureManager;
+}
+
+MeshManager& MyD3D::GetMeshManager()
+{
+	return m_meshManager;
+}
+
+FX::MyFX& MyD3D::GetFX()
+{
+	return m_fx;
 }
 
 // Resize the swap chain and recreate the render target view.
@@ -137,7 +197,6 @@ void MyD3D::CreateD3D(D3D_FEATURE_LEVEL desiredFeatureLevel)
 		{
 			useIdx = i;
 			mostRam = desc.DedicatedVideoMemory;
-			m_gpuDesc = desc.Description;
 		}
 	}
 	if (pFactory)
@@ -234,6 +293,20 @@ void MyD3D::CreateSwapChain(DXGI_SWAP_CHAIN_DESC& sd)
 	ReleaseCOM(dxgiDevice);
 	ReleaseCOM(dxgiAdapter);
 	ReleaseCOM(dxgiFactory);
+}
+
+void MyD3D::CreateWrapSampler(ID3D11SamplerState*& pSampler)
+{
+	D3D11_SAMPLER_DESC sampDesc;
+	ZeroMemory(&sampDesc, sizeof(sampDesc));
+	sampDesc.Filter = D3D11_FILTER_MIN_MAG_MIP_LINEAR;
+	sampDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
+	sampDesc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
+	sampDesc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+	sampDesc.ComparisonFunc = D3D11_COMPARISON_NEVER;
+	sampDesc.MinLOD = 0;
+	sampDesc.MaxLOD = D3D11_FLOAT32_MAX;
+	HR(m_d3dDevice->CreateSamplerState(&sampDesc, &pSampler));
 }
 
 void MyD3D::OnResize_Default(int clientWidth, int clientHeight)

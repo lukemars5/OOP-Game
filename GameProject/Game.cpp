@@ -22,6 +22,8 @@
 #include "Line.h"
 #include "Upgrade.h"
 #include "Constants.h"
+#include "Model.h"
+#include "Mesh.h"
 
 Game::~Game()
 {
@@ -39,7 +41,21 @@ void Game::Initialise(MyD3D& d3d)
 	m_hud = new HUD(*m_d3d, L"../bin/fonts/agency_fb.spritefont");
 	assert(m_hud);
 
+	LoadModels();
+
 	Start();
+}
+
+void Game::LoadModels()
+{
+	Model model;
+	m_models.insert(m_models.begin(), ModelID::COUNT, model);
+
+	Mesh& rockMesh = m_d3d->GetMeshManager().CreateMesh("rock");
+	rockMesh.CreateFrom("../bin/meshes/TheRock2.obj", *m_d3d);
+	m_models[ModelID::ROCK].Initialise(rockMesh, Vector3::Zero, Vector3::Zero, Vector3::One * 0.005f);
+
+	m_d3d->GetFX().SetupDirectionalLight(0, true, Vector3(-0.7f, -0.7f, 0.7f), Vector3(0.47f, 0.47f, 0.47f), Vector3::One, Vector3(0.25f, 0.25f, 0.25f));
 }
 
 void Game::Start()
@@ -152,6 +168,8 @@ void Game::GameOver()
 	m_hud->GameOver(m_score);
 }
 
+float g_angle{ 0.0f };
+
 void Game::Update(float deltaTime)
 {
 	Input& input = Input::Get();
@@ -160,10 +178,37 @@ void Game::Update(float deltaTime)
 	switch (m_gameState)
 	{
 	case EGameState::MENU:
+		g_angle += deltaTime * 0.5f;
+
 		if (input.GetKeyboardTracker().pressed.Space)
 		{
 			LoadObjects();
 			StartGame();
+		}
+
+		if (input.GetKeyboardTracker().pressed.W)
+		{
+			m_cameraPosition.z += 0.1f;
+		}
+		else if (input.GetKeyboardTracker().pressed.S)
+		{
+			m_cameraPosition.z -= 0.1f;
+		}
+		if (input.GetKeyboardTracker().pressed.D)
+		{
+			m_cameraPosition.x += 0.1f;
+		}
+		else if (input.GetKeyboardTracker().pressed.A)
+		{
+			m_cameraPosition.x -= 0.1f;
+		}
+		if (input.GetKeyboardTracker().pressed.E)
+		{
+			m_cameraPosition.y += 0.1f;
+		}
+		else if (input.GetKeyboardTracker().pressed.Q)
+		{
+			m_cameraPosition.y -= 0.1f;
 		}
 		break;
 	case EGameState::GAMEPLAY:
@@ -194,7 +239,7 @@ void Game::Update(float deltaTime)
 		break;
 	}
 
-	if (input.GetKeyboardTracker().pressed.Q || input.GetKeyboardTracker().pressed.Escape)
+	if (input.GetKeyboardTracker().pressed.Escape)
 	{
 		PostQuitMessage(0);
 	}
@@ -204,9 +249,25 @@ void Game::Render()
 {
 	if (m_gameState == EGameState::MENU)
 	{
-		m_d3d->BeginRender(Vector4::Zero);
+		m_d3d->BeginRender(Vector4(0.39f, 0.58f, 0.93f, 1.0f));
 
-		// Render 3d stuff
+		m_d3d->GetFX().SetPerFrameConsts(m_d3d->GetDeviceCtx(), m_cameraPosition);
+
+		CreateViewMatrix(m_d3d->GetFX().GetViewMatrix(), m_cameraPosition, Vector3::Zero, Vector3::Up);
+		CreateProjectionMatrix(m_d3d->GetFX().GetProjectionMatrix(), PI * 0.25f, m_winUtil.GetAspectRatio(), 0.1f, 1000.0f);
+		Matrix worldMatrix{ Matrix::CreateRotationY(g_angle) };
+		m_d3d->GetFX().SetPerObjConsts(m_d3d->GetDeviceCtx(), worldMatrix);
+
+		//m_d3d->GetFX().SetupPointLight(1, true, Vector3::Zero, Vector3(0.7f, 0.7f, 0.7f), Vector3(0.3f, 0.3f, 0.3f), Vector3(0.5f, 0.5f, 0.5f), 10000.0f);
+
+		//Vector3 direction{ Vector3::Right };
+		//direction = direction.TransformNormal(direction, Matrix::CreateRotationY(g_angle));
+		//m_d3d->GetFX().SetupSpotLight(2, true, Vector3::Zero, direction, Vector3(0.2f, 0.05f, 0.05f), Vector3(0.01f, 0.01f, 0.01f), Vector3(0.01f, 0.01f, 0.01f));
+
+		for (auto& model : m_models)
+		{
+			m_d3d->GetFX().Render(model);
+		}
 
 		m_d3d->EndRender();
 	}

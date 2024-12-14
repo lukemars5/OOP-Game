@@ -13,6 +13,7 @@
 #include "Splat.h"
 #include "HUD.h"
 #include "Upgrade.h"
+#include "Model.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -59,11 +60,16 @@ public:
 private:
 	Game() : m_d3d(nullptr) {}
 
+	void LoadModels();
 	void LoadObjects();
 	void Start();
 	void StartGame();
 	void ReleaseObjects();
 	void Restart();
+
+	enum ModelID { ROCK, COUNT, };
+	std::vector<Model> m_models;
+	Vector3 m_cameraPosition{ 0.0f, 2.0f, -5.0f };
 
 	float m_score{};
 

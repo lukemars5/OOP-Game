@@ -1,9 +1,12 @@
-#include <d3d11.h>
+#pragma once
+
 #include <stdio.h>
 #include <sstream>
 #include <cassert>
+#include <d3d11.h>
+#include <SimpleMath.h>
 
-#include "SimpleMath.h"
+using namespace DirectX::SimpleMath;
 
 /*
 Convenience macro for releasing COM objects (also known as resources).
@@ -74,16 +77,30 @@ Some predefined common colours in RGBA format
 */
 namespace Colours
 {
-	const DirectX::SimpleMath::Vector4 White = { 1.0f, 1.0f, 1.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Black = { 0.0f, 0.0f, 0.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Red = { 1.0f, 0.0f, 0.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Green = { 0.0f, 1.0f, 0.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Blue = { 0.0f, 0.0f, 1.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Yellow = { 1.0f, 1.0f, 0.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Cyan = { 0.0f, 1.0f, 1.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Magenta = { 1.0f, 0.0f, 1.0f, 1.0f };
+	const Vector4 White = { 1.0f, 1.0f, 1.0f, 1.0f };
+	const Vector4 Black = { 0.0f, 0.0f, 0.0f, 1.0f };
+	const Vector4 Red = { 1.0f, 0.0f, 0.0f, 1.0f };
+	const Vector4 Green = { 0.0f, 1.0f, 0.0f, 1.0f };
+	const Vector4 Blue = { 0.0f, 0.0f, 1.0f, 1.0f };
+	const Vector4 Yellow = { 1.0f, 1.0f, 0.0f, 1.0f };
+	const Vector4 Cyan = { 0.0f, 1.0f, 1.0f, 1.0f };
+	const Vector4 Magenta = { 1.0f, 0.0f, 1.0f, 1.0f };
 }
+
+const float PI = 3.1415926535f;
 
 //knowing the time always comes in handy
 float GetClock();
 void AddSecToClock(float sec);
+
+void StripPathAndExtension(std::string& fileName, std::string* pPath = nullptr, std::string* pExt = nullptr);
+
+void CreateViewMatrix(Matrix& viewMatrix, const Vector3& position, const Vector3& target, const Vector3& up);
+void CreateProjectionMatrix(Matrix& projectionMatrix, float fov, float aspectRatio, float nearZ, float farZ);
+void CreateVertexBuffer(ID3D11Device& d3dDevice, UINT bufferSize, const void* pSourceData, ID3D11Buffer*& pVB);
+void CreateIndexBuffer(ID3D11Device& d3dDevice, UINT bufferSize, const void* pSourceData, ID3D11Buffer*& pIB);
+
+Matrix InverseTranspose(Matrix& matrix);
+
+Vector3 Vec4To3(const Vector4& source);
+Vector4 Vec3To4(const Vector3& source, float w = 1.0f);

@@ -1,6 +1,7 @@
+#include "WindowUtils.h"
+#include "D3D.h"
 #include "Game.h"
 #include "Input.h"
-#include "TextureManager.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -39,10 +40,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance, PSTR cmdLine, in
 	}
 
 	winUtil.SetD3D(d3d);
-
-#ifdef _DEBUG
-	d3d.GetTextureManager()->ListTextures();
-#endif
 
 	Game::Get().Initialise(d3d);
 

@@ -1,10 +1,10 @@
 #pragma once
 
 #include <d3d11.h>
-#include <string>
 #include <SimpleMath.h>
 
-#include "TextureManager.h"
+#include "Mesh.h"
+#include "FX.h"
 
 class TextureManager;
 
@@ -12,7 +12,7 @@ class TextureManager;
 class MyD3D
 {
 public:
-	MyD3D() = default;
+	MyD3D();
 
 	//main start up function
 	bool InitDirect3D();
@@ -30,43 +30,22 @@ public:
 	//there should only be ONE of each in your program
 	void BeginRender(const DirectX::SimpleMath::Vector4& colour);
 	void EndRender();
+	void OnResize(int sw, int sh, MyD3D& d3d);
+	void InitInputAssembler(ID3D11InputLayout* pInputLayout, ID3D11Buffer* pVBuffer, UINT szVertex, ID3D11Buffer* pIBuffer, D3D_PRIMITIVE_TOPOLOGY topology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 	//is everything setup OK?
-	bool GetDeviceReady() const
-	{
-		return m_d3dDevice != nullptr;
-	}
-	ID3D11Device& GetDevice()
-	{
-		assert(GetDeviceReady());
-		return *m_d3dDevice;
-	}
-	ID3D11DeviceContext& GetDeviceCtx()
-	{
-		assert(GetDeviceReady());
-		return *m_d3dImmediateContext;
-	}
-	//see m_onResize
-	void OnResize(int sw, int sh, MyD3D& d3d)
-	{
-		if (m_onResize)
-		{
-			m_onResize(sw, sh, d3d);
-		}
-		else
-		{
-			OnResize_Default(sw, sh);
-		}
-	}
-	const std::wstring& GetGPUDesc() const
-	{
-		return m_gpuDesc;
-	}
+	bool GetDeviceReady() const;
+	ID3D11Device& GetDevice();
+	ID3D11DeviceContext& GetDeviceCtx();
 
 	TextureManager* GetTextureManager();
+	MeshManager& GetMeshManager();
+	FX::MyFX& GetFX();
 
 private:
 	TextureManager* m_textureManager{ nullptr };
+	MeshManager m_meshManager;
+	FX::MyFX m_fx;
 
 	//what type of gpu have we got - hopefully a hardware one
 	D3D_DRIVER_TYPE m_d3dDriverType = D3D_DRIVER_TYPE_UNKNOWN;
@@ -89,12 +68,11 @@ private:
 	//avoid rendering anything that is behind something else
 	ID3D11DepthStencilView* m_depthStencilView = nullptr;
 	//position, height, width, min+max depth of the view we are rendering
-	D3D11_VIEWPORT m_screenViewport;
+	D3D11_VIEWPORT m_screenViewport{};
 	//a function to call when we ALT+ENTER or drag the window
 	//two parameters are width/height of the new window and this
 	void(*m_onResize)(int, int, MyD3D&) = nullptr;
-	//gpu description
-	std::wstring m_gpuDesc;
+	ID3D11SamplerState* m_wrapSampler = nullptr;
 
 	//heavy lifting to start D3D11
 	void CreateD3D(D3D_FEATURE_LEVEL desiredFeatureLevel = D3D_FEATURE_LEVEL_11_0);
@@ -114,4 +92,5 @@ private:
 	void CreateSwapChainDescription(DXGI_SWAP_CHAIN_DESC& sd, HWND hMainWnd, bool windowed, int screenWidth, int screenHeight);
 	//once you have a description you can create the swapchain needed
 	void CreateSwapChain(DXGI_SWAP_CHAIN_DESC& sd);
+	void CreateWrapSampler(ID3D11SamplerState*& pSampler);
 };
