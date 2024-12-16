@@ -39,9 +39,6 @@ void Game::Initialise(MyD3D& d3d)
 	Input::Get().Initialise();
 	srand(static_cast<unsigned>(time(nullptr)));
 
-	m_hud = new HUD(*m_d3d, L"../bin/fonts/agency_fb.spritefont");
-	assert(m_hud);
-
 	LoadModels();
 
 	Start();
@@ -105,6 +102,9 @@ void Game::StartGame()
 
 void Game::LoadObjects()
 {
+	m_hud = new HUD(*m_d3d, L"../bin/fonts/agency_fb.spritefont");
+	assert(m_hud);
+
 	m_splatPool = new Pool<Splat>(125, m_d3d->GetTextureManager()->GetTexture("splatter.dds"));
 	assert(m_splatPool);
 
@@ -159,6 +159,8 @@ void Game::ReleaseObjects()
 	m_upgradePool = nullptr;
 	delete m_splatPool;
 	m_splatPool = nullptr;
+	delete m_hud;
+	m_hud = nullptr;
 
 	m_gameObjects.clear();
 }
@@ -181,7 +183,6 @@ void Game::EndGameplay()
 {
 	m_gameState = EGameState::MENU;
 
-	PostQuitMessage(0); // For testing, remove when game-over is implemented
 	ReleaseObjects();
 }
 
@@ -198,6 +199,11 @@ void Game::Update(float deltaTime)
 {
 	Input& input = Input::Get();
 	input.Update();
+
+	if (m_gameState != EGameState::GAME_OVER && input.GetKeyboardTracker().pressed.Escape)
+	{
+		PostQuitMessage(0);
+	}
 
 	switch (m_gameState)
 	{
@@ -260,14 +266,13 @@ void Game::Update(float deltaTime)
 		{
 			Restart();
 		}
+		if (input.GetKeyboardTracker().pressed.Escape)
+		{
+			EndGameplay();
+		}
 		break;
 	default:
 		break;
-	}
-
-	if (input.GetKeyboardTracker().pressed.Escape)
-	{
-		PostQuitMessage(0);
 	}
 }
 
