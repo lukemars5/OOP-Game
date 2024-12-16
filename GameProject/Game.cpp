@@ -26,6 +26,7 @@
 #include "Mesh.h"
 #include "GeometryBuilder.h"
 #include <future>
+#include "Utilities.h"
 
 Game::~Game()
 {
@@ -208,8 +209,6 @@ void Game::GameOver()
 	m_hud->GameOver(m_score);
 }
 
-float g_angle{ 0.0f };
-
 void Game::Update(float deltaTime)
 {
 	Input& input = Input::Get();
@@ -234,7 +233,7 @@ void Game::Update(float deltaTime)
 			return;
 		}
 
-		g_angle += deltaTime * 5.0f;
+		m_lightAngle += deltaTime * 2.5f;
 
 		if (input.GetKeyboardTracker().pressed.Space)
 		{
@@ -327,15 +326,21 @@ void Game::Render()
 
 		CreateViewMatrix(m_d3d->GetFX().GetViewMatrix(), m_cameraPosition, Vector3::Up * 3.0f, Vector3::Up);
 		CreateProjectionMatrix(m_d3d->GetFX().GetProjectionMatrix(), PI * 0.25f, m_winUtil.GetAspectRatio(), 1.0f, 1000.0f);
-		Matrix worldMatrix{ Matrix::CreateRotationY(g_angle) };
+		Matrix worldMatrix{ Matrix::CreateRotationY(m_lightAngle) };
 		m_d3d->GetFX().SetPerObjConsts(m_d3d->GetDeviceCtx(), worldMatrix);
 
-		m_d3d->GetFX().SetupPointLight(1, true, Vector3(0.0f, 5.0f, -5.0f), Vector3::One * 0.2f, Vector3::One * 0.3f, Vector3::Zero, 25000.0f);
+		m_d3d->GetFX().SetupPointLight(1, true, Vector3(0.0f, 5.0f, -5.0f), Vector3::One * 0.1f, Vector3::One * 0.3f, Vector3::Zero, 25000.0f);
 
 		Vector3 direction{ Vector3::Right };
-		direction = direction.TransformNormal(direction, Matrix::CreateRotationY(g_angle));
-		m_d3d->GetFX().SetupSpotLight(2, true, Vector3::Zero, direction, Vector3(0.9f, 0.0f, 0.0f), Vector3(0.01f, 0.01f, 0.01f), Vector3(0.01f, 0.01f, 0.01f),
-			50.0f, 0.05f, 0.15f, 0.45f);
+		direction = direction.TransformNormal(direction, Matrix::CreateRotationY(m_lightAngle));
+		for (unsigned i = 0; i < NUM_SPOTLIGHTS; i++)
+		{
+			m_d3d->GetFX().SetupSpotLight(i + 2, true, Vector3::Up * 7.5f, direction, Vector3(Utilities::GetRandomRange(0.1f, 0.9f), 0.0f, 0.0f),
+				Vector3(0.01f, 0.01f, 0.01f), Vector3(0.01f, 0.01f, 0.01f), 50.0f, 0.05f, 0.15f, 0.45f);
+
+			// Add an equal angle to direction based on the amount of lights
+			direction = direction.TransformNormal(direction, Matrix::CreateRotationY(Utilities::DegreesToRadians(360.0f / NUM_SPOTLIGHTS)));
+		}
 
 		for (auto& model : m_models)
 		{

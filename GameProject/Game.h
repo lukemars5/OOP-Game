@@ -59,6 +59,8 @@ public:
 	HUD* GetHUD() const { return m_hud; }
 
 private:
+	static constexpr unsigned NUM_SPOTLIGHTS{ 3u };
+
 	Game() : m_d3d(nullptr) {}
 
 	void LoadModels();
@@ -82,6 +84,7 @@ private:
 	enum ModelID { ZOMBIE, LEFT_WALL, BACK_WALL, FLOOR, COUNT, };
 	std::vector<Model> m_models;
 	Vector3 m_cameraPosition{ -2.5f, 4.5f, -10.0f };
+	float m_lightAngle{ 0.0f };
 
 	float m_score{};
 
