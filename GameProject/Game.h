@@ -14,6 +14,7 @@
 #include "HUD.h"
 #include "Upgrade.h"
 #include "Model.h"
+#include <future>
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -62,14 +63,24 @@ private:
 
 	void LoadModels();
 	void LoadObjects();
-	void Start();
 	void StartGame();
+	void RenderLoadScreen();
 	void ReleaseObjects();
 	void Restart();
 
+	struct LoadData
+	{
+		unsigned totalToLoad{};
+		unsigned totalLoaded{};
+		bool isRunning;
+		std::future<void> loader;
+	};
+
+	LoadData m_loadData;
 	enum ModelID { ZOMBIE, LEFT_WALL, BACK_WALL, FLOOR, COUNT, };
 	std::vector<Model> m_models;
 	Vector3 m_cameraPosition{ -2.5f, 4.5f, -10.0f };
+
 	float m_score{};
 
 	WinUtil& m_winUtil{ WinUtil::Get() };

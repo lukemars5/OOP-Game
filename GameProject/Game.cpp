@@ -25,6 +25,7 @@
 #include "Model.h"
 #include "Mesh.h"
 #include "GeometryBuilder.h"
+#include <future>
 
 Game::~Game()
 {
@@ -39,9 +40,22 @@ void Game::Initialise(MyD3D& d3d)
 	Input::Get().Initialise();
 	srand(static_cast<unsigned>(time(nullptr)));
 
-	LoadModels();
+	m_loadData.totalToLoad = ModelID::COUNT;
+	m_loadData.totalLoaded = 0;
+	m_loadData.isRunning = true;
+	m_loadData.loader = std::async(std::launch::async, &Game::LoadModels, this);
 
-	Start();
+	bool canUpdateRender;
+	float deltaTime = 0;
+	while (m_winUtil.BeginLoop(canUpdateRender))
+	{
+		if (canUpdateRender)
+		{
+			Update(deltaTime);
+			Render();
+		}
+		deltaTime = m_winUtil.EndLoop(canUpdateRender);
+	}
 }
 
 void Game::LoadModels()
@@ -57,7 +71,7 @@ void Game::LoadModels()
 	Material material{ m_models[ModelID::ZOMBIE].GetMesh().GetSubMesh(0).material };
 	material.gfxData.Specular = Vector4::Zero;
 	m_models[ModelID::ZOMBIE].SetOverrideMat(&material);
-
+	m_loadData.totalLoaded++;
 
 	m_models[ModelID::FLOOR].Initialise(quadMesh, Vector3::Zero, Vector3::Zero, Vector3(7.5f, 1.0f, 7.5f));
 	material = m_models[ModelID::FLOOR].GetMesh().GetSubMesh(0).material;
@@ -65,6 +79,7 @@ void Game::LoadModels()
 	material.pTextureRV = m_d3d->GetTextureManager()->GetTexture("garage_floor_diff_4k.png");
 	material.texture = "garage_floor_diff_4k.png";
 	m_models[ModelID::FLOOR].SetOverrideMat(&material);
+	m_loadData.totalLoaded++;
 
 	m_models[ModelID::LEFT_WALL].Initialise(quadMesh, Vector3(7.5f, 5.0f, 0.0f), Vector3(PI * 0.5f, -PI * 0.5f, 0.0f), Vector3(7.5f, 1.0f, 5.0f));
 	material.pTextureRV = m_d3d->GetTextureManager()->GetTexture("factory_wall_diff_4k.png");
@@ -72,26 +87,13 @@ void Game::LoadModels()
 	material.texTrsfm.scale = Vector2::One * 2.5f;
 	material.gfxData.Specular = Vector4(0.05f, 0.05f, 0.05f, 0.2f);
 	m_models[ModelID::LEFT_WALL].SetOverrideMat(&material);
+	m_loadData.totalLoaded++;
 
 	m_models[ModelID::BACK_WALL].Initialise(quadMesh, Vector3(0.0f, 5.0f, 7.5f), Vector3(-PI * 0.5f, 0.0f, 0.0f), Vector3(7.5f, 1.0f, 5.0f));
 	m_models[ModelID::BACK_WALL].SetOverrideMat(&material);
+	m_loadData.totalLoaded++;
 
 	m_d3d->GetFX().SetupDirectionalLight(0, true, Vector3(-0.7f, -0.7f, 0.7f), Vector3::One * 0.15f, Vector3::One * 0.25f, Vector3::One * 0.25f);
-}
-
-void Game::Start()
-{
-	bool canUpdateRender;
-	float deltaTime = 0;
-	while (m_winUtil.BeginLoop(canUpdateRender))
-	{
-		if (canUpdateRender)
-		{
-			Update(deltaTime);
-			Render();
-		}
-		deltaTime = m_winUtil.EndLoop(canUpdateRender);
-	}
 }
 
 void Game::StartGame()
@@ -208,6 +210,17 @@ void Game::Update(float deltaTime)
 	switch (m_gameState)
 	{
 	case EGameState::MENU:
+		if (m_loadData.isRunning)
+		{
+			if (!m_loadData.loader._Is_ready())
+			{
+				return;
+			}
+			m_loadData.loader.get();
+			m_loadData.isRunning = false;
+			return;
+		}
+
 		g_angle += deltaTime * 5.0f;
 
 		if (input.GetKeyboardTracker().pressed.Space)
@@ -280,6 +293,20 @@ void Game::Render()
 {
 	if (m_gameState == EGameState::MENU)
 	{
+		if (m_loadData.isRunning)
+		{
+			if (!m_loadData.loader._Is_ready())
+			{
+				RenderLoadScreen();
+				return;
+			}
+			m_loadData.loader.get();
+			m_loadData.totalToLoad = 0;
+			m_loadData.totalLoaded = 0;
+			m_loadData.isRunning = false;
+			return;
+		}
+
 		m_d3d->BeginRender(Vector4(0.39f, 0.58f, 0.93f, 1.0f));
 
 		m_d3d->GetFX().SetPerFrameConsts(m_d3d->GetDeviceCtx(), m_cameraPosition);
@@ -324,6 +351,15 @@ void Game::Render()
 		m_spriteBatch->End();
 		m_d3d->EndRender();
 	}
+}
+
+void Game::RenderLoadScreen()
+{
+	m_d3d->BeginRender(Vector4::Zero);
+
+	DBOUT("Loaded " << m_loadData.totalLoaded << " of " << m_loadData.totalToLoad << " meshes.");
+
+	m_d3d->EndRender();
 }
 
 void Game::CheckCollisions(int gameObjIndex, float deltaTime)
