@@ -31,7 +31,14 @@ Game::~Game()
 {
 	delete m_hud;
 	m_hud = nullptr;
-	ReleaseObjects();
+	if (m_gameState == EGameState::MENU)
+	{
+		ReleaseModels();
+	}
+	else
+	{
+		ReleaseObjects();
+	}
 }
 
 void Game::Initialise(MyD3D& d3d)
@@ -40,10 +47,7 @@ void Game::Initialise(MyD3D& d3d)
 	Input::Get().Initialise();
 	srand(static_cast<unsigned>(time(nullptr)));
 
-	m_loadData.totalToLoad = ModelID::COUNT;
-	m_loadData.totalLoaded = 0;
-	m_loadData.isRunning = true;
-	m_loadData.loader = std::async(std::launch::async, &Game::LoadModels, this);
+	LoadMainMenu();
 
 	bool canUpdateRender;
 	float deltaTime = 0;
@@ -139,6 +143,14 @@ void Game::LoadObjects()
 	assert(m_crosshair);
 }
 
+void Game::LoadMainMenu()
+{
+	m_loadData.totalToLoad = ModelID::COUNT;
+	m_loadData.totalLoaded = 0;
+	m_loadData.isRunning = true;
+	m_loadData.loader = std::async(std::launch::async, &Game::LoadModels, this);
+}
+
 void Game::ReleaseObjects()
 {
 	delete m_crosshair;
@@ -186,6 +198,7 @@ void Game::EndGameplay()
 	m_gameState = EGameState::MENU;
 
 	ReleaseObjects();
+	LoadMainMenu();
 }
 
 void Game::GameOver()
@@ -225,6 +238,7 @@ void Game::Update(float deltaTime)
 
 		if (input.GetKeyboardTracker().pressed.Space)
 		{
+			ReleaseModels();
 			LoadObjects();
 			StartGame();
 		}
@@ -360,6 +374,13 @@ void Game::RenderLoadScreen()
 	DBOUT("Loaded " << m_loadData.totalLoaded << " of " << m_loadData.totalToLoad << " meshes.");
 
 	m_d3d->EndRender();
+}
+
+void Game::ReleaseModels()
+{
+	m_models.clear();
+	m_models.shrink_to_fit();
+	m_d3d->GetMeshManager().mMeshes.clear();
 }
 
 void Game::CheckCollisions(int gameObjIndex, float deltaTime)

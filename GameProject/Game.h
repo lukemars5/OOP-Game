@@ -63,8 +63,10 @@ private:
 
 	void LoadModels();
 	void LoadObjects();
+	void LoadMainMenu();
 	void StartGame();
 	void RenderLoadScreen();
+	void ReleaseModels();
 	void ReleaseObjects();
 	void Restart();
 
@@ -72,7 +74,7 @@ private:
 	{
 		unsigned totalToLoad{};
 		unsigned totalLoaded{};
-		bool isRunning;
+		bool isRunning{};
 		std::future<void> loader;
 	};
 

@@ -1,7 +1,6 @@
 #include "ShaderTypes.h"
 #include "GeometryBuilder.h"
 #include "Mesh.h"
-#include "Model.h"
 #include "D3DUtil.h"
 
 using namespace DirectX;
