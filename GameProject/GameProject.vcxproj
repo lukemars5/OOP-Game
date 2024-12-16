@@ -108,7 +108,7 @@
     <ClCompile Include="FX.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GeometryBuilder.cpp" />
-    <ClCompile Include="GeometryBuilder.h" />
+    <ClInclude Include="GeometryBuilder.h" />
     <ClCompile Include="Gun.cpp" />
     <ClCompile Include="HealthComponent.cpp" />
     <ClCompile Include="HUD.cpp" />
