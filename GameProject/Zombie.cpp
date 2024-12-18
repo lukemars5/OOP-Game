@@ -1,7 +1,8 @@
+#include <SimpleMath.h>
+
 #include "Zombie.h"
-#include "SimpleMath.h"
 #include "Game.h"
-#include "Bullet.h"
+#include "Collision.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;

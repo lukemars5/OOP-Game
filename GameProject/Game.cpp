@@ -29,6 +29,7 @@
 #include "Mesh.h"
 #include "GeometryBuilder.h"
 #include "Utilities.h"
+#include "D3DUtil.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;

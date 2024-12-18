@@ -4,6 +4,7 @@
 #include <string>
 #include <SpriteBatch.h>
 #include <SpriteFont.h>
+#include <SimpleMath.h>
 #include <Audio.h>
 
 #include "WindowUtils.h"
@@ -19,9 +20,6 @@
 #include "HUD.h"
 #include "Upgrade.h"
 #include "Model.h"
-
-using namespace DirectX;
-using namespace DirectX::SimpleMath;
 
 enum class EGameState
 {
@@ -50,18 +48,18 @@ public:
 	void GameOver();
 	void CheckCollisions(int objectIndex, float deltaTime);
 	void AddObject(GameObject* gameObject) { m_gameObjects.emplace_back(gameObject); }
-	void HandleZombieDeath(const Vector2& position);
+	void HandleZombieDeath(const DirectX::SimpleMath::Vector2& position);
 
-	void SpawnSplat(const Vector2& position, float rotation);
-	void SetCrosshairOffset(const Vector2& offset);
+	void SpawnSplat(const DirectX::SimpleMath::Vector2& position, float rotation);
+	void SetCrosshairOffset(const DirectX::SimpleMath::Vector2& offset);
 	void IncreaseScore(float amount);
 	void DecreaseScore(float amount);
 
-	Vector2 GetPlayerPosition() const { return m_player->GetPosition(); }
+	DirectX::SimpleMath::Vector2 GetPlayerPosition() const { return m_player->GetPosition(); }
 	Player* GetPlayer() const { return m_player; }
 	float GetScore() const { return m_score; }
 	HUD* GetHUD() const { return m_hud; }
-	AudioEngine* GetAudioEngine() const;
+	DirectX::AudioEngine* GetAudioEngine() const;
 
 private:
 	static constexpr unsigned NUM_SPOTLIGHTS{ 3u };
@@ -88,7 +86,7 @@ private:
 	LoadData m_loadData;
 	enum ModelID { ZOMBIE, LEFT_WALL, BACK_WALL, FLOOR, COUNT, };
 	std::vector<Model> m_models;
-	Vector3 m_cameraPosition{ -2.5f, 4.5f, -10.0f };
+	DirectX::SimpleMath::Vector3 m_cameraPosition{ -2.5f, 4.5f, -10.0f };
 	float m_lightAngle{ 0.0f };
 
 	const std::string m_startText{ "Press Space to Start" };
@@ -98,16 +96,16 @@ private:
 
 	WinUtil& m_winUtil{ WinUtil::Get() };
 	MyD3D* m_d3d;
-	AudioEngine* m_audioEngine{ nullptr };
+	DirectX::AudioEngine* m_audioEngine{ nullptr };
 
-	SpriteBatch* m_spriteBatch{ nullptr };
-	SpriteFont* m_spriteFont{ nullptr };
+	DirectX::DX11::SpriteBatch* m_spriteBatch{ nullptr };
+	DirectX::DX11::SpriteFont* m_spriteFont{ nullptr };
 	MuzzleFlash* m_muzzleFlash{ nullptr };
 	Gun* m_gun{ nullptr };
 	Player* m_player{ nullptr };
 	Crosshair* m_crosshair{ nullptr };
-	SoundEffect* m_backgroundMusic{ nullptr };
-	std::unique_ptr<SoundEffectInstance> m_bgMusicInstance{ nullptr };
+	DirectX::SoundEffect* m_backgroundMusic{ nullptr };
+	std::unique_ptr<DirectX::SoundEffectInstance> m_bgMusicInstance{ nullptr };
 
 	std::vector<GameObject*> m_gameObjects;
 	ZombieSpawner* m_zombieSpawner{ nullptr };

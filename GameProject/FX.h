@@ -4,13 +4,10 @@
 #include <d3d11.h>
 #include <SimpleMath.h>
 
-#include "D3DUtil.h"
 #include "ShaderTypes.h"
 
 class MyD3D;
 class Model;
-
-using namespace DirectX::SimpleMath;
 
 namespace FX
 {
@@ -56,13 +53,13 @@ namespace FX
 		//pOverrideMat - if not null it points at a material to use instead of the one in the mesh
 		void Render(Model& model, Material* pOverrideMat = nullptr);
 
-		Matrix& GetProjectionMatrix();
-		Matrix& GetViewMatrix();
+		DirectX::SimpleMath::Matrix& GetProjectionMatrix();
+		DirectX::SimpleMath::Matrix& GetViewMatrix();
 
 		//set the constants that change per object
-		void SetPerObjConsts(ID3D11DeviceContext& d3dContext, Matrix& world);
+		void SetPerObjConsts(ID3D11DeviceContext& d3dContext, DirectX::SimpleMath::Matrix& world);
 		//set the constants that change each update
-		void SetPerFrameConsts(ID3D11DeviceContext& d3dContext, const Vector3& eyePos);
+		void SetPerFrameConsts(ID3D11DeviceContext& d3dContext, const DirectX::SimpleMath::Vector3& eyePos);
 
 		/*create a directional light
 		lightIdx - which light is it 0->7
@@ -71,10 +68,10 @@ namespace FX
 		diffuse, specular, ambient light intensities (0->1)
 		*/
 		void SetupDirectionalLight(int lightIdx, bool enable,
-			const Vector3& direction,
-			const Vector3& diffuse = Vector3(1, 1, 1),
-			const Vector3& ambient = Vector3(0, 0, 0),
-			const Vector3& specular = Vector3(0, 0, 0));
+			const DirectX::SimpleMath::Vector3& direction,
+			const DirectX::SimpleMath::Vector3& diffuse = DirectX::SimpleMath::Vector3(1, 1, 1),
+			const DirectX::SimpleMath::Vector3& ambient = DirectX::SimpleMath::Vector3(0, 0, 0),
+			const DirectX::SimpleMath::Vector3& specular = DirectX::SimpleMath::Vector3(0, 0, 0));
 
 		//create a point light
 		//as above but specify a world position and don't bother with a direction
@@ -82,10 +79,10 @@ namespace FX
 		//atten1 - really there are 3 attenuation values, but we'll just go with one
 		//			it's enough to get reasonable control of how the light intensity falls away
 		void SetupPointLight(int lightIdx, bool enable,
-			const Vector3& position,
-			const Vector3& diffuse = Vector3(1, 1, 1),
-			const Vector3& ambient = Vector3(0, 0, 0),
-			const Vector3& specular = Vector3(0, 0, 0),
+			const DirectX::SimpleMath::Vector3& position,
+			const DirectX::SimpleMath::Vector3& diffuse = DirectX::SimpleMath::Vector3(1, 1, 1),
+			const DirectX::SimpleMath::Vector3& ambient = DirectX::SimpleMath::Vector3(0, 0, 0),
+			const DirectX::SimpleMath::Vector3& specular = DirectX::SimpleMath::Vector3(0, 0, 0),
 			float range = 1000.f, float atten1 = 0.05f);
 
 		/*spot light
@@ -94,16 +91,16 @@ namespace FX
 		outerConePhi - radius of outer cone as light falls off
 		*/
 		void SetupSpotLight(int lightIdx, bool enable,
-			const Vector3& position,
-			const Vector3& direction,
-			const Vector3& diffuse = Vector3(1, 1, 1),
-			const Vector3& ambient = Vector3(0, 0, 0),
-			const Vector3& specular = Vector3(0, 0, 0),
+			const DirectX::SimpleMath::Vector3& position,
+			const DirectX::SimpleMath::Vector3& direction,
+			const DirectX::SimpleMath::Vector3& diffuse = DirectX::SimpleMath::Vector3(1, 1, 1),
+			const DirectX::SimpleMath::Vector3& ambient = DirectX::SimpleMath::Vector3(0, 0, 0),
+			const DirectX::SimpleMath::Vector3& specular = DirectX::SimpleMath::Vector3(0, 0, 0),
 			float range = 1000.f, float atten1 = 0.05f, float innerConeTheta = 0.5f, float outerConePhi = 0.7f);
 
 	private:
 		MyD3D& mD3D;
-		Matrix mView, mProj;	//view and projection matrices
+		DirectX::SimpleMath::Matrix mView, mProj;	//view and projection matrices
 		GfxParamsPerObj mGfxPerObj;					//world matrices for transformation
 		GfxParamsPerFrame mGfxPerFrame;				//lights and camera position
 		GfxParamsPerMesh mGfxPerMesh;				//texture transform matrix and basic material properties

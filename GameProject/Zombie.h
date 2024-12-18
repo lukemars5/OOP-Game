@@ -1,8 +1,8 @@
 #pragma once
+
+#include <d3d11.h>
+
 #include "Unit.h"
-#include "D3D.h"
-#include "SpriteBatch.h"
-#include <array>
 #include "HealthComponent.h"
 #include "Player.h"
 

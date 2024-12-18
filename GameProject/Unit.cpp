@@ -1,7 +1,12 @@
+#include <DirectXColors.h>
+#include <DirectXMath.h>
+#include <SimpleMath.h>
+#include <SpriteBatch.h>
+
 #include "Unit.h"
-#include "WindowUtils.h"
-#include "Utilities.h"
 #include "D3DUtil.h"
+#include "Collision.h"
+#include "GameObject.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -9,6 +14,7 @@ using namespace DirectX::SimpleMath;
 Unit::~Unit()
 {
 	delete m_colliderData;
+	m_colliderData = nullptr;
 }
 
 void Unit::Render(SpriteBatch* spriteBatch)

@@ -1,5 +1,7 @@
 #pragma once
-#include "Unit.h"
+
+#include <SimpleMath.h>
+
 #include "Line.h"
 
 class Unit;
@@ -10,12 +12,12 @@ void ResolveCollision(Unit* unitA, Unit* unitB, float deltaTime);
 
 struct ColliderData
 {
-	void Initialise(Vector2 offset, float radius)
+	void Initialise(DirectX::SimpleMath::Vector2 offset, float radius)
 	{
 		this->offset = offset;
 		this->radius = radius;
 	}
 
-	Vector2 offset{};
+	DirectX::SimpleMath::Vector2 offset{};
 	float radius{};
 };

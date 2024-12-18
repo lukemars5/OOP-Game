@@ -1,7 +1,8 @@
 #pragma once
+
 #include <string>
 #include <unordered_map>
-#include "D3D.h"
+#include <d3d11.h>
 
 class MyD3D;
 

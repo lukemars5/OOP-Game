@@ -1,7 +1,15 @@
+#include <d3d11.h>
+#include <cmath>
+#include <SimpleMath.h>
+
 #include "Bullet.h"
 #include "Utilities.h"
 #include "Zombie.h"
 #include "Game.h"
+#include "Collision.h"
+#include "Unit.h"
+
+using namespace DirectX::SimpleMath;
 
 Bullet::Bullet(ID3D11ShaderResourceView* texture) : Unit(texture, false)
 {

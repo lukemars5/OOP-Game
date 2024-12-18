@@ -1,4 +1,12 @@
+#include <d3d11.h>
+#include <SimpleMath.h>
+#include <SpriteBatch.h>
+
 #include "Splat.h"
+#include "GameObject.h"
+
+using namespace DirectX;
+using namespace DirectX::SimpleMath;
 
 Splat::Splat(ID3D11ShaderResourceView* texture) : GameObject(texture, false)
 {

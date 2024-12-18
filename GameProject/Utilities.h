@@ -1,17 +1,14 @@
 #pragma once
-#include "D3D.h"
 
-using namespace DirectX;
-using namespace DirectX::SimpleMath;
+#include <d3d11.h>
+#include <SimpleMath.h>
 
 namespace Utilities
 {
-	const float PI = 3.1415926535f;
-
-	Vector2 GetTextureBounds(ID3D11ShaderResourceView* texture);
-	Vector2 GetRandomPosition(bool confineToWindow);
-	Vector2 AngleToVector2(float angle);
+	DirectX::SimpleMath::Vector2 GetTextureBounds(ID3D11ShaderResourceView* texture);
+	DirectX::SimpleMath::Vector2 GetRandomPosition(bool confineToWindow);
+	DirectX::SimpleMath::Vector2 AngleToVector2(float angle);
 	float DegreesToRadians(float angle);
 	float GetRandomRange(float min, float max);
-	bool IsOnScreen(const Vector2& position, const Vector2& halfSize);
+	bool IsOnScreen(const DirectX::SimpleMath::Vector2& position, const DirectX::SimpleMath::Vector2& halfSize);
 }

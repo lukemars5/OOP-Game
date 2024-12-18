@@ -1,5 +1,12 @@
+#include <d3d11.h>
+#include <SimpleMath.h>
+
 #include "Utilities.h"
 #include "WindowUtils.h"
+#include "D3DUtil.h"
+
+using namespace DirectX;
+using namespace DirectX::SimpleMath;
 
 Vector2 Utilities::GetTextureBounds(ID3D11ShaderResourceView* texture)
 {

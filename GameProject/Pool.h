@@ -1,4 +1,9 @@
 #pragma once
+
+#include <vector>
+#include <type_traits>
+#include <d3d11.h>
+
 #include "GameObject.h"
 
 template <typename T>

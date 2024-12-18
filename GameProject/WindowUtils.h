@@ -3,8 +3,6 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <string>
-#include <sstream>
-#include <assert.h>
 #include <SimpleMath.h>
 
 class MyD3D;

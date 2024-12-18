@@ -1,6 +1,8 @@
+#include <SimpleMath.h>
+
 #include "Collision.h"
-#include "SimpleMath.h"
 #include "Line.h"
+#include "Unit.h"
 
 using namespace DirectX::SimpleMath;
 

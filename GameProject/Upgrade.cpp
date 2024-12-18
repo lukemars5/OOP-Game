@@ -1,5 +1,8 @@
 #include "Upgrade.h"
 #include "Player.h"
+#include "Collision.h"
+
+using namespace DirectX::SimpleMath;
 
 Upgrade::Upgrade(ID3D11ShaderResourceView* texture) : Unit(texture, true)
 {

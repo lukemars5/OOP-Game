@@ -1,13 +1,11 @@
 #pragma once
+
 #include <SimpleMath.h>
 #include <Audio.h>
 
 #include "MuzzleFlash.h"
 #include "Pool.h"
 #include "Bullet.h"
-
-using namespace DirectX;
-using namespace DirectX::SimpleMath;
 
 enum class EFireMode
 {
@@ -22,7 +20,7 @@ public:
 	~Gun();
 
 	void Reset();
-	void Update(float deltaTime, const Vector2& position, float rotation);
+	void Update(float deltaTime, const DirectX::SimpleMath::Vector2& position, float rotation);
 	void Fire();
 	void Reload();
 	void FinishReload();
@@ -61,7 +59,7 @@ private:
 	bool m_canFire{ true };
 	bool m_isReloading{ false };
 	bool m_isMinigunActive{ false };
-	SoundEffect* m_gunshotSound{ nullptr };
-	SoundEffect* m_dryFireSound{ nullptr };
+	DirectX::SoundEffect* m_gunshotSound{ nullptr };
+	DirectX::SoundEffect* m_dryFireSound{ nullptr };
 	EFireMode m_fireMode{ EFireMode::SemiAuto };
 };

@@ -6,6 +6,9 @@
 #include "Label.h"
 #include "WindowUtils.h"
 
+using namespace DirectX;
+using namespace DirectX::SimpleMath;
+
 HUD::HUD(MyD3D& d3d, const wchar_t* filePath)
 {
 	m_font = new SpriteFont(&d3d.GetDevice(), filePath);

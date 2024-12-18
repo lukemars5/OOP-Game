@@ -1,6 +1,14 @@
+#include <d3d11.h>
+#include <DirectXColors.h>
+#include <SimpleMath.h>
+#include <SpriteBatch.h>
+
 #include "GameObject.h"
 #include "Utilities.h"
 #include "Game.h"
+
+using namespace DirectX;
+using namespace DirectX::SimpleMath;
 
 GameObject::GameObject(ID3D11ShaderResourceView* texture, bool centreOrigin) : m_texture(texture)
 {

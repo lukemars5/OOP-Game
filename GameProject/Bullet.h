@@ -1,10 +1,7 @@
 #pragma once
-#include "Unit.h"
-#include "SpriteBatch.h"
-#include "SimpleMath.h"
+#include <SimpleMath.h>
 
-using namespace DirectX;
-using namespace DirectX::SimpleMath;
+#include "Unit.h"
 
 class Bullet : public Unit
 {
@@ -17,7 +14,7 @@ public:
 	void ResolveCollision(Unit* otherUnit) override;
 	void Reset() override;
 
-	void SetAttributes(const Vector2& position, float rotation, float damage, float multiplier);
+	void SetAttributes(const DirectX::SimpleMath::Vector2& position, float rotation, float damage, float multiplier);
 
 private:
 	float CalculateDamage() const;
@@ -28,5 +25,5 @@ private:
 	float m_timer{ 0.0f };
 	float m_baseDamage{};
 	float m_multiplier{};
-	Vector2 m_initialPosition{};
+	DirectX::SimpleMath::Vector2 m_initialPosition{};
 };

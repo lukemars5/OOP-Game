@@ -1,11 +1,10 @@
 #pragma once
-#include "SpriteBatch.h"
-#include "GameObject.h"
-#include <array>
-#include "Collision.h"
 
-using namespace DirectX;
-using namespace DirectX::SimpleMath;
+#include <d3d11.h>
+#include <SimpleMath.h>
+#include <SpriteBatch.h>
+
+#include "GameObject.h"
 
 struct ColliderData;
 
@@ -17,11 +16,11 @@ public:
 	~Unit();
 
 	virtual void Update(float deltaTime) { GameObject::Update(deltaTime); }
-	void Render(SpriteBatch* spriteBatch) override;
+	void Render(DirectX::DX11::SpriteBatch* spriteBatch) override;
 	virtual void ResolveCollision(Unit* otherUnit);
 	virtual void Reset();
 
-	Vector2 GetDirection() const { return m_direction; }
+	DirectX::SimpleMath::Vector2 GetDirection() const { return m_direction; }
 	ColliderData* GetColliderData() const { return m_colliderData; }
 
 protected:
@@ -29,7 +28,7 @@ protected:
 
 	float m_speed{};
 	float m_lastRotation{};
-	Vector2 m_direction{};
-	Vector2 m_lastPosition{};
+	DirectX::SimpleMath::Vector2 m_direction{};
+	DirectX::SimpleMath::Vector2 m_lastPosition{};
 	ColliderData* m_colliderData{};
 };

@@ -4,14 +4,12 @@
 #include <d3d11.h>
 #include <SimpleMath.h>
 
-using namespace DirectX::SimpleMath;
-
 // This is what our vertex data will look like
 struct VertexPosNormTex
 {
-	Vector3 Pos;
-	Vector3 Norm;
-	Vector2 Tex;
+	DirectX::SimpleMath::Vector3 Pos;
+	DirectX::SimpleMath::Vector3 Norm;
+	DirectX::SimpleMath::Vector2 Tex;
 
 	static const D3D11_INPUT_ELEMENT_DESC sVertexDesc[3];
 };
@@ -21,13 +19,13 @@ struct VertexPosNormTex
 struct BasicMaterial
 {
 	BasicMaterial();
-	BasicMaterial(const Vector4& d, const Vector4& a, const Vector4& s);
+	BasicMaterial(const DirectX::SimpleMath::Vector4& d, const DirectX::SimpleMath::Vector4& a, const DirectX::SimpleMath::Vector4& s);
 
-	void Set(const Vector4& d, const Vector4& a, const Vector4& s);
+	void Set(const DirectX::SimpleMath::Vector4& d, const DirectX::SimpleMath::Vector4& a, const DirectX::SimpleMath::Vector4& s);
 
-	Vector4 Diffuse;
-	Vector4 Ambient;
-	Vector4 Specular; // w = SpecPower
+	DirectX::SimpleMath::Vector4 Diffuse;
+	DirectX::SimpleMath::Vector4 Ambient;
+	DirectX::SimpleMath::Vector4 Specular; // w = SpecPower
 };
 
 // One material per mesh
@@ -35,9 +33,9 @@ struct Material
 {
 	struct TexTrsfm
 	{
-		Vector2 scale = Vector2(1, 1);
+		DirectX::SimpleMath::Vector2 scale = DirectX::SimpleMath::Vector2(1, 1);
 		float angle = 0;
-		Vector2 translate = Vector2(0, 0);
+		DirectX::SimpleMath::Vector2 translate = DirectX::SimpleMath::Vector2(0, 0);
 	};
 
 	Material();
@@ -72,12 +70,12 @@ struct Light
 {
 	Light();
 
-	Vector4 Ambient;		//really there should be one ambient light value per render, but putting in each light can be useful
-	Vector4 Diffuse;		//light colour
-	Vector4 Specular;		//specular colour component w=nothing
-	Vector4 Direction;		//what direction is it going w=nothing
-	Vector4 Position;		//where does it originate w=nothing
-	Vector4 Attenuation;	//how should amplitude decay with distance w=nothing
+	DirectX::SimpleMath::Vector4 Ambient;		//really there should be one ambient light value per render, but putting in each light can be useful
+	DirectX::SimpleMath::Vector4 Diffuse;		//light colour
+	DirectX::SimpleMath::Vector4 Specular;		//specular colour component w=nothing
+	DirectX::SimpleMath::Vector4 Direction;		//what direction is it going w=nothing
+	DirectX::SimpleMath::Vector4 Position;		//where does it originate w=nothing
+	DirectX::SimpleMath::Vector4 Attenuation;	//how should amplitude decay with distance w=nothing
 
 	typedef enum
 	{
@@ -98,23 +96,23 @@ const int MAX_LIGHTS = 8;
 struct GfxParamsPerFrame
 {
 	Light lights[MAX_LIGHTS];
-	Vector4 eyePosW;	//where is the camera? world space
+	DirectX::SimpleMath::Vector4 eyePosW;	//where is the camera? world space
 };
 static_assert((sizeof(GfxParamsPerFrame) % 16) == 0, "CB size not padded correctly");
 
 //shader variables that don't change within one object
 struct GfxParamsPerObj
 {
-	Matrix world;
-	Matrix worldInvT;	//inverse world matrix
-	Matrix worldViewProj;
+	DirectX::SimpleMath::Matrix world;
+	DirectX::SimpleMath::Matrix worldInvT;	//inverse world matrix
+	DirectX::SimpleMath::Matrix worldViewProj;
 };
 static_assert((sizeof(GfxParamsPerObj) % 16) == 0, "CB size not padded correctly");
 
 //shader variables that don't change within an object's sub-mesh
 struct GfxParamsPerMesh
 {
-	Matrix textureTrsfm;	//do we want the texture manipulated (mag, min, scroll, rotate)
+	DirectX::SimpleMath::Matrix textureTrsfm;	//do we want the texture manipulated (mag, min, scroll, rotate)
 	BasicMaterial material;		//this is the basic material reflection data the gpu needs for lighting calcs
 };
 static_assert((sizeof(GfxParamsPerMesh) % 16) == 0, "CB size not padded correctly");

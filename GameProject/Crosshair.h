@@ -1,4 +1,8 @@
 #pragma once
+
+#include <d3d11.h>
+#include <SimpleMath.h>
+
 #include "GameObject.h"
 #include "Input.h"
 
@@ -12,9 +16,9 @@ public:
 	void Reset() override {}
 	void Update(float deltaTime) override;
 
-	void SetOffset(const Vector2& offset) { m_offset = offset; }
+	void SetOffset(const DirectX::SimpleMath::Vector2& offset) { m_offset = offset; }
 
 private:
 	Input& m_input{ Input::Get() };
-	Vector2 m_offset{};
+	DirectX::SimpleMath::Vector2 m_offset{};
 };

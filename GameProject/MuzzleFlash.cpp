@@ -1,4 +1,13 @@
+#include <d3d11.h>
+#include <DirectXColors.h>
+#include <SimpleMath.h>
+#include <SpriteBatch.h>
+
 #include "MuzzleFlash.h"
+#include "GameObject.h"
+
+using namespace DirectX;
+using namespace DirectX::SimpleMath;
 
 MuzzleFlash::MuzzleFlash(ID3D11ShaderResourceView* texture) : GameObject(texture, false)
 {

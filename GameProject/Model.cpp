@@ -4,6 +4,9 @@
 #include "Model.h"
 #include "ShaderTypes.h"
 
+using namespace DirectX;
+using namespace DirectX::SimpleMath;
+
 Model& Model::operator=(const Model& m)
 {
 	mpMesh = m.mpMesh;

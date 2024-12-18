@@ -1,13 +1,16 @@
 #pragma once
+
+#include <string>
+#include <d3d11.h>
+#include <SimpleMath.h>
+#include <Keyboard.h>
+#include <Mouse.h>
+
 #include "Unit.h"
-#include "D3D.h"
 #include "Input.h"
 #include "Gun.h"
 #include "HealthComponent.h"
 #include "Upgrade.h"
-
-using namespace DirectX;
-using namespace DirectX::SimpleMath;
 
 class Player : public Unit
 {
@@ -32,13 +35,13 @@ private:
 	void ResetUpgrade();
 
 	/// <returns>WASD vector</returns>
-	Vector2 GetMovementInput(const Keyboard::State& keyboard);
+	DirectX::SimpleMath::Vector2 GetMovementInput(const DirectX::Keyboard::State& keyboard);
 	/// <returns>Absolute mouse coordinates</returns>
-	Vector2 GetRotationInput(const Mouse::State& mouse);
+	DirectX::SimpleMath::Vector2 GetRotationInput(const DirectX::Mouse::State& mouse);
 	/// <returns>New muzzle position after rotation</returns>
-	Vector2 CalculateMuzzlePosition() const;
+	DirectX::SimpleMath::Vector2 CalculateMuzzlePosition() const;
 
-	const Vector2 MUZZLE_OFFSET{ 95, 46 };		// From origin
+	const DirectX::SimpleMath::Vector2 MUZZLE_OFFSET{ 95, 46 };		// From origin
 	const float UPGRADE_TIME{ 7.5f };
 
 	float m_baseSpeed{};
@@ -47,7 +50,7 @@ private:
 	EUpgradeType m_currentUpgrade{};
 	std::string m_currentUpgradeText{};
 
-	Vector2 m_muzzlePosition{};
+	DirectX::SimpleMath::Vector2 m_muzzlePosition{};
 	Gun* m_gun{ nullptr };
 	HealthComponent* m_healthComponent{ nullptr };
 };
