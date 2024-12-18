@@ -415,7 +415,7 @@ void Game::CheckCollisions(int gameObjIndex, float deltaTime)
 		assert(unitA);
 		Unit* unitB{ dynamic_cast<Unit*>(m_gameObjects[i]) };
 
-		if (!unitB || !unitB->IsActive() || unitB == unitA)
+		if (!unitB || !unitA || !unitB->IsActive() || unitB == unitA)
 		{
 			continue;
 		}
