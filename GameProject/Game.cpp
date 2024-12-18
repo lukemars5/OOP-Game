@@ -96,14 +96,14 @@ void Game::LoadModels()
 	m_models[ModelID::FLOOR].Initialise(quadMesh, Vector3::Zero, Vector3::Zero, Vector3(7.5f, 1.0f, 7.5f));
 	material = m_models[ModelID::FLOOR].GetMesh().GetSubMesh(0).material;
 	material.gfxData.Specular = Vector4::One * 0.05f;
-	material.pTextureRV = m_d3d->GetTextureManager()->GetTexture("garage_floor_diff_4k.png");
-	material.texture = "garage_floor_diff_4k.png";
+	material.pTextureRV = m_d3d->GetTextureManager()->GetTexture("garage_floor_diff.png");
+	material.texture = "garage_floor_diff.png";
 	m_models[ModelID::FLOOR].SetOverrideMat(&material);
 	m_loadData.totalLoaded++;
 
 	m_models[ModelID::LEFT_WALL].Initialise(quadMesh, Vector3(7.5f, 5.0f, 0.0f), Vector3(PI * 0.5f, -PI * 0.5f, 0.0f), Vector3(7.5f, 1.0f, 5.0f));
-	material.pTextureRV = m_d3d->GetTextureManager()->GetTexture("factory_wall_diff_4k.png");
-	material.texture = "factory_wall_diff_4k.png";
+	material.pTextureRV = m_d3d->GetTextureManager()->GetTexture("factory_wall_diff.png");
+	material.texture = "factory_wall_diff.png";
 	material.texTrsfm.scale = Vector2::One * 2.5f;
 	material.gfxData.Specular = Vector4(0.05f, 0.05f, 0.05f, 0.2f);
 	m_models[ModelID::LEFT_WALL].SetOverrideMat(&material);
