@@ -220,7 +220,6 @@ float WinUtil::EndLoop(bool didUpdateRender) const
 		QueryPerformanceCounter((LARGE_INTEGER*)&time2);
 		static __int64 sTime1 = time2;
 		deltaTime = (float)((time2 - sTime1) * secondsPerCount);
-		AddSecToClock(deltaTime);
 		sTime1 = time2;
 	}
 	else

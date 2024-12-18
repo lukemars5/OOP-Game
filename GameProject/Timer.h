@@ -4,8 +4,6 @@
 #include <fstream>
 #include <iostream>
 
-using namespace std::literals;
-
 constexpr unsigned int iterations{ 500u };
 
 class Timer

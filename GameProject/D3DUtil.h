@@ -1,6 +1,5 @@
 #pragma once
 
-#include <stdio.h>
 #include <sstream>
 #include <cassert>
 #include <d3d11.h>
@@ -68,28 +67,9 @@ inline void DXError(HRESULT hr, const char* pFileStr, int lineNum)
 #ifndef HR
 #define HR(x) (x)
 #endif
-#endif 
-
-/*
-Some predefined common colours in RGBA format
-*/
-namespace Colours
-{
-	const DirectX::SimpleMath::Vector4 White = { 1.0f, 1.0f, 1.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Black = { 0.0f, 0.0f, 0.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Red = { 1.0f, 0.0f, 0.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Green = { 0.0f, 1.0f, 0.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Blue = { 0.0f, 0.0f, 1.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Yellow = { 1.0f, 1.0f, 0.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Cyan = { 0.0f, 1.0f, 1.0f, 1.0f };
-	const DirectX::SimpleMath::Vector4 Magenta = { 1.0f, 0.0f, 1.0f, 1.0f };
-}
+#endif
 
 const float PI = 3.1415926535f;
-
-//knowing the time always comes in handy
-float GetClock();
-void AddSecToClock(float sec);
 
 void StripPathAndExtension(std::string& fileName, std::string* pPath = nullptr, std::string* pExt = nullptr);
 

@@ -22,4 +22,3 @@ public:
 private:
 	const DirectX::XMVECTORF32 m_colour{ DirectX::Colors::DarkRed };
 };
-

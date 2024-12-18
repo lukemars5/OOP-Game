@@ -1,7 +1,7 @@
 #pragma once
 
-#include <SimpleMath.h>
 #include <limits>
+#include <SimpleMath.h>
 
 struct Line
 {

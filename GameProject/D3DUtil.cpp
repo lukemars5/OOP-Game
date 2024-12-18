@@ -5,18 +5,6 @@
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-static float gTime = 0;
-
-float GetClock()
-{
-	return gTime;
-}
-
-void AddSecToClock(float sec)
-{
-	gTime += sec;
-}
-
 void StripPathAndExtension(std::string& fileName, std::string* pPath, std::string* pExt)
 {
 	if (pPath)
