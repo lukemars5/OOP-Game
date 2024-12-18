@@ -4,6 +4,7 @@
 #include <string>
 #include <SpriteBatch.h>
 #include <SpriteFont.h>
+#include <Audio.h>
 
 #include "WindowUtils.h"
 #include "Player.h"
@@ -60,6 +61,7 @@ public:
 	Player* GetPlayer() const { return m_player; }
 	float GetScore() const { return m_score; }
 	HUD* GetHUD() const { return m_hud; }
+	AudioEngine* GetAudioEngine() const;
 
 private:
 	static constexpr unsigned NUM_SPOTLIGHTS{ 3u };
@@ -96,6 +98,7 @@ private:
 
 	WinUtil& m_winUtil{ WinUtil::Get() };
 	MyD3D* m_d3d;
+	AudioEngine* m_audioEngine{ nullptr };
 
 	SpriteBatch* m_spriteBatch{ nullptr };
 	SpriteFont* m_spriteFont{ nullptr };

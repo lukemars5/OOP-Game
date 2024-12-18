@@ -1,7 +1,7 @@
 #pragma once
-#include "SpriteBatch.h"
-#include "SimpleMath.h"
-#include "Utilities.h"
+#include <SimpleMath.h>
+#include <Audio.h>
+
 #include "MuzzleFlash.h"
 #include "Pool.h"
 #include "Bullet.h"
@@ -19,6 +19,7 @@ class Gun
 {
 public:
 	Gun(MuzzleFlash& muzzleFlash, Pool<Bullet>& bulletPool);
+	~Gun();
 
 	void Reset();
 	void Update(float deltaTime, const Vector2& position, float rotation);
@@ -60,5 +61,7 @@ private:
 	bool m_canFire{ true };
 	bool m_isReloading{ false };
 	bool m_isMinigunActive{ false };
+	SoundEffect* m_gunshotSound{ nullptr };
+	SoundEffect* m_dryFireSound{ nullptr };
 	EFireMode m_fireMode{ EFireMode::SemiAuto };
 };

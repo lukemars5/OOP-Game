@@ -1,13 +1,26 @@
+#include "Audio.h"
+
 #include "Gun.h"
 #include "D3DUtil.h"
-#include "TextureManager.h"
 #include "Game.h"
 
+using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
 Gun::Gun(MuzzleFlash& muzzleFlash, Pool<Bullet>& bulletPool) : m_muzzleFlash(muzzleFlash), m_bulletPool(bulletPool)
 {
+	m_gunshotSound = new SoundEffect(Game::Get().GetAudioEngine(), L"../bin/sounds/gunshot.wav");
+	m_dryFireSound = new SoundEffect(Game::Get().GetAudioEngine(), L"../bin/sounds/dryfire.wav");
+
 	UpdateAmmoLabel();
+}
+
+Gun::~Gun()
+{
+	delete m_gunshotSound;
+	m_gunshotSound = nullptr;
+	delete m_dryFireSound;
+	m_dryFireSound = nullptr;
 }
 
 void Gun::Reset()
@@ -52,6 +65,12 @@ void Gun::Update(float deltaTime, const Vector2& position, float rotation)
 
 void Gun::Fire()
 {
+	if (m_currentAmmo == 0)
+	{
+		m_dryFireSound->Play();
+		return;
+	}
+
 	if (m_currentAmmo > 0 && m_fireTimer <= 0.0f)
 	{
 		m_currentAmmo--;
@@ -59,6 +78,7 @@ void Gun::Fire()
 		m_canFire = false;
 
 		m_muzzleFlash.StartFlash();
+		m_gunshotSound->Play();
 
 		Bullet* bullet = m_bulletPool.SpawnObject();
 		bullet->SetAttributes(m_muzzleFlash.GetPosition(), m_muzzleFlash.GetRotation(), m_damage, m_damageMulitplier);

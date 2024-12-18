@@ -2,10 +2,10 @@
 #include <cstdlib>
 #include <ctime>
 #include <future>
-#include <cmath>
 #include <SimpleMath.h>
 #include <SpriteBatch.h>
 #include <SpriteFont.h>
+#include <Audio.h>
 
 #include "Game.h"
 #include "Input.h"
@@ -41,6 +41,9 @@ Game::~Game()
 	delete m_spriteFont;
 	m_spriteFont = nullptr;
 
+	delete m_audioEngine;
+	m_audioEngine = nullptr;
+
 	if (m_gameState == EGameState::MENU)
 	{
 		ReleaseModels();
@@ -54,6 +57,13 @@ Game::~Game()
 void Game::Initialise(MyD3D& d3d)
 {
 	m_d3d = &d3d;
+
+	AUDIO_ENGINE_FLAGS eflags = AudioEngine_Default;
+#ifdef _DEBUG
+	eflags |= AudioEngine_Debug;
+#endif
+	m_audioEngine = new AudioEngine();
+
 	Input::Get().Initialise();
 	srand(static_cast<unsigned>(time(nullptr)));
 
@@ -223,6 +233,8 @@ void Game::Update(float deltaTime)
 {
 	Input& input = Input::Get();
 	input.Update();
+
+	m_audioEngine->Update();
 
 	if (m_gameState != EGameState::GAME_OVER && input.GetKeyboardTracker().pressed.Escape)
 	{
@@ -491,4 +503,9 @@ void Game::IncreaseScore(float amount)
 void Game::DecreaseScore(float amount)
 {
 	m_score -= amount;
+}
+
+AudioEngine* Game::GetAudioEngine() const
+{
+	return m_audioEngine;
 }
