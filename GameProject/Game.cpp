@@ -44,6 +44,9 @@ Game::~Game()
 	delete m_audioEngine;
 	m_audioEngine = nullptr;
 
+	delete m_backgroundMusic;
+	m_backgroundMusic = nullptr;
+
 	if (m_gameState == EGameState::MENU)
 	{
 		ReleaseModels();
@@ -72,6 +75,13 @@ void Game::Initialise(MyD3D& d3d)
 
 	m_spriteFont = new SpriteFont(&m_d3d->GetDevice(), L"../bin/fonts/agency_fb.spritefont");
 	assert(m_spriteFont);
+
+	m_backgroundMusic = new SoundEffect(m_audioEngine, L"../bin/sounds/background_music.wav");
+	assert(m_backgroundMusic);
+	m_bgMusicInstance = m_backgroundMusic->CreateInstance();
+	assert(m_bgMusicInstance);
+	m_bgMusicInstance->SetVolume(0.4f);
+	m_bgMusicInstance->Play(true);
 
 	LoadMainMenu();
 

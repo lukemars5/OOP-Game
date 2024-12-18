@@ -106,6 +106,8 @@ private:
 	Gun* m_gun{ nullptr };
 	Player* m_player{ nullptr };
 	Crosshair* m_crosshair{ nullptr };
+	SoundEffect* m_backgroundMusic{ nullptr };
+	std::unique_ptr<SoundEffectInstance> m_bgMusicInstance{ nullptr };
 
 	std::vector<GameObject*> m_gameObjects;
 	ZombieSpawner* m_zombieSpawner{ nullptr };
