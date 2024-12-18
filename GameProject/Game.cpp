@@ -38,6 +38,9 @@ Game::~Game()
 	delete m_spriteBatch;
 	m_spriteBatch = nullptr;
 
+	delete m_spriteFont;
+	m_spriteFont = nullptr;
+
 	if (m_gameState == EGameState::MENU)
 	{
 		ReleaseModels();
@@ -54,11 +57,8 @@ void Game::Initialise(MyD3D& d3d)
 	Input::Get().Initialise();
 	srand(static_cast<unsigned>(time(nullptr)));
 
-	if (m_spriteBatch == nullptr)
-	{
-		m_spriteBatch = new SpriteBatch(&m_d3d->GetDeviceCtx());
-		assert(m_spriteBatch);
-	}
+	m_spriteBatch = new SpriteBatch(&m_d3d->GetDeviceCtx());
+	assert(m_spriteBatch);
 
 	m_spriteFont = new SpriteFont(&m_d3d->GetDevice(), L"../bin/fonts/agency_fb.spritefont");
 	assert(m_spriteFont);
@@ -174,8 +174,6 @@ void Game::ReleaseObjects()
 	m_gun = nullptr;
 	delete m_muzzleFlash;
 	m_muzzleFlash = nullptr;
-	delete m_spriteBatch;
-	m_spriteBatch = nullptr;
 	delete m_zombieSpawner;
 	m_zombieSpawner = nullptr;
 	delete m_bulletPool;
@@ -249,6 +247,12 @@ void Game::Update(float deltaTime)
 
 		if (input.GetKeyboardTracker().pressed.Space)
 		{
+			for (auto& i : m_d3d->GetMeshManager().mMeshes)
+			{
+				delete i.second;
+			}
+			m_d3d->GetMeshManager().mMeshes.clear();
+
 			ReleaseModels();
 			LoadObjects();
 			StartGame();
@@ -322,7 +326,6 @@ void Game::Render()
 		{
 			if (!m_loadData.loader._Is_ready())
 			{
-				RenderLoadScreen();
 				return;
 			}
 			m_loadData.loader.get();
@@ -335,7 +338,7 @@ void Game::Render()
 		m_d3d->BeginRender(Vector4(0.39f, 0.58f, 0.93f, 1.0f));
 		m_spriteBatch->Begin();
 
-		m_spriteFont->DrawString(m_spriteBatch, startText.c_str(), Vector2(m_winUtil.GetWindowSize().x * 0.5f, m_winUtil.GetWindowSize().y * 0.95f), Vector4::One, 0.0f, m_spriteFont->MeasureString(startText.c_str()) * 0.5f);
+		RenderControlsText();
 
 		m_d3d->GetFX().SetPerFrameConsts(m_d3d->GetDeviceCtx(), m_cameraPosition);
 
@@ -380,6 +383,10 @@ void Game::Render()
 				}
 			}
 		}
+		else
+		{
+			RenderControlsText();
+		}
 
 		m_hud->Render(m_spriteBatch);
 
@@ -388,22 +395,16 @@ void Game::Render()
 	}
 }
 
-void Game::RenderLoadScreen()
+void Game::RenderControlsText()
 {
-	m_d3d->BeginRender(Vector4::Zero);
-
-	DBOUT("Loaded " << m_loadData.totalLoaded << " of " << m_loadData.totalToLoad << " meshes.");
-
-	m_d3d->EndRender();
+	m_spriteFont->DrawString(m_spriteBatch, m_startText.c_str(), Vector2(m_winUtil.GetWindowSize().x * 0.25f, m_winUtil.GetWindowSize().y * 0.95f), Vector4::One, 0.0f, m_spriteFont->MeasureString(m_startText.c_str()) * 0.5f);
+	m_spriteFont->DrawString(m_spriteBatch, m_quitText.c_str(), Vector2(m_winUtil.GetWindowSize().x * 0.75f, m_winUtil.GetWindowSize().y * 0.95f), Vector4::One, 0.0f, m_spriteFont->MeasureString(m_quitText.c_str()) * 0.5f);
 }
 
 void Game::ReleaseModels()
 {
 	m_models.clear();
 	m_models.shrink_to_fit();
-
-	delete m_spriteFont;
-	m_spriteFont = nullptr;
 }
 
 void Game::CheckCollisions(int gameObjIndex, float deltaTime)

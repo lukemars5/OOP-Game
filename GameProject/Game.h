@@ -70,7 +70,7 @@ private:
 	void LoadObjects();
 	void LoadMainMenu();
 	void StartGame();
-	void RenderLoadScreen();
+	void RenderControlsText();
 	void ReleaseModels();
 	void ReleaseObjects();
 	void Restart();
@@ -89,7 +89,8 @@ private:
 	Vector3 m_cameraPosition{ -2.5f, 4.5f, -10.0f };
 	float m_lightAngle{ 0.0f };
 
-	const std::string startText{ "Press Space to Start" };
+	const std::string m_startText{ "Press Space to Start" };
+	const std::string m_quitText{ "Press Escape to Quit" };
 
 	float m_score{};
 
