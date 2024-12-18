@@ -1,8 +1,11 @@
 #include <cassert>
-#include <SimpleMath.h>
-#include <SpriteBatch.h>
 #include <cstdlib>
 #include <ctime>
+#include <future>
+#include <cmath>
+#include <SimpleMath.h>
+#include <SpriteBatch.h>
+#include <SpriteFont.h>
 
 #include "Game.h"
 #include "Input.h"
@@ -25,13 +28,16 @@
 #include "Model.h"
 #include "Mesh.h"
 #include "GeometryBuilder.h"
-#include <future>
 #include "Utilities.h"
+
+using namespace DirectX;
+using namespace DirectX::SimpleMath;
 
 Game::~Game()
 {
-	delete m_hud;
-	m_hud = nullptr;
+	delete m_spriteBatch;
+	m_spriteBatch = nullptr;
+
 	if (m_gameState == EGameState::MENU)
 	{
 		ReleaseModels();
@@ -47,6 +53,15 @@ void Game::Initialise(MyD3D& d3d)
 	m_d3d = &d3d;
 	Input::Get().Initialise();
 	srand(static_cast<unsigned>(time(nullptr)));
+
+	if (m_spriteBatch == nullptr)
+	{
+		m_spriteBatch = new SpriteBatch(&m_d3d->GetDeviceCtx());
+		assert(m_spriteBatch);
+	}
+
+	m_spriteFont = new SpriteFont(&m_d3d->GetDevice(), L"../bin/fonts/agency_fb.spritefont");
+	assert(m_spriteFont);
 
 	LoadMainMenu();
 
@@ -126,9 +141,6 @@ void Game::LoadObjects()
 
 	m_zombieSpawner = new ZombieSpawner(*m_zombiePool);
 	assert(m_zombieSpawner);
-
-	m_spriteBatch = new SpriteBatch(&m_d3d->GetDeviceCtx());
-	assert(m_spriteBatch);
 
 	m_muzzleFlash = new MuzzleFlash(m_d3d->GetTextureManager()->GetTexture("muzzle_flash.dds"));
 	assert(m_muzzleFlash);
@@ -321,6 +333,9 @@ void Game::Render()
 		}
 
 		m_d3d->BeginRender(Vector4(0.39f, 0.58f, 0.93f, 1.0f));
+		m_spriteBatch->Begin();
+
+		m_spriteFont->DrawString(m_spriteBatch, startText.c_str(), Vector2(m_winUtil.GetWindowSize().x * 0.5f, m_winUtil.GetWindowSize().y * 0.95f), Vector4::One, 0.0f, m_spriteFont->MeasureString(startText.c_str()) * 0.5f);
 
 		m_d3d->GetFX().SetPerFrameConsts(m_d3d->GetDeviceCtx(), m_cameraPosition);
 
@@ -347,6 +362,7 @@ void Game::Render()
 			m_d3d->GetFX().Render(model);
 		}
 
+		m_spriteBatch->End();
 		m_d3d->EndRender();
 	}
 	else // Gameplay or Game Over
@@ -385,7 +401,9 @@ void Game::ReleaseModels()
 {
 	m_models.clear();
 	m_models.shrink_to_fit();
-	m_d3d->GetMeshManager().mMeshes.clear();
+
+	delete m_spriteFont;
+	m_spriteFont = nullptr;
 }
 
 void Game::CheckCollisions(int gameObjIndex, float deltaTime)

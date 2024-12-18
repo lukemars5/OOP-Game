@@ -1,6 +1,10 @@
 #pragma once
 #include <vector>
-#include "SpriteBatch.h"
+#include <future>
+#include <string>
+#include <SpriteBatch.h>
+#include <SpriteFont.h>
+
 #include "WindowUtils.h"
 #include "Player.h"
 #include "GameObject.h"
@@ -14,7 +18,6 @@
 #include "HUD.h"
 #include "Upgrade.h"
 #include "Model.h"
-#include <future>
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -86,12 +89,15 @@ private:
 	Vector3 m_cameraPosition{ -2.5f, 4.5f, -10.0f };
 	float m_lightAngle{ 0.0f };
 
+	const std::string startText{ "Press Space to Start" };
+
 	float m_score{};
 
 	WinUtil& m_winUtil{ WinUtil::Get() };
 	MyD3D* m_d3d;
 
 	SpriteBatch* m_spriteBatch{ nullptr };
+	SpriteFont* m_spriteFont{ nullptr };
 	MuzzleFlash* m_muzzleFlash{ nullptr };
 	Gun* m_gun{ nullptr };
 	Player* m_player{ nullptr };
