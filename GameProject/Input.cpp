@@ -178,11 +178,6 @@ DirectX::SimpleMath::Vector2 Gamepad::GetRightStick() const
 	return m_rightStick;
 }
 
-int Gamepad::GetPort() const
-{
-	return m_controllerIndex + 1;
-}
-
 bool Gamepad::CheckConnection()
 {
 	int controllerIndex = -1;

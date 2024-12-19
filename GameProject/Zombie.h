@@ -23,11 +23,12 @@ private:
 	void StartAttack();
 	void FinishAttack(Player* player);
 
+	const float MIN_DAMAGE{ 25.0f };
+	const float MAX_DAMAGE{ 45.0f };
 	const float ATTACK_DELAY{ 1.2f };
 	const float ATTACK_DISTANCE{ 50.0f };
 
 	float m_attackTimer{};
-	float m_damage{ 40.0f };
 	bool m_canAttack{};
 	bool m_isAttacking{};
 	HealthComponent* m_healthComponent{ nullptr };

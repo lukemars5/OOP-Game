@@ -3,6 +3,7 @@
 #include "Zombie.h"
 #include "Game.h"
 #include "Collision.h"
+#include "Utilities.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -83,7 +84,7 @@ void Zombie::StartAttack()
 
 void Zombie::FinishAttack(Player* player)
 {
-	player->GetHealthComponent()->Damage(m_damage);
+	player->GetHealthComponent()->Damage(Utilities::GetRandomRange(MIN_DAMAGE, MAX_DAMAGE));
 	m_attackTimer = 0.0f;
 	m_isAttacking = false;
 }
