@@ -99,12 +99,12 @@ namespace FX
 			float range = 1000.f, float atten1 = 0.05f, float innerConeTheta = 0.5f, float outerConePhi = 0.7f);
 
 	private:
-		MyD3D& mD3D;
-		DirectX::SimpleMath::Matrix mView, mProj;	//view and projection matrices
-		GfxParamsPerObj mGfxPerObj;					//world matrices for transformation
-		GfxParamsPerFrame mGfxPerFrame;				//lights and camera position
-		GfxParamsPerMesh mGfxPerMesh;				//texture transform matrix and basic material properties
-		ID3D11Buffer* mpGfxPerObj = nullptr, * mpGfxPerFrame = nullptr, * mpGfxPerMesh = nullptr;	//DX equivalent data structures for passing to gpu
+		MyD3D& m_d3d;
+		DirectX::SimpleMath::Matrix m_viewMatrix, m_projectionMatrix;	//view and projection matrices
+		GfxParamsPerObj m_gfxPerObject;					//world matrices for transformation
+		GfxParamsPerFrame m_gfxPerFrame;				//lights and camera position
+		GfxParamsPerMesh m_gfxPerMesh;				//texture transform matrix and basic material properties
+		ID3D11Buffer* m_gfxPerObject_ptr = nullptr, * m_gfxPerFrame_ptr = nullptr, * m_gfxPerMesh_ptr = nullptr;	//DX equivalent data structures for passing to gpu
 
 		//when passing data to the gpu it goes in constant buffers
 		void CreateConstantBuffers();
@@ -114,16 +114,16 @@ namespace FX
 		void PreRenderObj(Material& mat);
 
 		//mapping between vertex/index buffers and gpu
-		ID3D11InputLayout* mpInputLayout = nullptr;
-		//a smapler to read the texture
-		ID3D11SamplerState* mpSamAnisotropic = nullptr;
+		ID3D11InputLayout* m_inputLayout = nullptr;
+		//a sampler to read the texture
+		ID3D11SamplerState* m_samplerState = nullptr;
 		//vertex and pixel shaders
-		ID3D11VertexShader* mpVS = nullptr;
+		ID3D11VertexShader* m_vertexShader = nullptr;
 		//a complicated one if it's lit, a simple one if it isn't, also a textured option now (lit and unlit)
-		ID3D11PixelShader* mpPSLit = nullptr, * mpPSUnlit = nullptr, * mpPSLitTex = nullptr, * mpPSUnlitTex = nullptr;
+		ID3D11PixelShader* m_pixelShaderLit = nullptr, * m_pixelShaderUnlit = nullptr, * m_pixelShaderLitTex = nullptr, * m_pixelShaderUnlitTex = nullptr;
 		//transparency means controlling the blend states beyond default settings
-		ID3D11BlendState* mpBlendTransparent = nullptr, * mpBlendAlphaTrans = nullptr;
+		ID3D11BlendState* m_blendTransparent = nullptr, * m_blendAlphaTrans = nullptr;
 		//multiple raster states should be available
-		ID3D11RasterizerState* mpRasterStates[RasterType::MAX_STATES]{};
+		ID3D11RasterizerState* m_rasterStates[RasterType::MAX_STATES]{};
 	};
 }

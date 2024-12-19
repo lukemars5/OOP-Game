@@ -12,11 +12,7 @@ void ResolveCollision(Unit* unitA, Unit* unitB, float deltaTime);
 
 struct ColliderData
 {
-	void Initialise(DirectX::SimpleMath::Vector2 offset, float radius)
-	{
-		this->offset = offset;
-		this->radius = radius;
-	}
+	void Initialise(DirectX::SimpleMath::Vector2 offset, float radius);
 
 	DirectX::SimpleMath::Vector2 offset{};
 	float radius{};

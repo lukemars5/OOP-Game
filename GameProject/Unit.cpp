@@ -45,6 +45,16 @@ void Unit::Reset()
 	m_lastPosition = Vector2::Zero;
 }
 
+Vector2 Unit::GetDirection() const
+{
+	return m_direction;
+}
+
+ColliderData* Unit::GetColliderData() const
+{
+	return m_colliderData;
+}
+
 void Unit::ScaleBounds()
 {
 	m_bounds *= m_scale;

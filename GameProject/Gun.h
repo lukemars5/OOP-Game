@@ -27,9 +27,9 @@ public:
 	void ActivateMinigun();
 	void DeactivateMinigun();
 
-	bool CanFire() const { return m_canFire; }
-	bool IsReloading() const { return m_isReloading; }
-	EFireMode GetFireMode() const { return m_fireMode; }
+	bool CanFire() const;
+	bool IsReloading() const;
+	EFireMode GetFireMode() const;
 
 	void SetFireMode(EFireMode fireMode);
 	void SetDamageMultiplier(float multiplier);

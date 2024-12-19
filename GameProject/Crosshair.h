@@ -13,10 +13,10 @@ public:
 	Crosshair(ID3D11ShaderResourceView* texture, bool centreOrigin);
 	~Crosshair() = default;
 
-	void Reset() override {}
+	void Reset() override;
 	void Update(float deltaTime) override;
 
-	void SetOffset(const DirectX::SimpleMath::Vector2& offset) { m_offset = offset; }
+	void SetOffset(const DirectX::SimpleMath::Vector2& offset);
 
 private:
 	Input& m_input{ Input::Get() };

@@ -12,18 +12,17 @@ struct aiMesh;
 class MyD3D;
 
 //Part of a vertex/index buffer that uses the samematerial (colour and texture).
-class SubMesh
+struct SubMesh
 {
-public:
 	~SubMesh();
 
 	bool Initialise(MyD3D& d3d, const aiScene* scene, const aiMesh* mesh);
 
 	//buffer data
-	ID3D11Buffer* mpVB = nullptr;
-	ID3D11Buffer* mpIB = nullptr;
-	int mNumIndices = 0;
-	int mNumVerts = 0;
+	ID3D11Buffer* vertexBuffer = nullptr;
+	ID3D11Buffer* indexBuffer = nullptr;
+	int numIndices = 0;
+	int numVertices = 0;
 
 	Material material;
 };
@@ -38,7 +37,7 @@ into different parts.
 class Mesh
 {
 public:
-	Mesh(const std::string& name) : mName(name) {}
+	Mesh(const std::string& name);
 	~Mesh();
 
 	void Release();
@@ -47,24 +46,23 @@ public:
 
 	unsigned GetNumSubMeshes() const;
 	SubMesh& GetSubMesh(int idx);
-
-	std::string mName;
+	std::string GetName() const;
 
 private:
 	Mesh(const Mesh& m) = delete;
 	Mesh& operator=(const Mesh& m) = delete;
 
-	std::vector<SubMesh*> mSubMeshes;
+	std::vector<SubMesh*> m_subMeshes;
+	std::string m_name;
 };
 
-class MeshManager
+struct MeshManager
 {
-public:
 	~MeshManager();
 
 	Mesh& CreateMesh(const std::string& name);
 	Mesh& GetMesh(const std::string& name);
 
 	typedef std::unordered_map<std::string, Mesh*> Meshes;
-	Meshes mMeshes;
+	Meshes meshes;
 };

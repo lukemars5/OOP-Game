@@ -11,7 +11,7 @@ const D3D11_INPUT_ELEMENT_DESC VertexPosNormTex::sVertexDesc[3]
 	{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 24, D3D11_INPUT_PER_VERTEX_DATA, 0 }
 };
 
-BasicMaterial::BasicMaterial() : Diffuse(1, 1, 1, 1), Ambient(1, 1, 1, 1), Specular(0, 0, 0, 1) {}
+BasicMaterial::BasicMaterial() : diffuse(1, 1, 1, 1), ambient(1, 1, 1, 1), specular(0, 0, 0, 1) {}
 
 BasicMaterial::BasicMaterial(const Vector4& d, const Vector4& a, const Vector4& s)
 {
@@ -20,22 +20,22 @@ BasicMaterial::BasicMaterial(const Vector4& d, const Vector4& a, const Vector4& 
 
 void BasicMaterial::Set(const Vector4& d, const Vector4& a, const Vector4& s)
 {
-	Diffuse = d;
-	Ambient = a;
-	Specular = s;
+	diffuse = d;
+	ambient = a;
+	specular = s;
 }
 
 Material::Material() : flags(TFlags::APPEND_PATH | TFlags::LIT | TFlags::CULL | TFlags::CCW_WINDING)
 {
 	blendFactors[0] = blendFactors[1] = blendFactors[2] = blendFactors[3] = 1;
-	pTextureRV = nullptr;
+	textureRV = nullptr;
 }
 
-Material::Material(const BasicMaterial& mat, ID3D11ShaderResourceView* pTex, TexTrsfm texTrsfm, int _flags, const std::string& _name, const std::string& file)
+Material::Material(const BasicMaterial& mat, ID3D11ShaderResourceView* pTex, TexTransform texTrsfm, int _flags, const std::string& _name, const std::string& file)
 	: gfxData(mat), name(_name), texture(file), flags(_flags)
 {
 	blendFactors[0] = blendFactors[1] = blendFactors[2] = blendFactors[3] = 1;
-	pTextureRV = pTex;
+	textureRV = pTex;
 }
 
 void Material::SetBlendFactors(float r, float g, float b, float a)

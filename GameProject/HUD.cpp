@@ -81,3 +81,28 @@ void HUD::CentreLabelOrigin(Label* label)
 {
 	label->SetOrigin(m_font->MeasureString(label->GetContent().c_str()) * 0.5f * label->GetScale());
 }
+
+Label* HUD::GetHealthLabel() const
+{
+	return m_healthLabel;
+}
+
+Label* HUD::GetAmmoLabel() const
+{
+	return m_ammoLabel;
+}
+
+Label* HUD::GetReloadLabel() const
+{
+	return m_reloadLabel;
+}
+
+Label* HUD::GetUpgradeLabel() const
+{
+	return m_upgradeLabel;
+}
+
+Label* HUD::GetScoreLabel() const
+{
+	return m_scoreLabel;
+}

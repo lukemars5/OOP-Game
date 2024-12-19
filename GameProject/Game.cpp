@@ -110,23 +110,23 @@ void Game::LoadModels()
 	zombieMesh.CreateFrom("../bin/meshes/zombie.fbx", *m_d3d);
 	m_models[ModelID::ZOMBIE].Initialise(zombieMesh, Vector3::Zero, Vector3(1.5708f, 1.35f, 0.0f), Vector3::One * 0.5f);
 	Material material{ m_models[ModelID::ZOMBIE].GetMesh().GetSubMesh(0).material };
-	material.gfxData.Specular = Vector4::Zero;
+	material.gfxData.specular = Vector4::Zero;
 	m_models[ModelID::ZOMBIE].SetOverrideMat(&material);
 	m_loadData.totalLoaded++;
 
 	m_models[ModelID::FLOOR].Initialise(quadMesh, Vector3::Zero, Vector3::Zero, Vector3(7.5f, 1.0f, 7.5f));
 	material = m_models[ModelID::FLOOR].GetMesh().GetSubMesh(0).material;
-	material.gfxData.Specular = Vector4::One * 0.05f;
-	material.pTextureRV = m_d3d->GetTextureManager()->GetTexture("garage_floor_diff.png");
+	material.gfxData.specular = Vector4::One * 0.05f;
+	material.textureRV = m_d3d->GetTextureManager()->GetTexture("garage_floor_diff.png");
 	material.texture = "garage_floor_diff.png";
 	m_models[ModelID::FLOOR].SetOverrideMat(&material);
 	m_loadData.totalLoaded++;
 
 	m_models[ModelID::LEFT_WALL].Initialise(quadMesh, Vector3(7.5f, 5.0f, 0.0f), Vector3(PI * 0.5f, -PI * 0.5f, 0.0f), Vector3(7.5f, 1.0f, 5.0f));
-	material.pTextureRV = m_d3d->GetTextureManager()->GetTexture("factory_wall_diff.png");
+	material.textureRV = m_d3d->GetTextureManager()->GetTexture("factory_wall_diff.png");
 	material.texture = "factory_wall_diff.png";
-	material.texTrsfm.scale = Vector2::One * 2.5f;
-	material.gfxData.Specular = Vector4(0.05f, 0.05f, 0.05f, 0.2f);
+	material.texTransform.scale = Vector2::One * 2.5f;
+	material.gfxData.specular = Vector4(0.05f, 0.05f, 0.05f, 0.2f);
 	m_models[ModelID::LEFT_WALL].SetOverrideMat(&material);
 	m_loadData.totalLoaded++;
 
@@ -270,11 +270,11 @@ void Game::Update(float deltaTime)
 
 		if (input.GetKeyboardTracker().pressed.Space)
 		{
-			for (auto& i : m_d3d->GetMeshManager().mMeshes)
+			for (auto& i : m_d3d->GetMeshManager().meshes)
 			{
 				delete i.second;
 			}
-			m_d3d->GetMeshManager().mMeshes.clear();
+			m_d3d->GetMeshManager().meshes.clear();
 
 			ReleaseModels();
 			LoadObjects();

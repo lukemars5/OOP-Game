@@ -15,14 +15,14 @@ public:
 	virtual void Reset();
 
 	void SetActive(bool isActive);
-	void SetPosition(const DirectX::SimpleMath::Vector2& position) { m_position = position; }
+	void SetPosition(const DirectX::SimpleMath::Vector2& position);
 
-	bool IsActive() const { return m_isActive; }
-	float GetLifeTime() const { return m_lifeTime; }
-	float GetRotation() const { return m_rotation; }
-	DirectX::SimpleMath::Vector2 GetPosition() const { return m_position; }
-	DirectX::SimpleMath::Vector2 GetScale() const { return m_scale; }
-	DirectX::SimpleMath::Vector2 GetBounds() const { return m_bounds; }
+	bool IsActive() const;
+	float GetLifeTime() const;
+	float GetRotation() const;
+	DirectX::SimpleMath::Vector2 GetPosition() const;
+	DirectX::SimpleMath::Vector2 GetScale() const;
+	DirectX::SimpleMath::Vector2 GetBounds() const;
 
 protected:
 	bool m_isActive{};

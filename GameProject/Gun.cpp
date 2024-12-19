@@ -146,6 +146,21 @@ void Gun::DeactivateMinigun()
 	UpdateAmmoLabel();
 }
 
+bool Gun::CanFire() const
+{
+	return m_canFire;
+}
+
+bool Gun::IsReloading() const
+{
+	return m_isReloading;
+}
+
+EFireMode Gun::GetFireMode() const
+{
+	return m_fireMode;
+}
+
 void Gun::SetFireMode(EFireMode fireMode)
 {
 	m_fireMode = fireMode;

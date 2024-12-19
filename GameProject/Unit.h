@@ -20,8 +20,8 @@ public:
 	virtual void ResolveCollision(Unit* otherUnit);
 	virtual void Reset();
 
-	DirectX::SimpleMath::Vector2 GetDirection() const { return m_direction; }
-	ColliderData* GetColliderData() const { return m_colliderData; }
+	DirectX::SimpleMath::Vector2 GetDirection() const;
+	ColliderData* GetColliderData() const;
 
 protected:
 	void ScaleBounds();

@@ -86,3 +86,9 @@ void ResolveCollision(Unit* unitA, Unit* unitB, float deltaTime)
 		unitB->SetPosition(unitB->GetPosition() + collisionNormal * (overlap / 2.0f));
 	}
 }
+
+void ColliderData::Initialise(DirectX::SimpleMath::Vector2 offset, float radius)
+{
+	this->offset = offset;
+	this->radius = radius;
+}

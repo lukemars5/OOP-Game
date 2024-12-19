@@ -1,6 +1,6 @@
 #pragma once
 
-class MeshManager;
+struct MeshManager;
 class Model;
 class Mesh;
 

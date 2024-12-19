@@ -19,11 +19,11 @@ public:
 
 	void CentreLabelOrigin(Label* label);
 
-	Label* GetHealthLabel() const { return m_healthLabel; }
-	Label* GetAmmoLabel() const { return m_ammoLabel; }
-	Label* GetReloadLabel() const { return m_reloadLabel; }
-	Label* GetUpgradeLabel() const { return m_upgradeLabel; }
-	Label* GetScoreLabel() const { return m_scoreLabel; }
+	Label* GetHealthLabel() const;
+	Label* GetAmmoLabel() const;
+	Label* GetReloadLabel() const;
+	Label* GetUpgradeLabel() const;
+	Label* GetScoreLabel() const;
 
 private:
 	Label* m_healthLabel = new Label("Health: 0");

@@ -7,9 +7,9 @@ class Label
 {
 public:
 	Label() = delete;
-	Label(std::string content) : m_content(content) {}
-	Label(std::string content, DirectX::SimpleMath::Vector2 position) : m_content(content), m_position(position) {}
-	Label(std::string content, float scale) : m_content(content), m_scale(scale) {}
+	Label(std::string content);
+	Label(std::string content, DirectX::SimpleMath::Vector2 position);
+	Label(std::string content, float scale);
 
 	void SetContent(const std::string& text);
 	void SetActive(bool active);
@@ -17,11 +17,11 @@ public:
 	void SetOrigin(DirectX::SimpleMath::Vector2 origin);
 	void SetFontScale(float scale);
 
-	bool IsActive() const { return m_isActive; }
-	std::string GetContent() const { return m_content; }
-	DirectX::SimpleMath::Vector2 GetPosition() const { return m_position; }
-	DirectX::SimpleMath::Vector2 GetOrigin() const { return m_origin; }
-	float GetScale() const { return m_scale; }
+	bool IsActive() const;
+	std::string GetContent() const;
+	DirectX::SimpleMath::Vector2 GetPosition() const;
+	DirectX::SimpleMath::Vector2 GetOrigin() const;
+	float GetScale() const;
 
 private:
 	bool m_isActive{ true };

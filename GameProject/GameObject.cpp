@@ -52,3 +52,38 @@ void GameObject::SetActive(bool isActive)
 	m_isActive = isActive;
 	m_lifeTime = 0.0f;
 }
+
+void GameObject::SetPosition(const DirectX::SimpleMath::Vector2& position)
+{
+	m_position = position;
+}
+
+bool GameObject::IsActive() const
+{
+	return m_isActive;
+}
+
+float GameObject::GetLifeTime() const
+{
+	return m_lifeTime;
+}
+
+float GameObject::GetRotation() const
+{
+	return m_rotation;
+}
+
+Vector2 GameObject::GetPosition() const
+{
+	return m_position;
+}
+
+Vector2 GameObject::GetScale() const
+{
+	return m_scale;
+}
+
+Vector2 GameObject::GetBounds() const
+{
+	return m_bounds;
+}

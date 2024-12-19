@@ -9,56 +9,56 @@ using namespace DirectX::SimpleMath;
 
 Model& Model::operator=(const Model& m)
 {
-	mpMesh = m.mpMesh;
-	mPosition = m.mPosition;
-	mRotation = m.mRotation;
-	mScale = m.mScale;
-	mOverrideMaterial = m.mOverrideMaterial;
-	mUseOverrideMat = m.mUseOverrideMat;
+	m_mesh = m.m_mesh;
+	m_position = m.m_position;
+	m_rotation = m.m_rotation;
+	m_scale = m.m_scale;
+	m_overrideMaterial = m.m_overrideMaterial;
+	m_useOverrideMat = m.m_useOverrideMat;
 	return *this;
 }
 
 void Model::Initialise(Mesh& mesh, const Vector3& position, const Vector3& rotation, const Vector3& scale)
 {
-	mpMesh = &mesh;
-	mPosition = position;
-	mRotation = rotation;
-	mScale = scale;
+	m_mesh = &mesh;
+	m_position = position;
+	m_rotation = rotation;
+	m_scale = scale;
 }
 
 Vector3 Model::GetPosition() const
 {
-	return mPosition;
+	return m_position;
 }
 
 Vector3 Model::GetRotation() const
 {
-	return mRotation;
+	return m_rotation;
 }
 
 Vector3 Model::GetScale() const
 {
-	return mScale;
+	return m_scale;
 }
 
 void Model::GetWorldMatrix(Matrix& w)
 {
-	w = Matrix::CreateScale(mScale) * Matrix::CreateRotationX(mRotation.x) *
-		Matrix::CreateRotationY(mRotation.y) * Matrix::CreateRotationZ(mRotation.z) *
-		Matrix::CreateTranslation(mPosition);
+	w = Matrix::CreateScale(m_scale) * Matrix::CreateRotationX(m_rotation.x) *
+		Matrix::CreateRotationY(m_rotation.y) * Matrix::CreateRotationZ(m_rotation.z) *
+		Matrix::CreateTranslation(m_position);
 }
 
 Mesh& Model::GetMesh()
 {
-	assert(mpMesh);
-	return *mpMesh;
+	assert(m_mesh);
+	return *m_mesh;
 }
 
 Material* Model::HasOverrideMat()
 {
-	if (mUseOverrideMat)
+	if (m_useOverrideMat)
 	{
-		return &mOverrideMaterial;
+		return &m_overrideMaterial;
 	}
 	return nullptr;
 }
@@ -67,9 +67,9 @@ void Model::SetOverrideMat(Material* pMat)
 {
 	if (!pMat)
 	{
-		mUseOverrideMat = false;
+		m_useOverrideMat = false;
 		return;
 	}
-	mUseOverrideMat = true;
-	mOverrideMaterial = *pMat;
+	m_useOverrideMat = true;
+	m_overrideMaterial = *pMat;
 }

@@ -26,10 +26,9 @@ public:
 
 	void ApplyUpgrade(EUpgradeType upgrade);
 
-	HealthComponent* GetHealthComponent() const { return m_healthComponent; }
+	HealthComponent* GetHealthComponent() const;
 
 private:
-
 	void HandleInput(const Input& input);
 	void StartUpgrade(EUpgradeType upgrade);
 	void ResetUpgrade();

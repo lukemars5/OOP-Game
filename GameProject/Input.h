@@ -21,13 +21,13 @@ public:
 	void Update();
 	void HandleInput(UINT message, WPARAM wParam, LPARAM lParam);
 	
-	void SetMouseVisible(bool visible) { m_mouse->SetVisible(visible); }
+	void SetMouseVisible(bool visible);
 
-	DirectX::Mouse::State GetMouseState() const { return m_mouse->GetState(); }
-	DirectX::Keyboard::State GetKeyboardState() const { return m_keyboard->GetState(); }
-	DirectX::Mouse::ButtonStateTracker GetMouseTracker() const { return m_mouseTracker; }
-	DirectX::Keyboard::KeyboardStateTracker GetKeyboardTracker() const { return m_keyboardTracker; }
-	DirectX::SimpleMath::Vector2 GetMousePosition() const { return DirectX::SimpleMath::Vector2(static_cast<float>(m_mouse->GetState().x), static_cast<float>(m_mouse->GetState().y)); }
+	DirectX::Mouse::State GetMouseState() const;
+	DirectX::Keyboard::State GetKeyboardState() const;
+	DirectX::Mouse::ButtonStateTracker GetMouseTracker() const;
+	DirectX::Keyboard::KeyboardStateTracker GetKeyboardTracker() const;
+	DirectX::SimpleMath::Vector2 GetMousePosition() const;
 
 private:
 	Input() = default;

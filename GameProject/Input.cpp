@@ -1,9 +1,10 @@
 #include "Input.h"
-#include "D3DUtil.h"
 #include "WindowUtils.h"
-#include "WinUser.h"
+#include <Mouse.h>
+#include <Keyboard.h>
 
 using namespace DirectX;
+using namespace DirectX::SimpleMath;
 
 void Input::Initialise()
 {
@@ -53,4 +54,34 @@ void Input::HandleInput(UINT message, WPARAM wParam, LPARAM lParam)
 		Keyboard::ProcessMessage(message, wParam, lParam);
 		break;
 	}
+}
+
+void Input::SetMouseVisible(bool visible)
+{
+	m_mouse->SetVisible(visible);
+}
+
+Mouse::State Input::GetMouseState() const
+{
+	return m_mouse->GetState();
+}
+
+Keyboard::State Input::GetKeyboardState() const
+{
+	return m_keyboard->GetState();
+}
+
+Mouse::ButtonStateTracker Input::GetMouseTracker() const
+{
+	return m_mouseTracker;
+}
+
+Keyboard::KeyboardStateTracker Input::GetKeyboardTracker() const
+{
+	return m_keyboardTracker;
+}
+
+Vector2 Input::GetMousePosition() const
+{
+	return Vector2(static_cast<float>(m_mouse->GetState().x), static_cast<float>(m_mouse->GetState().y));
 }

@@ -190,70 +190,70 @@ namespace FX
 		HR(d3dDevice.CreateBlendState(&blendDesc, &pBlend));
 	}
 
-	MyFX::MyFX(MyD3D& d3d) : mD3D(d3d) {}
+	MyFX::MyFX(MyD3D& d3d) : m_d3d(d3d) {}
 
 	MyFX::~MyFX()
 	{
-		ReleaseCOM(mpVS);
-		ReleaseCOM(mpPSLit);
-		ReleaseCOM(mpPSUnlit);
-		ReleaseCOM(mpPSLitTex);
-		ReleaseCOM(mpPSUnlitTex);
-		ReleaseCOM(mpInputLayout);
-		ReleaseCOM(mpSamAnisotropic);
-		ReleaseCOM(mpBlendTransparent);
-		ReleaseCOM(mpBlendAlphaTrans);
+		ReleaseCOM(m_vertexShader);
+		ReleaseCOM(m_pixelShaderLit);
+		ReleaseCOM(m_pixelShaderUnlit);
+		ReleaseCOM(m_pixelShaderLitTex);
+		ReleaseCOM(m_pixelShaderUnlitTex);
+		ReleaseCOM(m_inputLayout);
+		ReleaseCOM(m_samplerState);
+		ReleaseCOM(m_blendTransparent);
+		ReleaseCOM(m_blendAlphaTrans);
 		ReleaseConstantBuffers();
 
 		for (int i = 0; i < RasterType::MAX_STATES; ++i)
 		{
-			ReleaseCOM(mpRasterStates[i]);
+			ReleaseCOM(m_rasterStates[i]);
 		}
 	}
 
 	bool MyFX::Initialise()
 	{
-		CheckShaderModel5Supported(mD3D.GetDevice());
-		CreateSampler(mD3D.GetDevice(), mpSamAnisotropic);
-		CreateRasterStates(mD3D.GetDevice(), mpRasterStates);
+		CheckShaderModel5Supported(m_d3d.GetDevice());
+		CreateSampler(m_d3d.GetDevice(), m_samplerState);
+		CreateRasterStates(m_d3d.GetDevice(), m_rasterStates);
 
 		char* pBuff = nullptr;
 		unsigned int bytes = 0;
 		pBuff = ReadAndAllocate("../bin/data/TextureVS.cso", bytes);
-		CreateVertexShader(mD3D.GetDevice(), pBuff, bytes, mpVS);
-		CreateInputLayout(mD3D.GetDevice(), VertexPosNormTex::sVertexDesc, 3, pBuff, bytes, &mpInputLayout);
+		CreateVertexShader(m_d3d.GetDevice(), pBuff, bytes, m_vertexShader);
+		CreateInputLayout(m_d3d.GetDevice(), VertexPosNormTex::sVertexDesc, 3, pBuff, bytes, &m_inputLayout);
 		delete[] pBuff;
 
 		pBuff = ReadAndAllocate("../bin/data/PSLitNoTex.cso", bytes);
-		CreatePixelShader(mD3D.GetDevice(), pBuff, bytes, mpPSLit);
+		CreatePixelShader(m_d3d.GetDevice(), pBuff, bytes, m_pixelShaderLit);
 		delete[] pBuff;
 
 		pBuff = ReadAndAllocate("../bin/data/PSUnlitNoTex.cso", bytes);
-		CreatePixelShader(mD3D.GetDevice(), pBuff, bytes, mpPSUnlit);
+		CreatePixelShader(m_d3d.GetDevice(), pBuff, bytes, m_pixelShaderUnlit);
 		delete[] pBuff;
 
 		pBuff = ReadAndAllocate("../bin/data/PSLitTex.cso", bytes);
-		CreatePixelShader(mD3D.GetDevice(), pBuff, bytes, mpPSLitTex);
+		CreatePixelShader(m_d3d.GetDevice(), pBuff, bytes, m_pixelShaderLitTex);
 		delete[] pBuff;
 
 		pBuff = ReadAndAllocate("../bin/data/PSUnlitTex.cso", bytes);
-		CreatePixelShader(mD3D.GetDevice(), pBuff, bytes, mpPSUnlitTex);
+		CreatePixelShader(m_d3d.GetDevice(), pBuff, bytes, m_pixelShaderUnlitTex);
 		delete[] pBuff;
 
 		CreateConstantBuffers();
-		CreateTransparentBlendState(mD3D.GetDevice(), mpBlendTransparent);
-		CreateAlphaTransparentBlendState(mD3D.GetDevice(), mpBlendAlphaTrans);
+		CreateTransparentBlendState(m_d3d.GetDevice(), m_blendTransparent);
+		CreateAlphaTransparentBlendState(m_d3d.GetDevice(), m_blendAlphaTrans);
 
 		return true;
 	}
 
 	void MyFX::Render(Model& model, Material* pOverrideMat)
 	{
-		mD3D.GetDeviceCtx().VSSetShader(mpVS, nullptr, 0);
+		m_d3d.GetDeviceCtx().VSSetShader(m_vertexShader, nullptr, 0);
 
 		Matrix world;
 		model.GetWorldMatrix(world);
-		SetPerObjConsts(mD3D.GetDeviceCtx(), world);
+		SetPerObjConsts(m_d3d.GetDeviceCtx(), world);
 
 		Mesh& mesh = model.GetMesh();
 		for (unsigned i = 0; i < mesh.GetNumSubMeshes(); ++i)
@@ -261,7 +261,7 @@ namespace FX
 			//update material
 			SubMesh& subMesh = mesh.GetSubMesh(i);
 
-			mD3D.InitInputAssembler(mpInputLayout, subMesh.mpVB, sizeof(VertexPosNormTex), subMesh.mpIB);
+			m_d3d.InitInputAssembler(m_inputLayout, subMesh.vertexBuffer, sizeof(VertexPosNormTex), subMesh.indexBuffer);
 			Material* material;
 			if (pOverrideMat)
 			{
@@ -277,35 +277,35 @@ namespace FX
 			}
 
 			PreRenderObj(*material);
-			mD3D.GetDeviceCtx().DrawIndexed(subMesh.mNumIndices, 0, 0);
+			m_d3d.GetDeviceCtx().DrawIndexed(subMesh.numIndices, 0, 0);
 		}
 
-		mD3D.GetDeviceCtx().OMSetBlendState(0, 0, 0xffffffff);
+		m_d3d.GetDeviceCtx().OMSetBlendState(0, 0, 0xffffffff);
 	}
 
 	Matrix& MyFX::GetProjectionMatrix()
 	{
-		return mProj;
+		return m_projectionMatrix;
 	}
 
 	Matrix& MyFX::GetViewMatrix()
 	{
-		return mView;
+		return m_viewMatrix;
 	}
 
 	void MyFX::SetPerObjConsts(ID3D11DeviceContext& d3dContext, Matrix& world)
 	{
-		mGfxPerObj.world = world;
-		mGfxPerObj.worldInvT = InverseTranspose(world);
-		mGfxPerObj.worldViewProj = world * mView * mProj;
+		m_gfxPerObject.world = world;
+		m_gfxPerObject.worldInvT = InverseTranspose(world);
+		m_gfxPerObject.worldViewProj = world * m_viewMatrix * m_projectionMatrix;
 
-		d3dContext.UpdateSubresource(mpGfxPerObj, 0, nullptr, &mGfxPerObj, 0, 0);
+		d3dContext.UpdateSubresource(m_gfxPerObject_ptr, 0, nullptr, &m_gfxPerObject, 0, 0);
 	}
 
 	void MyFX::SetPerFrameConsts(ID3D11DeviceContext& d3dContext, const Vector3& eyePos)
 	{
-		mGfxPerFrame.eyePosW = Vector4(eyePos.x, eyePos.y, eyePos.z, 0);
-		d3dContext.UpdateSubresource(mpGfxPerFrame, 0, nullptr, &mGfxPerFrame, 0, 0);
+		m_gfxPerFrame.eyePosW = Vector4(eyePos.x, eyePos.y, eyePos.z, 0);
+		d3dContext.UpdateSubresource(m_gfxPerFrame_ptr, 0, nullptr, &m_gfxPerFrame, 0, 0);
 	}
 
 	void MyFX::SetupDirectionalLight(int lightIdx, bool enable, const Vector3& direction,
@@ -314,16 +314,16 @@ namespace FX
 		assert(lightIdx >= 0 && lightIdx < 8);
 		if (!enable)
 		{
-			mGfxPerFrame.lights[lightIdx].type = Light::Type::OFF;
+			m_gfxPerFrame.lights[lightIdx].type = Light::Type::OFF;
 			return;
 		}
 
-		Light& l = mGfxPerFrame.lights[lightIdx];
+		Light& l = m_gfxPerFrame.lights[lightIdx];
 		l.type = Light::Type::DIR;
-		l.Diffuse = Vec3To4(diffuse, 0);
-		l.Ambient = Vec3To4(ambient, 0);
-		l.Specular = Vec3To4(specular, 0);
-		l.Direction = Vec3To4(direction, 0);
+		l.diffuse = Vec3To4(diffuse, 0);
+		l.ambient = Vec3To4(ambient, 0);
+		l.specular = Vec3To4(specular, 0);
+		l.direction = Vec3To4(direction, 0);
 	}
 
 	void MyFX::SetupPointLight(int lightIdx, bool enable, const Vector3& position,
@@ -332,17 +332,17 @@ namespace FX
 		assert(lightIdx >= 0 && lightIdx < 8);
 		if (!enable)
 		{
-			mGfxPerFrame.lights[lightIdx].type = Light::Type::OFF;
+			m_gfxPerFrame.lights[lightIdx].type = Light::Type::OFF;
 			return;
 		}
 
-		Light& l = mGfxPerFrame.lights[lightIdx];
+		Light& l = m_gfxPerFrame.lights[lightIdx];
 		l.type = Light::Type::POINT;
-		l.Diffuse = Vec3To4(diffuse, 0);
-		l.Ambient = Vec3To4(ambient, 0);
-		l.Specular = Vec3To4(specular, 0);
-		l.Position = Vec3To4(position, 0);
-		l.Attenuation = Vector4(0, atten1, 0, 0);
+		l.diffuse = Vec3To4(diffuse, 0);
+		l.ambient = Vec3To4(ambient, 0);
+		l.specular = Vec3To4(specular, 0);
+		l.position = Vec3To4(position, 0);
+		l.attenuation = Vector4(0, atten1, 0, 0);
 		l.range = range;
 	}
 
@@ -352,18 +352,18 @@ namespace FX
 		assert(lightIdx >= 0 && lightIdx < 8);
 		if (!enable)
 		{
-			mGfxPerFrame.lights[lightIdx].type = Light::Type::OFF;
+			m_gfxPerFrame.lights[lightIdx].type = Light::Type::OFF;
 			return;
 		}
 
-		Light& l = mGfxPerFrame.lights[lightIdx];
+		Light& l = m_gfxPerFrame.lights[lightIdx];
 		l.type = Light::Type::SPOT;
-		l.Diffuse = Vec3To4(diffuse, 0);
-		l.Ambient = Vec3To4(ambient, 0);
-		l.Specular = Vec3To4(specular, 0);
-		l.Position = Vec3To4(position, 0);
-		l.Direction = Vec3To4(direction, 0);
-		l.Attenuation = Vector4(0, atten1, 0, 0);
+		l.diffuse = Vec3To4(diffuse, 0);
+		l.ambient = Vec3To4(ambient, 0);
+		l.specular = Vec3To4(specular, 0);
+		l.position = Vec3To4(position, 0);
+		l.direction = Vec3To4(direction, 0);
+		l.attenuation = Vector4(0, atten1, 0, 0);
 		l.range = range;
 		l.theta = innerConeTheta;
 		l.phi = outerConePhi;
@@ -371,85 +371,85 @@ namespace FX
 
 	void MyFX::CreateConstantBuffers()
 	{
-		CreateConstantBuffer(mD3D.GetDevice(), sizeof(GfxParamsPerFrame), &mpGfxPerFrame);
-		CreateConstantBuffer(mD3D.GetDevice(), sizeof(GfxParamsPerObj), &mpGfxPerObj);
-		CreateConstantBuffer(mD3D.GetDevice(), sizeof(GfxParamsPerMesh), &mpGfxPerMesh);
+		CreateConstantBuffer(m_d3d.GetDevice(), sizeof(GfxParamsPerFrame), &m_gfxPerFrame_ptr);
+		CreateConstantBuffer(m_d3d.GetDevice(), sizeof(GfxParamsPerObj), &m_gfxPerObject_ptr);
+		CreateConstantBuffer(m_d3d.GetDevice(), sizeof(GfxParamsPerMesh), &m_gfxPerMesh_ptr);
 	}
 
 	void MyFX::ReleaseConstantBuffers()
 	{
-		ReleaseCOM(mpGfxPerFrame);
-		ReleaseCOM(mpGfxPerObj);
-		ReleaseCOM(mpGfxPerMesh);
+		ReleaseCOM(m_gfxPerFrame_ptr);
+		ReleaseCOM(m_gfxPerObject_ptr);
+		ReleaseCOM(m_gfxPerMesh_ptr);
 	}
 
 	void MyFX::PreRenderObj(Material& mat)
 	{
-		mGfxPerMesh.material = mat.gfxData;
-		mGfxPerMesh.textureTrsfm = Matrix::CreateScale(mat.texTrsfm.scale.x, mat.texTrsfm.scale.y, 1) *
-			Matrix::CreateRotationZ(mat.texTrsfm.angle) *
-			Matrix::CreateTranslation(mat.texTrsfm.translate.x, mat.texTrsfm.translate.y, 0);
-		ID3D11DeviceContext& dc = mD3D.GetDeviceCtx();
-		dc.UpdateSubresource(mpGfxPerMesh, 0, nullptr, &mGfxPerMesh, 0, 0);
+		m_gfxPerMesh.material = mat.gfxData;
+		m_gfxPerMesh.textureTrsfm = Matrix::CreateScale(mat.texTransform.scale.x, mat.texTransform.scale.y, 1) *
+			Matrix::CreateRotationZ(mat.texTransform.angle) *
+			Matrix::CreateTranslation(mat.texTransform.translate.x, mat.texTransform.translate.y, 0);
+		ID3D11DeviceContext& dc = m_d3d.GetDeviceCtx();
+		dc.UpdateSubresource(m_gfxPerMesh_ptr, 0, nullptr, &m_gfxPerMesh, 0, 0);
 
 		//buffers
-		dc.VSSetConstantBuffers(0, 1, &mpGfxPerFrame);
-		dc.VSSetConstantBuffers(1, 1, &mpGfxPerObj);
-		dc.VSSetConstantBuffers(2, 1, &mpGfxPerMesh);
+		dc.VSSetConstantBuffers(0, 1, &m_gfxPerFrame_ptr);
+		dc.VSSetConstantBuffers(1, 1, &m_gfxPerObject_ptr);
+		dc.VSSetConstantBuffers(2, 1, &m_gfxPerMesh_ptr);
 
-		dc.PSSetConstantBuffers(0, 1, &mpGfxPerFrame);
-		dc.PSSetConstantBuffers(1, 1, &mpGfxPerObj);
-		dc.PSSetConstantBuffers(2, 1, &mpGfxPerMesh);
+		dc.PSSetConstantBuffers(0, 1, &m_gfxPerFrame_ptr);
+		dc.PSSetConstantBuffers(1, 1, &m_gfxPerObject_ptr);
+		dc.PSSetConstantBuffers(2, 1, &m_gfxPerMesh_ptr);
 
 		//select pixel shader to use
 		ID3D11PixelShader* p;
 		if ((mat.flags & Material::TFlags::LIT) != 0)
 		{
-			if (mat.pTextureRV)
-				p = mpPSLitTex;
+			if (mat.textureRV)
+				p = m_pixelShaderLitTex;
 			else
-				p = mpPSLit;
+				p = m_pixelShaderLit;
 		}
 		else
 		{
-			if (mat.pTextureRV)
-				p = mpPSUnlitTex;
+			if (mat.textureRV)
+				p = m_pixelShaderUnlitTex;
 			else
-				p = mpPSUnlit;
+				p = m_pixelShaderUnlit;
 		}
 		//do we have a texture
-		if (mat.pTextureRV)
+		if (mat.textureRV)
 		{
-			dc.PSSetSamplers(0, 1, &mpSamAnisotropic);
-			dc.PSSetShaderResources(0, 1, &mat.pTextureRV);
+			dc.PSSetSamplers(0, 1, &m_samplerState);
+			dc.PSSetShaderResources(0, 1, &mat.textureRV);
 		}
 		dc.PSSetShader(p, nullptr, 0);
 
 		//how is it blended?
 		if ((mat.flags & Material::TFlags::TRANSPARENCY) != 0)
-			dc.OMSetBlendState(mpBlendTransparent, mat.blendFactors, 0xffffffff);
+			dc.OMSetBlendState(m_blendTransparent, mat.blendFactors, 0xffffffff);
 		else if ((mat.flags & Material::TFlags::ALPHA_TRANSPARENCY) != 0)
 		{
 			float b[] = { 1, 1, 1, 1 };
-			dc.OMSetBlendState(mpBlendAlphaTrans, b, 0xffffffff);
+			dc.OMSetBlendState(m_blendAlphaTrans, b, 0xffffffff);
 		}
 
 		//should we cull?
 		if ((mat.flags & Material::TFlags::CULL) == 0)
 			if ((mat.flags & Material::TFlags::WIRE_FRAME) != 0)
-				dc.RSSetState(mpRasterStates[RasterType::NOCULL_WIRE]);
+				dc.RSSetState(m_rasterStates[RasterType::NOCULL_WIRE]);
 			else
-				dc.RSSetState(mpRasterStates[RasterType::NOCULL_FILLED]);
+				dc.RSSetState(m_rasterStates[RasterType::NOCULL_FILLED]);
 		else if ((mat.flags & Material::TFlags::CCW_WINDING) != 0)
 			if ((mat.flags & Material::TFlags::WIRE_FRAME) != 0)
-				dc.RSSetState(mpRasterStates[RasterType::CW_WIRE]);
+				dc.RSSetState(m_rasterStates[RasterType::CW_WIRE]);
 			else
-				dc.RSSetState(mpRasterStates[RasterType::CW_FILLED]);
+				dc.RSSetState(m_rasterStates[RasterType::CW_FILLED]);
 		else
 			if ((mat.flags & Material::TFlags::WIRE_FRAME) != 0)
-				dc.RSSetState(mpRasterStates[RasterType::CCW_WIRE]);
+				dc.RSSetState(m_rasterStates[RasterType::CCW_WIRE]);
 			else
-				dc.RSSetState(mpRasterStates[RasterType::CCW_FILLED]);
+				dc.RSSetState(m_rasterStates[RasterType::CCW_FILLED]);
 
 		dc.OMSetDepthStencilState(nullptr, 1);
 	}

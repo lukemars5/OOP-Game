@@ -70,6 +70,11 @@ void Zombie::ResolveCollision(Unit* otherUnit)
 	Unit::ResolveCollision(otherUnit);
 }
 
+HealthComponent* Zombie::GetHealthComponent() const
+{
+	return m_healthComponent;
+}
+
 void Zombie::StartAttack()
 {
 	m_attackTimer = ATTACK_DELAY;

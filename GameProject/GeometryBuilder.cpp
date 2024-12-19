@@ -25,9 +25,9 @@ Mesh& BuildQuad(MeshManager& meshManager)
 	};
 	Mesh& mesh = meshManager.CreateMesh("quad");
 	Material mat = Material::default;
-	mat.gfxData.Diffuse = Vector4(1, 1, 1, 1);
-	mat.gfxData.Ambient = Vector4(0.1f, 0.1f, 0.1f, 1);
-	mat.gfxData.Specular = Vector4(1, 1, 1, 10);
+	mat.gfxData.diffuse = Vector4(1, 1, 1, 1);
+	mat.gfxData.ambient = Vector4(0.1f, 0.1f, 0.1f, 1);
+	mat.gfxData.specular = Vector4(1, 1, 1, 10);
 
 	mesh.CreateFrom(vertices, 4, indices, 6, mat, 0, 6);
 	return mesh;
@@ -68,17 +68,17 @@ Mesh& BuildPyramid(MeshManager& meshManager)
 	for (int i = 0; i < 4; ++i)
 	{
 		int idx = i * 3;
-		Vector3 a(vertices[idx].Pos - vertices[idx + 1].Pos), b(vertices[idx + 2].Pos - vertices[idx + 1].Pos);
+		Vector3 a(vertices[idx].position - vertices[idx + 1].position), b(vertices[idx + 2].position - vertices[idx + 1].position);
 		a.Normalize();
 		b.Normalize();
-		vertices[idx].Norm = vertices[idx + 1].Norm = vertices[idx + 2].Norm = b.Cross(a);
+		vertices[idx].normal = vertices[idx + 1].normal = vertices[idx + 2].normal = b.Cross(a);
 	}
 
 	Mesh& mesh = meshManager.CreateMesh("pyramid");
 	Material mat = Material::default;
-	mat.gfxData.Diffuse = Vector4(1, 1, 1, 1);
-	mat.gfxData.Ambient = Vector4(0.1f, 0.1f, 0.1f, 1);
-	mat.gfxData.Specular = Vector4(1, 1, 1, 10);
+	mat.gfxData.diffuse = Vector4(1, 1, 1, 1);
+	mat.gfxData.ambient = Vector4(0.1f, 0.1f, 0.1f, 1);
+	mat.gfxData.specular = Vector4(1, 1, 1, 10);
 	mesh.CreateFrom(vertices, 12, indices, 12, mat, 0, 12);
 	return mesh;
 }
@@ -143,9 +143,9 @@ Mesh& BuildCube(MeshManager& meshManager)
 
 	Mesh& mesh = meshManager.CreateMesh("box");
 	Material mat = Material::default;
-	mat.gfxData.Diffuse = Vector4(1, 1, 1, 1);
-	mat.gfxData.Ambient = Vector4(0.1f, 0.1f, 0.1f, 1);
-	mat.gfxData.Specular = Vector4(1, 1, 1, 10);
+	mat.gfxData.diffuse = Vector4(1, 1, 1, 1);
+	mat.gfxData.ambient = Vector4(0.1f, 0.1f, 0.1f, 1);
+	mat.gfxData.specular = Vector4(1, 1, 1, 10);
 	mesh.CreateFrom(vertices, 24, indices, 36, mat, 0, 36);
 	return mesh;
 }
@@ -160,7 +160,7 @@ Mesh& BuildSphere(MeshManager& meshManager, int LatLines, int LongLines)
 
 	std::vector<VertexPosNormTex> vertices(NumSphereVertices);
 	Vector3 currVertPos(0.0f, 0.0f, 1.0f);
-	vertices[0].Pos = Vector3(0, 0, 1);
+	vertices[0].position = Vector3(0, 0, 1);
 
 	for (int i = 0; i < LatLines - 2; ++i)
 	{
@@ -173,13 +173,13 @@ Mesh& BuildSphere(MeshManager& meshManager, int LatLines, int LongLines)
 			currVertPos = Vector3::TransformNormal(Vector3(0, 0, 1), Rotationx * Rotationy);
 			currVertPos.Normalize();
 			int idx = i * LongLines + j + 1;
-			vertices[idx].Pos = currVertPos;
-			vertices[idx].Norm = currVertPos;
-			vertices[idx].Norm.Normalize();
+			vertices[idx].position = currVertPos;
+			vertices[idx].normal = currVertPos;
+			vertices[idx].normal.Normalize();
 		}
 	}
 
-	vertices[NumSphereVertices - 1].Pos = Vector3(0, 0, -1);
+	vertices[NumSphereVertices - 1].position = Vector3(0, 0, -1);
 
 
 	std::vector<unsigned int> indices(NumSphereFaces * 3);
@@ -238,8 +238,8 @@ Mesh& BuildSphere(MeshManager& meshManager, int LatLines, int LongLines)
 
 	Mesh& mesh = meshManager.CreateMesh("sphere");
 	Material mat = Material::default;
-	mat.gfxData.Diffuse = Vector4(0.1f, 0.1f, 0.1f, 1);
-	mat.gfxData.Specular = Vector4(1, 1, 1, 10);
+	mat.gfxData.diffuse = Vector4(0.1f, 0.1f, 0.1f, 1);
+	mat.gfxData.specular = Vector4(1, 1, 1, 10);
 	mat.flags &= ~Material::TFlags::CCW_WINDING;
 	mesh.CreateFrom(&vertices[0], NumSphereVertices, &indices[0], NumSphereFaces * 3, mat, 0, NumSphereFaces * 3);
 	return mesh;

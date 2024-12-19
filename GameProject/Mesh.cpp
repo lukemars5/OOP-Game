@@ -12,9 +12,9 @@ using namespace DirectX::SimpleMath;
 
 SubMesh::~SubMesh()
 {
-	ReleaseCOM(mpVB);
-	ReleaseCOM(mpIB);
-	mNumIndices = mNumVerts = 0;
+	ReleaseCOM(vertexBuffer);
+	ReleaseCOM(indexBuffer);
+	numIndices = numVertices = 0;
 }
 
 bool SubMesh::Initialise(MyD3D& d3d, const aiScene* scene, const aiMesh* mesh)
@@ -33,7 +33,7 @@ bool SubMesh::Initialise(MyD3D& d3d, const aiScene* scene, const aiMesh* mesh)
 				StripPathAndExtension(textureName);
 				material.texture = textureName;
 				textureName += ".png";
-				material.pTextureRV = d3d.GetTextureManager()->GetTexture(textureName);
+				material.textureRV = d3d.GetTextureManager()->GetTexture(textureName);
 			}
 		}
 		aiString name;
@@ -50,15 +50,15 @@ bool SubMesh::Initialise(MyD3D& d3d, const aiScene* scene, const aiMesh* mesh)
 	}
 
 	assert(mesh->HasFaces());
-	mNumVerts = mNumIndices = mesh->mNumFaces * 3;
+	numVertices = numIndices = mesh->mNumFaces * 3;
 
 	// Create the Mesh using the vertex count that was read in.
-	std::vector<VertexPosNormTex> verts;
-	verts.insert(verts.begin(), mNumVerts, VertexPosNormTex());
+	std::vector<VertexPosNormTex> vertices;
+	vertices.insert(vertices.begin(), numVertices, VertexPosNormTex());
 	std::vector<unsigned int> indices;
-	indices.insert(indices.begin(), mNumIndices, 0);
+	indices.insert(indices.begin(), numIndices, 0);
 
-	int curentVert = 0;
+	int currentVertex = 0;
 	for (int f = 0; f < (int)mesh->mNumFaces; f++)
 	{
 		for (int i = 0; i < (int)mesh->mFaces[f].mNumIndices; i++)
@@ -69,28 +69,30 @@ bool SubMesh::Initialise(MyD3D& d3d, const aiScene* scene, const aiMesh* mesh)
 			const aiVector3D* norm = &(mesh->mNormals[ind]);
 			const aiVector3D* tex = mesh->HasTextureCoords(0) ? &(mesh->mTextureCoords[0][ind]) : &Zero3D;
 
-			verts[curentVert].Pos.x = pos->x;
-			verts[curentVert].Pos.y = pos->y;
-			verts[curentVert].Pos.z = pos->z;
+			vertices[currentVertex].position.x = pos->x;
+			vertices[currentVertex].position.y = pos->y;
+			vertices[currentVertex].position.z = pos->z;
 
-			verts[curentVert].Norm.x = norm->x;
-			verts[curentVert].Norm.y = norm->y;
-			verts[curentVert].Norm.z = norm->z;
+			vertices[currentVertex].normal.x = norm->x;
+			vertices[currentVertex].normal.y = norm->y;
+			vertices[currentVertex].normal.z = norm->z;
 
-			verts[curentVert].Tex.x = tex->x;
-			verts[curentVert].Tex.y = tex->y;
+			vertices[currentVertex].textureCoords.x = tex->x;
+			vertices[currentVertex].textureCoords.y = tex->y;
 
-			indices[curentVert] = curentVert;
+			indices[currentVertex] = currentVertex;
 
-			curentVert++;
+			currentVertex++;
 		}
 	}
 
-	CreateVertexBuffer(d3d.GetDevice(), sizeof(VertexPosNormTex) * mNumVerts, &verts[0], mpVB);
-	CreateIndexBuffer(d3d.GetDevice(), sizeof(unsigned int) * mNumIndices, &indices[0], mpIB);
+	CreateVertexBuffer(d3d.GetDevice(), sizeof(VertexPosNormTex) * numVertices, &vertices[0], vertexBuffer);
+	CreateIndexBuffer(d3d.GetDevice(), sizeof(unsigned int) * numIndices, &indices[0], indexBuffer);
 
 	return true;
 }
+
+Mesh::Mesh(const std::string& name) : m_name(name) {}
 
 Mesh::~Mesh()
 {
@@ -99,23 +101,23 @@ Mesh::~Mesh()
 
 void Mesh::Release()
 {
-	for (auto& subMesh : mSubMeshes)
+	for (auto& subMesh : m_subMeshes)
 	{
 		delete subMesh;
 	}
-	mSubMeshes.clear();
+	m_subMeshes.clear();
 }
 
 void Mesh::CreateFrom(const VertexPosNormTex verts[], int numVerts, const unsigned int indices[], int numIndices, const Material& mat, int meshStartIndex, int meshNumIndices)
 {
 	Release();
 	SubMesh* p = new SubMesh;
-	mSubMeshes.push_back(p);
-	p->mNumIndices = meshNumIndices;
-	p->mNumVerts = numVerts;
+	m_subMeshes.push_back(p);
+	p->numIndices = meshNumIndices;
+	p->numVertices = numVerts;
 	p->material = mat;
-	CreateVertexBuffer(WinUtil::Get().GetD3D().GetDevice(), sizeof(VertexPosNormTex) * numVerts, verts, p->mpVB);
-	CreateIndexBuffer(WinUtil::Get().GetD3D().GetDevice(), sizeof(unsigned int) * numIndices, indices, p->mpIB);
+	CreateVertexBuffer(WinUtil::Get().GetD3D().GetDevice(), sizeof(VertexPosNormTex) * numVerts, verts, p->vertexBuffer);
+	CreateIndexBuffer(WinUtil::Get().GetD3D().GetDevice(), sizeof(unsigned int) * numIndices, indices, p->indexBuffer);
 }
 
 void Mesh::CreateFrom(const std::string& fileName, MyD3D& d3d)
@@ -123,9 +125,9 @@ void Mesh::CreateFrom(const std::string& fileName, MyD3D& d3d)
 	std::string path; 
 	std::string fstring{ fileName };
 	StripPathAndExtension(fstring, &path);
-	if (mName.empty())
+	if (m_name.empty())
 	{
-		mName = fstring;
+		m_name = fstring;
 	}
 
 #if defined(DEBUG) | defined(_DEBUG)
@@ -167,8 +169,8 @@ void Mesh::CreateFrom(const std::string& fileName, MyD3D& d3d)
 	{
 		for (int i = 0; i < (int)scene->mNumMeshes; i++)
 		{
-			mSubMeshes.push_back(new SubMesh);
-			mSubMeshes.back()->Initialise(d3d, scene, scene->mMeshes[i]);
+			m_subMeshes.push_back(new SubMesh);
+			m_subMeshes.back()->Initialise(d3d, scene, scene->mMeshes[i]);
 		}
 	}
 
@@ -188,36 +190,41 @@ void Mesh::CreateFrom(const std::string& fileName, MyD3D& d3d)
 // maybe needs to be int
 unsigned Mesh::GetNumSubMeshes() const
 {
-	return mSubMeshes.size();
+	return m_subMeshes.size();
 }
 
 SubMesh& Mesh::GetSubMesh(int idx)
 {
-	return *mSubMeshes[idx];
+	return *m_subMeshes[idx];
+}
+
+std::string Mesh::GetName() const
+{
+	return m_name;
 }
 
 MeshManager::~MeshManager()
 {
-	for (auto& mesh : mMeshes)
+	for (auto& mesh : meshes)
 	{
 		delete mesh.second;
 	}
-	mMeshes.clear();
+	meshes.clear();
 }
 
 Mesh& MeshManager::CreateMesh(const std::string& name)
 {
-	Meshes::iterator it = mMeshes.find(name);
-	assert(it == mMeshes.end());
+	Meshes::iterator it = meshes.find(name);
+	assert(it == meshes.end());
 
 	Mesh* p = new Mesh(name);
-	mMeshes[name] = p;
+	meshes[name] = p;
 	return *p;
 }
 
 Mesh& MeshManager::GetMesh(const std::string& name)
 {
-	Meshes::iterator it = mMeshes.find(name);
-	assert(it != mMeshes.end());
+	Meshes::iterator it = meshes.find(name);
+	assert(it != meshes.end());
 	return *(*it).second;
 }

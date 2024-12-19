@@ -7,9 +7,9 @@
 // This is what our vertex data will look like
 struct VertexPosNormTex
 {
-	DirectX::SimpleMath::Vector3 Pos;
-	DirectX::SimpleMath::Vector3 Norm;
-	DirectX::SimpleMath::Vector2 Tex;
+	DirectX::SimpleMath::Vector3 position;
+	DirectX::SimpleMath::Vector3 normal;
+	DirectX::SimpleMath::Vector2 textureCoords;
 
 	static const D3D11_INPUT_ELEMENT_DESC sVertexDesc[3];
 };
@@ -23,15 +23,15 @@ struct BasicMaterial
 
 	void Set(const DirectX::SimpleMath::Vector4& d, const DirectX::SimpleMath::Vector4& a, const DirectX::SimpleMath::Vector4& s);
 
-	DirectX::SimpleMath::Vector4 Diffuse;
-	DirectX::SimpleMath::Vector4 Ambient;
-	DirectX::SimpleMath::Vector4 Specular; // w = SpecPower
+	DirectX::SimpleMath::Vector4 diffuse;
+	DirectX::SimpleMath::Vector4 ambient;
+	DirectX::SimpleMath::Vector4 specular; // w = SpecPower
 };
 
 // One material per mesh
 struct Material
 {
-	struct TexTrsfm
+	struct TexTransform
 	{
 		DirectX::SimpleMath::Vector2 scale = DirectX::SimpleMath::Vector2(1, 1);
 		float angle = 0;
@@ -39,13 +39,13 @@ struct Material
 	};
 
 	Material();
-	Material(const BasicMaterial& mat, ID3D11ShaderResourceView* pTex, TexTrsfm texTrsfm, int _flags, const std::string& _name, const std::string& file);
+	Material(const BasicMaterial& mat, ID3D11ShaderResourceView* pTex, TexTransform texTrsfm, int _flags, const std::string& _name, const std::string& file);
 
 	void SetBlendFactors(float r, float g, float b, float a);
 
 	BasicMaterial gfxData;	//this is the original material reflection data that gets passed to the shader
-	ID3D11ShaderResourceView* pTextureRV;	//handled by effects texture cache so don't release
-	TexTrsfm texTrsfm;
+	ID3D11ShaderResourceView* textureRV;	//handled by effects texture cache so don't release
+	TexTransform texTransform;
 
 	typedef enum
 	{
@@ -70,12 +70,12 @@ struct Light
 {
 	Light();
 
-	DirectX::SimpleMath::Vector4 Ambient;		//really there should be one ambient light value per render, but putting in each light can be useful
-	DirectX::SimpleMath::Vector4 Diffuse;		//light colour
-	DirectX::SimpleMath::Vector4 Specular;		//specular colour component w=nothing
-	DirectX::SimpleMath::Vector4 Direction;		//what direction is it going w=nothing
-	DirectX::SimpleMath::Vector4 Position;		//where does it originate w=nothing
-	DirectX::SimpleMath::Vector4 Attenuation;	//how should amplitude decay with distance w=nothing
+	DirectX::SimpleMath::Vector4 ambient;		//really there should be one ambient light value per render, but putting in each light can be useful
+	DirectX::SimpleMath::Vector4 diffuse;		//light colour
+	DirectX::SimpleMath::Vector4 specular;		//specular colour component w=nothing
+	DirectX::SimpleMath::Vector4 direction;		//what direction is it going w=nothing
+	DirectX::SimpleMath::Vector4 position;		//where does it originate w=nothing
+	DirectX::SimpleMath::Vector4 attenuation;	//how should amplitude decay with distance w=nothing
 
 	typedef enum
 	{

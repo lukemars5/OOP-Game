@@ -340,11 +340,11 @@ void MyD3D::ReleaseD3D(bool extraReporting)
 	delete m_textureManager;
 	m_textureManager = nullptr;
 
-	for (auto& i : GetMeshManager().mMeshes)
+	for (auto& i : GetMeshManager().meshes)
 	{
 		delete i.second;
 	}
-	GetMeshManager().mMeshes.clear();
+	GetMeshManager().meshes.clear();
 
 	//check if full screen - not advisable to exit in full screen mode
 	if (m_swapChain)

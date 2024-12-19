@@ -121,6 +121,11 @@ void Player::ApplyUpgrade(EUpgradeType upgrade)
 	}
 }
 
+HealthComponent* Player::GetHealthComponent() const
+{
+	return m_healthComponent;
+}
+
 Vector2 Player::GetMovementInput(const Keyboard::State& keyboard)
 {
 	Vector2 input{};

@@ -20,10 +20,12 @@ public:
 	Mesh& GetMesh();
 	Material* HasOverrideMat();
 	void SetOverrideMat(Material* pMat = nullptr);
-private:
 
-	Mesh* mpMesh = nullptr;
-	DirectX::SimpleMath::Vector3 mPosition, mScale, mRotation;
-	Material mOverrideMaterial;
-	bool mUseOverrideMat = false;
+private:
+	Mesh* m_mesh = nullptr;
+	DirectX::SimpleMath::Vector3 m_position{};
+	DirectX::SimpleMath::Vector3 m_scale{};
+	DirectX::SimpleMath::Vector3 m_rotation{};
+	Material m_overrideMaterial;
+	bool m_useOverrideMat = false;
 };
