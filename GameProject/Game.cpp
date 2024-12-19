@@ -247,7 +247,7 @@ void Game::Update(float deltaTime)
 
 	m_audioEngine->Update();
 
-	if (m_gameState != EGameState::GAME_OVER && input.GetKeyboardTracker().pressed.Escape)
+	if (m_gameState != EGameState::GAME_OVER && (input.GetKeyboardTracker().pressed.Escape || input.GetGamepad()->IsPressed(XINPUT_GAMEPAD_BACK)))
 	{
 		PostQuitMessage(0);
 	}
@@ -268,7 +268,7 @@ void Game::Update(float deltaTime)
 
 		m_lightAngle += deltaTime * 2.5f;
 
-		if (input.GetKeyboardTracker().pressed.Space)
+		if (input.GetKeyboardTracker().pressed.Space || input.GetGamepad()->IsPressed(XINPUT_GAMEPAD_START))
 		{
 			for (auto& i : m_d3d->GetMeshManager().meshes)
 			{
@@ -327,11 +327,11 @@ void Game::Update(float deltaTime)
 		}
 		break;
 	case EGameState::GAME_OVER:
-		if (input.GetKeyboardTracker().pressed.Space)
+		if (input.GetKeyboardTracker().pressed.Space || input.GetGamepad()->IsPressed(XINPUT_GAMEPAD_START))
 		{
 			Restart();
 		}
-		if (input.GetKeyboardTracker().pressed.Escape)
+		if (input.GetKeyboardTracker().pressed.Escape || input.GetGamepad()->IsPressed(XINPUT_GAMEPAD_BACK))
 		{
 			EndGameplay();
 		}

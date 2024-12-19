@@ -90,8 +90,8 @@ private:
 	DirectX::SimpleMath::Vector3 m_cameraPosition{ -2.5f, 4.5f, -10.0f };
 	float m_lightAngle{ 0.0f };
 
-	const std::string m_startText{ "Press Space to Start" };
-	const std::string m_quitText{ "Press Escape to Quit" };
+	const std::string m_startText{ "Press Space or Gamepad Start to Start" };
+	const std::string m_quitText{ "Press Escape or Gamepad Back to Quit" };
 
 	float m_score{};
 
