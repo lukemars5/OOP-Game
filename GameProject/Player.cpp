@@ -6,6 +6,7 @@
 #include "Upgrade.h"
 #include "Constants.h"
 #include "Collision.h"
+#include "D3DUtil.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -52,15 +53,23 @@ void Player::Update(float deltaTime)
 
 	Input& input = Input::Get();
 
-	m_direction = GetMovementInput(input.GetKeyboardState());
+	m_direction = GetMovementInput(input);
 
 	m_position += m_direction * m_speed * deltaTime;
 
-	Vector2 playerToMouse = GetRotationInput(input.GetMouseState()) - m_position;
+	Vector2 playerToMouse = GetRotationInput(input);
 	m_rotation = atan2(playerToMouse.y, playerToMouse.x);
 
 	m_muzzlePosition = CalculateMuzzlePosition();
-	Game::Get().SetCrosshairOffset(m_muzzlePosition * m_scale);
+
+	if (m_gamepadLook)
+	{
+		Game::Get().SetCrosshairOffset(Vector2::One * 1000.0f);
+	}
+	else
+	{
+		Game::Get().SetCrosshairOffset(m_muzzlePosition * m_scale);
+	}
 
 	HandleInput(input);
 
@@ -78,14 +87,6 @@ void Player::Update(float deltaTime)
 	}
 
 	Unit::Update(deltaTime);
-}
-
-void Player::ResolveCollision(Unit* otherUnit)
-{
-	if (dynamic_cast<Zombie*>(otherUnit))	// Replace with an actual attack system in the Zombie class
-	{
-		m_healthComponent->Damage(40.0f);
-	}
 }
 
 void Player::ApplyUpgrade(EUpgradeType upgrade)
@@ -126,34 +127,84 @@ HealthComponent* Player::GetHealthComponent() const
 	return m_healthComponent;
 }
 
-Vector2 Player::GetMovementInput(const Keyboard::State& keyboard)
+Vector2 Player::GetMovementInput(const Input& input)
 {
-	Vector2 input{};
+	Vector2 inputDirection{};
+	const auto& keyboard{ input.GetKeyboardState() };
+	const auto& gamepad{ input.GetGamepad() };
 
 	if (keyboard.W)
 	{
-		input.y = -1;
+		inputDirection.y = -1;
+	}
+	else if (gamepad->GetLeftStick().y > 0.0f)
+	{
+		inputDirection.y = -gamepad->GetLeftStick().y;
 	}
 	if (keyboard.S)
 	{
-		input.y = 1;
+		inputDirection.y = 1;
+	}
+	else if (gamepad->GetLeftStick().y < 0.0f)
+	{
+		inputDirection.y = -gamepad->GetLeftStick().y;
 	}
 	if (keyboard.A)
 	{
-		input.x = -1;
+		inputDirection.x = -1;
+	}
+	else if (gamepad->GetLeftStick().x > 0.0f)
+	{
+		inputDirection.x = gamepad->GetLeftStick().x;
 	}
 	if (keyboard.D)
 	{
-		input.x = 1;
+		inputDirection.x = 1;
+	}
+	else if (gamepad->GetLeftStick().x < 0.0f)
+	{
+		inputDirection.x = gamepad->GetLeftStick().x;
 	}
 
-	input.Normalize();
-	return input;
+	if (inputDirection.Length() > 1.0f)
+	{
+		inputDirection.Normalize();
+	}
+
+	return inputDirection;
 }
 
-Vector2 Player::GetRotationInput(const Mouse::State& mouse)
+Vector2 Player::GetRotationInput(const Input& input)
 {
-	return Vector2(static_cast<float>(mouse.x), static_cast<float>(mouse.y));
+	m_gamepadLook = false;
+	if (const auto& gamepad{ input.GetGamepad() }; gamepad->GetRightStick().Length())
+	{
+		Vector2 direction{};
+		if (gamepad->GetRightStick().y > 0.0f)
+		{
+			direction.y = -gamepad->GetRightStick().y;
+		}
+		else if (gamepad->GetRightStick().y < 0.0f)
+		{
+			direction.y = -gamepad->GetRightStick().y;
+		}
+		if (gamepad->GetRightStick().x > 0.0f)
+		{
+			direction.x = gamepad->GetRightStick().x;
+		}
+		else if (gamepad->GetRightStick().x < 0.0f)
+		{
+			direction.x = gamepad->GetRightStick().x;
+		}
+
+		m_gamepadLook = true;
+		return direction;
+	}
+	else
+	{
+		const auto& mouse{ input.GetMouseState() };
+		return Vector2(static_cast<float>(mouse.x), static_cast<float>(mouse.y)) - m_position;
+	}
 }
 
 void Player::HandleInput(const Input& input)
@@ -161,13 +212,13 @@ void Player::HandleInput(const Input& input)
 	switch (m_gun->GetFireMode())
 	{
 	case EFireMode::SemiAuto:
-		if (input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::PRESSED && m_gun->CanFire())
+		if ((input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::PRESSED || input.GetGamepad()->RightTriggerPressed()) && m_gun->CanFire())
 		{
 			m_gun->Fire();
 		}
 		break;
 	case EFireMode::FullAuto:
-		if (input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::HELD && m_gun->CanFire())
+		if ((input.GetMouseTracker().leftButton == Mouse::ButtonStateTracker::HELD || input.GetGamepad()->RightTriggerHeld()) && m_gun->CanFire())
 		{
 			m_gun->Fire();
 		}
@@ -176,7 +227,7 @@ void Player::HandleInput(const Input& input)
 		assert(false);
 	}
 
-	if (input.GetKeyboardTracker().pressed.R && !m_gun->IsReloading())
+	if ((input.GetKeyboardTracker().pressed.R || input.GetGamepad()->IsPressed(XINPUT_GAMEPAD_X)) && !m_gun->IsReloading())
 	{
 		m_gun->Reload();
 	}

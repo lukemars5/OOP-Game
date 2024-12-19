@@ -3,8 +3,6 @@
 #include <string>
 #include <d3d11.h>
 #include <SimpleMath.h>
-#include <Keyboard.h>
-#include <Mouse.h>
 
 #include "Unit.h"
 #include "Input.h"
@@ -22,7 +20,6 @@ public:
 	void Initialise(Gun& gun);
 	void Reset() override;
 	void Update(float deltaTime) override;
-	void ResolveCollision(Unit* otherUnit) override;
 
 	void ApplyUpgrade(EUpgradeType upgrade);
 
@@ -33,10 +30,10 @@ private:
 	void StartUpgrade(EUpgradeType upgrade);
 	void ResetUpgrade();
 
-	/// <returns>WASD vector</returns>
-	DirectX::SimpleMath::Vector2 GetMovementInput(const DirectX::Keyboard::State& keyboard);
-	/// <returns>Absolute mouse coordinates</returns>
-	DirectX::SimpleMath::Vector2 GetRotationInput(const DirectX::Mouse::State& mouse);
+	/// <returns>Direction vector</returns>
+	DirectX::SimpleMath::Vector2 GetMovementInput(const Input& input);
+	/// <returns>Rotation vector</returns>
+	DirectX::SimpleMath::Vector2 GetRotationInput(const Input& input);
 	/// <returns>New muzzle position after rotation</returns>
 	DirectX::SimpleMath::Vector2 CalculateMuzzlePosition() const;
 
@@ -46,6 +43,7 @@ private:
 	float m_baseSpeed{};
 	float m_upgradeTimer{};
 	bool m_hasActiveUpgrade{};
+	bool m_gamepadLook{};
 	EUpgradeType m_currentUpgrade{};
 	std::string m_currentUpgradeText{};
 
