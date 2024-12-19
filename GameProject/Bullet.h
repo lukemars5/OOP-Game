@@ -15,9 +15,11 @@ public:
 	void ResolveCollision(Unit* otherUnit) override;
 	void Reset() override;
 
-	void SetAttributes(const DirectX::SimpleMath::Vector2& position, float rotation, float damage, float multiplier);
+	// Set the bullet's attributes for when it is shot
+	void SetAttributes(const DirectX::SimpleMath::Vector2& position, float rotation, float damage, float damageMultiplier);
 
 private:
+	// Calculates the final damage the bullet will deal due to distance
 	float CalculateDamage() const;
 
 	const float LIFETIME{ 1.5f };
@@ -25,6 +27,6 @@ private:
 
 	float m_timer{ 0.0f };
 	float m_baseDamage{};
-	float m_multiplier{};
+	float m_damageMultiplier{};
 	DirectX::SimpleMath::Vector2 m_initialPosition{};
 };

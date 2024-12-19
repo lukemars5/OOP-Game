@@ -50,11 +50,11 @@ Game::~Game()
 
 	if (m_gameState == EGameState::MENU)
 	{
-		ReleaseModels();
+		ReleaseMenuModels();
 	}
 	else
 	{
-		ReleaseObjects();
+		ReleaseGameplayObjects();
 	}
 }
 
@@ -99,7 +99,7 @@ void Game::Initialise(MyD3D& d3d)
 	}
 }
 
-void Game::LoadModels()
+void Game::LoadMenuModels()
 {
 	Model model;
 	m_models.insert(m_models.begin(), ModelID::COUNT, model);
@@ -143,7 +143,7 @@ void Game::StartGame()
 	m_zombieSpawner->SpawnZombie();
 }
 
-void Game::LoadObjects()
+void Game::LoadGameplayObjects()
 {
 	m_hud = new HUD(*m_d3d, L"../bin/fonts/agency_fb.spritefont");
 	assert(m_hud);
@@ -182,10 +182,10 @@ void Game::LoadMainMenu()
 	m_loadData.totalToLoad = ModelID::COUNT;
 	m_loadData.totalLoaded = 0;
 	m_loadData.isRunning = true;
-	m_loadData.loader = std::async(std::launch::async, &Game::LoadModels, this);
+	m_loadData.loader = std::async(std::launch::async, &Game::LoadMenuModels, this);
 }
 
-void Game::ReleaseObjects()
+void Game::ReleaseGameplayObjects()
 {
 	delete m_crosshair;
 	m_crosshair = nullptr;
@@ -229,7 +229,7 @@ void Game::EndGameplay()
 {
 	m_gameState = EGameState::MENU;
 
-	ReleaseObjects();
+	ReleaseGameplayObjects();
 	LoadMainMenu();
 }
 
@@ -276,8 +276,8 @@ void Game::Update(float deltaTime)
 			}
 			m_d3d->GetMeshManager().meshes.clear();
 
-			ReleaseModels();
-			LoadObjects();
+			ReleaseMenuModels();
+			LoadGameplayObjects();
 			StartGame();
 		}
 
@@ -424,7 +424,7 @@ void Game::RenderControlsText()
 	m_spriteFont->DrawString(m_spriteBatch, m_quitText.c_str(), Vector2(m_winUtil.GetWindowSize().x * 0.75f, m_winUtil.GetWindowSize().y * 0.95f), Vector4::One, 0.0f, m_spriteFont->MeasureString(m_quitText.c_str()) * 0.5f);
 }
 
-void Game::ReleaseModels()
+void Game::ReleaseMenuModels()
 {
 	m_models.clear();
 	m_models.shrink_to_fit();
@@ -443,6 +443,7 @@ void Game::CheckCollisions(int gameObjIndex, float deltaTime)
 			continue;
 		}
 
+		// Bullets may require special handling due to their speed
 		if (dynamic_cast<Bullet*>(unitA) || dynamic_cast<Bullet*>(unitB))
 		{
 			if (CircleCircleTest(*unitA, *unitB))

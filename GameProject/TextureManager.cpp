@@ -41,7 +41,9 @@ TextureManager::~TextureManager()
 	{
 		// Explicitly release the texture
 		texture.second->Release();
+#ifdef _DEBUG
 		WDBOUT(L"Released texture: " << texture.first.c_str());
+#endif
 	}
 
 	m_textures.clear();

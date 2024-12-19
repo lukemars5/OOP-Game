@@ -43,12 +43,9 @@ public:
 	}
 
 	void Initialise(MyD3D& d3d);
-	void Update(float deltaTime);
-	void Render();
-	void EndGameplay();
 	void GameOver();
-	void CheckCollisions(int objectIndex, float deltaTime);
 	void AddObject(GameObject* gameObject) { m_gameObjects.emplace_back(gameObject); }
+	// Handles whether to spawn an upgrade or not. Called when a zombie dies.
 	void HandleZombieDeath(const DirectX::SimpleMath::Vector2& position);
 
 	void SpawnSplat(const DirectX::SimpleMath::Vector2& position, float rotation);
@@ -67,13 +64,18 @@ private:
 
 	Game() : m_d3d(nullptr) {}
 
-	void LoadModels();
-	void LoadObjects();
+	void Update(float deltaTime);
+	void Render();
+	void CheckCollisions(int objectIndex, float deltaTime);
+
 	void LoadMainMenu();
+	void LoadMenuModels();
+	void LoadGameplayObjects();
 	void StartGame();
+	void EndGameplay();
 	void RenderControlsText();
-	void ReleaseModels();
-	void ReleaseObjects();
+	void ReleaseMenuModels();
+	void ReleaseGameplayObjects();
 	void Restart();
 
 	struct LoadData

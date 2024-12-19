@@ -24,6 +24,7 @@ public:
 	ColliderData* GetColliderData() const;
 
 protected:
+	// Scales the bounds of the unit to match the scale and texture
 	void ScaleBounds();
 
 	float m_speed{};

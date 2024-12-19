@@ -153,7 +153,6 @@
     <ClInclude Include="ShaderTypes.h" />
     <ClInclude Include="Splat.h" />
     <ClInclude Include="TextureManager.h" />
-    <ClInclude Include="Timer.h" />
     <ClInclude Include="Unit.h" />
     <ClInclude Include="Upgrade.h" />
     <ClInclude Include="Utilities.h" />

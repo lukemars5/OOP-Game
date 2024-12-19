@@ -16,6 +16,7 @@ public:
 	void Reset() override;
 	void Update(float deltaTime) override;
 
+	// An offset is necessary otherwise the crosshair will always be a few pixels off from the bullet's trajectory
 	void SetOffset(const DirectX::SimpleMath::Vector2& offset);
 
 private:

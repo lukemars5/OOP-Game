@@ -6,6 +6,7 @@
 #include <Keyboard.h>
 #include <SimpleMath.h>
 
+// Only need 1 gamepad for this game, no more
 class Gamepad
 {
 public:
@@ -18,7 +19,6 @@ public:
 	DirectX::SimpleMath::Vector2 GetLeftStick() const;
 	DirectX::SimpleMath::Vector2 GetRightStick() const;
 
-	int GetPort() const;
 	bool CheckConnection();
 	bool IsPressed(WORD button) const;
 

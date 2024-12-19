@@ -43,7 +43,7 @@ void Bullet::ResolveCollision(Unit* otherUnit)
 {
 	if (Zombie* zombie = dynamic_cast<Zombie*>(otherUnit))
 	{
-		zombie->GetHealthComponent()->Damage(CalculateDamage(), m_multiplier);
+		zombie->GetHealthComponent()->Damage(CalculateDamage(), m_damageMultiplier);
 		Game::Get().SpawnSplat(m_position + (m_direction * zombie->GetColliderData()->radius * 2), m_rotation);
 		m_isActive = false;
 	}
@@ -64,7 +64,7 @@ float Bullet::CalculateDamage() const
 	return m_baseDamage * (pow(RANGE_MODIFIER, distance / 500));
 }
 
-void Bullet::SetAttributes(const Vector2& position, float rotation, float damage, float multiplier)
+void Bullet::SetAttributes(const Vector2& position, float rotation, float damage, float damageMultiplier)
 {
 	using namespace Utilities;
 
@@ -74,6 +74,6 @@ void Bullet::SetAttributes(const Vector2& position, float rotation, float damage
 	m_rotation = rotation + DegreesToRadians(90.0f);
 	m_direction = AngleToVector2(rotation);
 	m_baseDamage = damage;
-	m_multiplier = multiplier;
+	m_damageMultiplier = damageMultiplier;
 }
 
