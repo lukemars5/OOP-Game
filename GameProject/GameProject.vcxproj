@@ -55,8 +55,8 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>
     <ExecutablePath>$(VC_ExecutablePath_x86);$(WindowsSDK_ExecutablePath);$(VS_ExecutablePath);$(MSBuild_ExecutablePath);$(SystemRoot)\SysWow64;$(FxCopDir);$(PATH);</ExecutablePath>
-    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);..\..\..\DirectXTK\Bin\Desktop_2022\Win32\Release;..\..\..\assimp-5.2.5prebuilt\include</IncludePath>
-    <LibraryPath>$(VC_LibraryPath_x86);$(WindowsSDK_LibraryPath_x86);..\..\..\assimp-5.2.5prebuilt\lib\Release;..\..\..\DirectXTK\Bin\Desktop_2022\Win32\Release;..\..\..\DirectXTK\Audio\Bin\Desktop_2022\Win32\Release;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);..\..\..\DirectXTK\Bin\Desktop_2022\Win32\Release;..\..\..\assimp-5.2.5prebuilt\include;..\..\..\lua-5.4.4\include</IncludePath>
+    <LibraryPath>$(VC_LibraryPath_x86);$(WindowsSDK_LibraryPath_x86);..\..\..\assimp-5.2.5prebuilt\lib\Release;..\..\..\DirectXTK\Bin\Desktop_2022\Win32\Release;..\..\..\DirectXTK\Audio\Bin\Desktop_2022\Win32\Release;..\..\..\lua-5.4.4;$(LibraryPath)</LibraryPath>
     <OutDir>../bin/</OutDir>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -114,6 +114,7 @@
     <ClCompile Include="HUD.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Label.cpp" />
+    <ClCompile Include="LuaHelper.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="Mesh.cpp" />
@@ -145,6 +146,7 @@
     <ClInclude Include="Input.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="Label.h" />
+    <ClInclude Include="LuaHelper.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="Model.h" />
     <ClInclude Include="Player.h" />
