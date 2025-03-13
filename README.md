@@ -1,0 +1,1 @@
+Build the DirectXTKAudio_Desktop_2022_Win8 project from the DirectXTK_Desktop_2022 solution. Move assimp-vc143-mt(d).dll and assimp-vc143-mt(d).pdb from assimp-5.2.5prebuilt\bin to Tutorials\OOP-Game\bin.
