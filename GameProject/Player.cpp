@@ -104,7 +104,7 @@ void Player::ApplyUpgrade(EUpgradeType upgrade)
 		m_gun->FinishReload();
 		break;
 	case EUpgradeType::FULL_HEALTH:
-		m_healthComponent->Heal(500.0f);
+		m_healthComponent->Heal(LuaHelper::Get().GetFloat("playerMaxHealth"));
 		break;
 	case EUpgradeType::SPEED_BOOST:
 		if (m_hasActiveUpgrade) return;

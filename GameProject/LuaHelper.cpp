@@ -1,5 +1,6 @@
 #include <cassert>
 #include <iostream>
+#include <string>
 
 #include "LuaHelper.h"
 
@@ -23,6 +24,21 @@ LuaHelper& LuaHelper::Get()
 {
 	static LuaHelper instance;
 	return instance;
+}
+
+int LuaHelper::GetInt(const std::string& key)
+{
+	lua_getglobal(m_state, key.c_str());
+	assert(lua_isinteger(m_state, -1));
+	return static_cast<int>(lua_tointeger(m_state, -1));
+}
+
+unsigned LuaHelper::GetUint(const std::string& key)
+{
+	if (int test = GetInt(key); test > 0)
+	{
+		return static_cast<unsigned>(test);
+	}
 }
 
 float LuaHelper::GetFloat(const std::string& key)

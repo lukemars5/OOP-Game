@@ -16,6 +16,8 @@ public:
 
 	static LuaHelper& Get();
 
+	int GetInt(const std::string& key);
+	unsigned GetUint(const std::string& key);
 	float GetFloat(const std::string& key);
 
 private:
