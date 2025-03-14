@@ -19,11 +19,29 @@ LuaHelper::~LuaHelper()
 	lua_close(m_state);
 }
 
+LuaHelper& LuaHelper::Get()
+{
+	static LuaHelper instance;
+	return instance;
+}
+
+float LuaHelper::GetFloat(const std::string& key)
+{
+	lua_getglobal(m_state, key.c_str());
+	assert(lua_isnumber(m_state, -1));
+	return static_cast<float>(lua_tonumber(m_state, -1));
+}
+
 LuaHelper::LuaHelper()
 {
 	m_state = luaL_newstate();
 	luaL_openlibs(m_state);
-	assert(LuaCheck(luaL_dofile(L, "Script.lua")));
+
+#ifdef _DEBUG
+	assert(LuaCheck(luaL_dofile(m_state, "Script.lua")));
+#else
+	LuaCheck(luaL_dofile(m_state, "Script.lua"));
+#endif // _DEBUG
 }
 
 bool LuaHelper::LuaCheck(int id)

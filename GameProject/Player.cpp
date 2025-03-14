@@ -7,6 +7,7 @@
 #include "Constants.h"
 #include "Collision.h"
 #include "D3DUtil.h"
+#include "LuaHelper.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -28,7 +29,7 @@ void Player::Initialise(Gun& gun)
 	m_colliderData = new ColliderData();
 	m_colliderData->Initialise(Vector2(-10, 0), 25.0f);
 
-	m_healthComponent = new HealthComponent(*this, 100.0f);
+	m_healthComponent = new HealthComponent(*this, LuaHelper::Get().GetFloat("playerMaxHealth"));
 
 	ScaleBounds();
 	SetActive(true);
@@ -38,7 +39,7 @@ void Player::Reset()
 {
 	m_speed = m_baseSpeed;
 	m_position = WinUtil::Get().GetWindowSize() / 2.0f;
-	m_healthComponent->SetCurrentHealth(100.0f);
+	m_healthComponent->SetCurrentHealth(LuaHelper::Get().GetFloat("playerMaxHealth"));
 	m_isActive = true;
 	ResetUpgrade();
 

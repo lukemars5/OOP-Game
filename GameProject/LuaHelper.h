@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string>
+
 extern "C"
 {
 #include <lua.h>
@@ -12,11 +14,9 @@ public:
 	LuaHelper& operator=(const LuaHelper&) = delete;
 	~LuaHelper();
 
-	static LuaHelper& Get()
-	{
-		static LuaHelper instance;
-		return instance;
-	}
+	static LuaHelper& Get();
+
+	float GetFloat(const std::string& key);
 
 private:
 	LuaHelper();

@@ -48,8 +48,8 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
     <ExecutablePath>$(VC_ExecutablePath_x86);$(WindowsSDK_ExecutablePath);$(VS_ExecutablePath);$(MSBuild_ExecutablePath);$(SystemRoot)\SysWow64;$(FxCopDir);$(PATH);</ExecutablePath>
-    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);..\..\..\assimp-5.2.5prebuilt\include</IncludePath>
-    <LibraryPath>$(VC_LibraryPath_x86);$(WindowsSDK_LibraryPath_x86);$(LibraryPath);..\..\..\assimp-5.2.5prebuilt\lib\Debug;..\..\..\DirectXTK\Bin\Desktop_2022\Win32\Debug;..\..\..\DirectXTK\Audio\Bin\Desktop_2022\Win32\Debug</LibraryPath>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);..\..\..\assimp-5.2.5prebuilt\include;..\..\..\lua-5.4.4\include</IncludePath>
+    <LibraryPath>$(VC_LibraryPath_x86);$(WindowsSDK_LibraryPath_x86);$(LibraryPath);..\..\..\assimp-5.2.5prebuilt\lib\Debug;..\..\..\DirectXTK\Bin\Desktop_2022\Win32\Debug;..\..\..\DirectXTK\Audio\Bin\Desktop_2022\Win32\Debug;..\..\..\lua-5.4.4</LibraryPath>
     <OutDir>../bin/</OutDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
