@@ -1,10 +1,3 @@
-#include <cassert>
-#include <iostream>
-#include <string>
-#include <SimpleMath.h>
-
-#include "LuaHelper.h"
-
 extern "C"
 {
 #include <lua.h>
@@ -15,6 +8,14 @@ extern "C"
 #ifdef _WIN32
 #pragma comment(lib, "liblua54.a")
 #endif // _WIN32
+
+#include <cassert>
+#include <string>
+#include <cstdlib>
+#include <SimpleMath.h>
+#include "D3DUtil.h"
+
+#include "LuaHelper.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -92,19 +93,27 @@ LuaHelper::LuaHelper()
 {
 	m_state = luaL_newstate();
 	luaL_openlibs(m_state);
+	
+	try
+	{
+		if (!LuaCheck(luaL_dofile(m_state, "Script.lua")))
+		{
+			throw "Lua initialisation failed!";
+		}
 
-#ifdef _DEBUG
-	assert(LuaCheck(luaL_dofile(m_state, "Script.lua")));
-#else
-	LuaCheck(luaL_dofile(m_state, "Script.lua"));
-#endif // _DEBUG
+		WDBOUT("Lua initialised!");
+	}
+	catch (const char* exception)
+	{
+		WDBOUT(L"Error: " << exception);
+		std::abort();
+	}
 }
 
 bool LuaHelper::LuaCheck(int id)
 {
 	if (id != LUA_OK)
 	{
-		std::cout << lua_tostring(m_state, -1) << std::endl;
 		return false;
 	}
 
