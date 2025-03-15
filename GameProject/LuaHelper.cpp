@@ -1,6 +1,7 @@
 #include <cassert>
 #include <iostream>
 #include <string>
+#include <SimpleMath.h>
 
 #include "LuaHelper.h"
 
@@ -14,6 +15,9 @@ extern "C"
 #ifdef _WIN32
 #pragma comment(lib, "liblua54.a")
 #endif // _WIN32
+
+using namespace DirectX;
+using namespace DirectX::SimpleMath;
 
 LuaHelper::~LuaHelper()
 {
@@ -46,6 +50,42 @@ float LuaHelper::GetFloat(const std::string& key)
 	lua_getglobal(m_state, key.c_str());
 	assert(lua_isnumber(m_state, -1));
 	return static_cast<float>(lua_tonumber(m_state, -1));
+}
+
+Vector2 LuaHelper::GetVector2(const std::string& key)
+{
+	lua_getglobal(m_state, key.c_str());
+	assert(lua_istable(m_state, -1));
+
+	lua_pushstring(m_state, "x");
+	lua_gettable(m_state, -2);
+	float x{ static_cast<float>(lua_tonumber(m_state, -1)) };
+	lua_pop(m_state, 1);
+
+	lua_pushstring(m_state, "y");
+	lua_gettable(m_state, -2);
+	float y{ static_cast<float>(lua_tonumber(m_state, -1)) };
+	lua_pop(m_state, 1);
+
+	return Vector2(x, y);
+}
+
+Vector2 LuaHelper::GetVector2Int(const std::string& key)
+{
+	lua_getglobal(m_state, key.c_str());
+	assert(lua_istable(m_state, -1));
+
+	lua_pushstring(m_state, "x");
+	lua_gettable(m_state, -2);
+	int x{ static_cast<int>(lua_tointeger(m_state, -1)) };
+	lua_pop(m_state, 1);
+
+	lua_pushstring(m_state, "y");
+	lua_gettable(m_state, -2);
+	int y{ static_cast<int>(lua_tointeger(m_state, -1)) };
+	lua_pop(m_state, 1);
+
+	return Vector2(x, y);
 }
 
 LuaHelper::LuaHelper()

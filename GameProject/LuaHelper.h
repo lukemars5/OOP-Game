@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <SimpleMath.h>
 
 extern "C"
 {
@@ -19,6 +20,8 @@ public:
 	int GetInt(const std::string& key);
 	unsigned GetUint(const std::string& key);
 	float GetFloat(const std::string& key);
+	DirectX::SimpleMath::Vector2 GetVector2(const std::string& key);
+	DirectX::SimpleMath::Vector2 GetVector2Int(const std::string& key);
 
 private:
 	LuaHelper();

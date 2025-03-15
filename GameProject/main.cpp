@@ -1,7 +1,11 @@
+#include <cassert>
+#include <SimpleMath.h>
+
 #include "WindowUtils.h"
 #include "D3D.h"
 #include "Game.h"
 #include "Input.h"
+#include "LuaHelper.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -27,8 +31,8 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance, PSTR cmdLine, int showCmd)
 {
 	WinUtil& winUtil = WinUtil::Get();
-	int w(1280), h(960);
-	if (!winUtil.InitMainWindow(w, h, hInstance, "Window", MainWndProc, true))
+	Vector2 windowSize{ LuaHelper::Get().GetVector2Int("windowSize") };
+	if (!winUtil.InitMainWindow(windowSize.x, windowSize.y, hInstance, "Window", MainWndProc, true))
 	{
 		assert(false);
 	}
