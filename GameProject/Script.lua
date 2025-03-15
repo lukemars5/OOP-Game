@@ -1,4 +1,5 @@
-playerMaxHealth = 500.0
-upgradeChance = 100 -- 0-100% chance to spawn an upgrade
-speedBoostMultiplier = 3.0
-windowSize = {x = 1280, y = 960}
+PlayerMaxHealth = 500.0
+UpgradeChance = 100 -- 0-100% chance to spawn an upgrade
+SpeedBoostMultiplier = 3.0
+WindowSize = {x = 1280, y = 960}
+

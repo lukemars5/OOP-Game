@@ -29,7 +29,7 @@ void Player::Initialise(Gun& gun)
 	m_colliderData = new ColliderData();
 	m_colliderData->Initialise(Vector2(-10, 0), 25.0f);
 
-	m_healthComponent = new HealthComponent(*this, LuaHelper::Get().GetFloat("playerMaxHealth"));
+	m_healthComponent = new HealthComponent(*this, LuaHelper::Get().GetFloat("PlayerMaxHealth"));
 
 	ScaleBounds();
 	SetActive(true);
@@ -39,7 +39,7 @@ void Player::Reset()
 {
 	m_speed = m_baseSpeed;
 	m_position = WinUtil::Get().GetWindowSize() / 2.0f;
-	m_healthComponent->SetCurrentHealth(LuaHelper::Get().GetFloat("playerMaxHealth"));
+	m_healthComponent->SetCurrentHealth(LuaHelper::Get().GetFloat("PlayerMaxHealth"));
 	m_isActive = true;
 	ResetUpgrade();
 
@@ -104,7 +104,7 @@ void Player::ApplyUpgrade(EUpgradeType upgrade)
 		m_gun->FinishReload();
 		break;
 	case EUpgradeType::FULL_HEALTH:
-		m_healthComponent->Heal(LuaHelper::Get().GetFloat("playerMaxHealth"));
+		m_healthComponent->Heal(LuaHelper::Get().GetFloat("PlayerMaxHealth"));
 		break;
 	case EUpgradeType::SPEED_BOOST:
 		if (m_hasActiveUpgrade) return;

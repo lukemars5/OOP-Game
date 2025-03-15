@@ -31,7 +31,7 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance, PSTR cmdLine, int showCmd)
 {
 	WinUtil& winUtil = WinUtil::Get();
-	Vector2 windowSize{ LuaHelper::Get().GetVector2Int("windowSize") };
+	Vector2 windowSize{ LuaHelper::Get().GetVector2Int("WindowSize") };
 	if (!winUtil.InitMainWindow(windowSize.x, windowSize.y, hInstance, "Window", MainWndProc, true))
 	{
 		assert(false);
