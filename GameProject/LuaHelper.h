@@ -22,6 +22,7 @@ public:
 	float GetFloat(const std::string& key);
 	DirectX::SimpleMath::Vector2 GetVector2(const std::string& key);
 	DirectX::SimpleMath::Vector2 GetVector2Int(const std::string& key);
+	float CallRandomNumber(float min, float max);
 
 private:
 	LuaHelper();

@@ -16,6 +16,7 @@ extern "C"
 #include "D3DUtil.h"
 
 #include "LuaHelper.h"
+#include <iostream>
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -89,6 +90,20 @@ Vector2 LuaHelper::GetVector2Int(const std::string& key)
 	return Vector2(x, y);
 }
 
+float LuaHelper::CallRandomNumber(float min, float max)
+{
+	lua_getglobal(m_state, "RandomNumber");
+	assert(lua_isfunction(m_state, -1));
+
+	lua_pushnumber(m_state, min);
+	lua_pushnumber(m_state, max);
+	assert(LuaCheck(lua_pcall(m_state, 2, 1, 0)));
+
+	float result = static_cast<float>(lua_tonumber(m_state, -1));
+	lua_pop(m_state, 2);
+	return result;
+}
+
 LuaHelper::LuaHelper()
 {
 	m_state = luaL_newstate();
@@ -114,6 +129,7 @@ bool LuaHelper::LuaCheck(int id)
 {
 	if (id != LUA_OK)
 	{
+		WDBOUT(lua_tostring(m_state, -1));
 		return false;
 	}
 
