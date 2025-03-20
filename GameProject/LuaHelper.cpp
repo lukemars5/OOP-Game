@@ -13,10 +13,9 @@ extern "C"
 #include <string>
 #include <cstdlib>
 #include <SimpleMath.h>
-#include "D3DUtil.h"
 
 #include "LuaHelper.h"
-#include <iostream>
+#include "D3DUtil.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -36,7 +35,9 @@ int LuaHelper::GetInt(const std::string& key)
 {
 	lua_getglobal(m_state, key.c_str());
 	assert(lua_isinteger(m_state, -1));
-	return static_cast<int>(lua_tointeger(m_state, -1));
+	int value{ static_cast<int>(lua_tointeger(m_state, -1)) };
+	lua_pop(m_state, 1);
+	return value;
 }
 
 unsigned LuaHelper::GetUint(const std::string& key)
@@ -54,14 +55,18 @@ float LuaHelper::GetFloat(const std::string& key)
 {
 	lua_getglobal(m_state, key.c_str());
 	assert(lua_isnumber(m_state, -1));
-	return static_cast<float>(lua_tonumber(m_state, -1));
+	float value = static_cast<float>(lua_tonumber(m_state, -1));
+	lua_pop(m_state, 1);
+	return value;
 }
 
 std::string LuaHelper::GetString(const std::string& key)
 {
 	lua_getglobal(m_state, key.c_str());
 	assert(lua_isstring(m_state, -1));
-	return static_cast<std::string>(lua_tostring(m_state, -1));
+	std::string value = static_cast<std::string>(lua_tostring(m_state, -1));
+	lua_pop(m_state, 1);
+	return value;
 }
 
 Vector2 LuaHelper::GetVector2(const std::string& key)
