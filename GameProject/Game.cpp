@@ -509,7 +509,7 @@ void Game::SetCrosshairOffset(const Vector2& offset)
 
 void Game::IncreaseScore(float amount)
 {
-	m_score += amount;
+	m_score += amount * SCORE_MULTIPLIER;
 }
 
 void Game::DecreaseScore(float amount)
