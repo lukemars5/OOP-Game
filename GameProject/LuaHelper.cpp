@@ -45,6 +45,9 @@ unsigned LuaHelper::GetUint(const std::string& key)
 	{
 		return static_cast<unsigned>(test);
 	}
+	
+	WDBOUT("Error: GetUint returned a signed integer.");
+	return NULL;
 }
 
 float LuaHelper::GetFloat(const std::string& key)

@@ -50,7 +50,11 @@ void GameObject::Reset()
 void GameObject::SetActive(bool isActive)
 {
 	m_isActive = isActive;
-	m_lifeTime = 0.0f;
+
+	if (m_isActive)
+	{
+		m_lifeTime = 0.0f;
+	}
 }
 
 void GameObject::SetPosition(const DirectX::SimpleMath::Vector2& position)

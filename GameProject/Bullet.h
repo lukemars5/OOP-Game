@@ -3,6 +3,10 @@
 #include <SimpleMath.h>
 
 #include "Unit.h"
+#include "LuaHelper.h"
+
+static const float LIFETIME{ LuaHelper::Get().GetFloat("BulletLifetime") };
+static const float RANGE_MODIFIER{ LuaHelper::Get().GetFloat("BulletRangeModifier") };
 
 class Bullet : public Unit
 {
@@ -22,10 +26,6 @@ private:
 	// Calculates the final damage the bullet will deal due to distance
 	float CalculateDamage() const;
 
-	const float LIFETIME{ 1.5f };
-	const float RANGE_MODIFIER{ 0.45f };
-
-	float m_timer{ 0.0f };
 	float m_baseDamage{};
 	float m_damageMultiplier{};
 	DirectX::SimpleMath::Vector2 m_initialPosition{};

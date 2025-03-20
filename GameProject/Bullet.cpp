@@ -28,12 +28,10 @@ void Bullet::Update(float deltaTime)
 	m_lastRotation = m_rotation;	// Kind of redundant, but it's here for consistency
 
 	m_position += m_direction * m_speed * deltaTime;
-	m_timer += deltaTime;
 
-	if (m_timer >= LIFETIME)
+	if (m_lifeTime >= LIFETIME)
 	{
 		SetActive(false);
-		m_timer = 0.0f;
 	}
 
 	Unit::Update(deltaTime);
@@ -52,7 +50,6 @@ void Bullet::ResolveCollision(Unit* otherUnit)
 void Bullet::Reset()
 {
 	m_isActive = false;
-	m_timer = 0.0f;
 	Unit::Reset();
 }
 
@@ -68,7 +65,6 @@ void Bullet::SetAttributes(const Vector2& position, float rotation, float damage
 {
 	using namespace Utilities;
 
-	m_timer = 0.0f;
 	m_position = position;
 	m_initialPosition = position;
 	m_rotation = rotation + DegreesToRadians(90.0f);
