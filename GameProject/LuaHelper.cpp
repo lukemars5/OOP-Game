@@ -57,6 +57,13 @@ float LuaHelper::GetFloat(const std::string& key)
 	return static_cast<float>(lua_tonumber(m_state, -1));
 }
 
+std::string LuaHelper::GetString(const std::string& key)
+{
+	lua_getglobal(m_state, key.c_str());
+	assert(lua_isstring(m_state, -1));
+	return static_cast<std::string>(lua_tostring(m_state, -1));
+}
+
 Vector2 LuaHelper::GetVector2(const std::string& key)
 {
 	lua_getglobal(m_state, key.c_str());

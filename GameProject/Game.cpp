@@ -151,7 +151,7 @@ void Game::LoadGameplayObjects()
 	m_splatPool = new Pool<Splat>(125, m_d3d->GetTextureManager()->GetTexture("splatter.dds"));
 	assert(m_splatPool);
 
-	m_upgradePool = new Pool<Upgrade>(5, m_d3d->GetTextureManager()->GetTexture("upgrade.png"));
+	m_upgradePool = new Pool<Upgrade>(5, m_d3d->GetTextureManager()->GetTexture(LuaHelper::Get().GetString("UpgradeTexture")));
 	assert(m_upgradePool);
 
 	m_bulletPool = new Pool<Bullet>(65, m_d3d->GetTextureManager()->GetTexture("bullet.dds"));

@@ -6,8 +6,9 @@ PlayerMaxHealth = 500.0		-- (Default value = 100.0)
 ScoreMultiplier = 1.0		-- (Default value is 1.0)
 
 -- Upgrade Properties
-UpgradeChance = 100			-- (Default value = 15) 0-100% chance to spawn an upgrade
-SpeedBoostMultiplier = 3.0	-- (Default value = 2.0)
+UpgradeChance = 100				-- (Default value = 15) 0-100% chance to spawn an upgrade
+SpeedBoostMultiplier = 3.0		-- (Default value = 2.0)
+UpgradeTexture = "upgrade.png"	-- (Default value = "upgrade.png")
 
 -- Bullet Properties
 BulletLifetime = 1.5		-- (Default value = 1.5)
