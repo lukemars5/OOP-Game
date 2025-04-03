@@ -38,7 +38,7 @@ private:
 	DirectX::SimpleMath::Vector2 CalculateMuzzlePosition() const;
 
 	const DirectX::SimpleMath::Vector2 MUZZLE_OFFSET{ 95, 46 };		// From origin
-	const float UPGRADE_TIME{ 7.5f };
+	const float UPGRADE_TIME{ LuaHelper::Get().GetFloat("UpgradeDuration") };
 
 	float m_baseSpeed{};
 	float m_upgradeTimer{};

@@ -4,21 +4,25 @@ WindowSize = {x = 1280, y = 960}	-- (Default value = 1280x960) The gameplay is h
 -- Player Properties
 PlayerMaxHealth = 500.0		-- (Default value = 100.0)
 ScoreMultiplier = 1.0		-- (Default value = 1.0)
+PlayerSpeed = 100.0			-- (Default value = 100.0)
 
 -- Upgrade Properties
 UpgradeChance = 100				-- (Default value = 15) 0-100% chance to spawn an upgrade
 SpeedBoostMultiplier = 3.0		-- (Default value = 2.0)
 UpgradeTexture = "upgrade.png"	-- (Default value = "upgrade.png")
+UpgradeDuration = 7.5			-- (Default value = 7.5)
 
 -- Bullet Properties
 BulletLifetime = 1.5		-- (Default value = 1.5)
 BulletRangeModifier = 0.45	-- (Default value = 0.45) On a 0.0-100.0 range
+BulletSpeed = 750.0			-- (Default value = 750.0)
 
 -- Zombie Properties
 MinDamage = 25.0		-- (Default value = 25.0)
 MaxDamage = 45.0		-- (Default value = 45.0)
 AttackDelay = 1.2		-- (Default value = 1.2) Timer that starts when the zombie comes into contact with the player before completing attack
 AttackDistance = 50.0	-- (Default value = 50.0)
+ZombieSpeed = 80.0		-- (Default value = 80.0)
 
 math.randomseed(os.time())
 

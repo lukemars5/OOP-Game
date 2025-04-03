@@ -10,7 +10,7 @@ using namespace DirectX::SimpleMath;
 
 Zombie::Zombie(ID3D11ShaderResourceView* texture) : Unit(texture, true)
 {
-	m_speed = 80.0f;
+	m_speed = LuaHelper::Get().GetFloat("ZombieSpeed");
 	m_scale = Vector2(0.35f, 0.35f);
 	ScaleBounds();
 

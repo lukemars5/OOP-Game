@@ -21,7 +21,7 @@ void Player::Initialise(Gun& gun)
 {
 	m_gun = &gun;
 
-	m_speed = 100.0f;
+	m_speed = LuaHelper::Get().GetFloat("PlayerSpeed");
 	m_baseSpeed = m_speed;
 	m_position = WinUtil::Get().GetWindowSize() / 2.0f;
 	m_scale = Vector2(0.375f, 0.375f);

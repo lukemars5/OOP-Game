@@ -13,7 +13,7 @@ using namespace DirectX::SimpleMath;
 
 Bullet::Bullet(ID3D11ShaderResourceView* texture) : Unit(texture, false)
 {
-	m_speed = 750.0f;
+	m_speed = LuaHelper::Get().GetFloat("BulletSpeed");
 	m_scale = Vector2(0.1f, 0.1f);
 	m_origin = Vector2(m_bounds.x / 2.0f, m_bounds.y);
 	ScaleBounds();
