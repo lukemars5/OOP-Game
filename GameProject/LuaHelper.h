@@ -13,7 +13,6 @@ class LuaHelper
 public:
 	LuaHelper(const LuaHelper&) = delete;
 	LuaHelper& operator=(const LuaHelper&) = delete;
-	~LuaHelper();
 
 	static LuaHelper& Get();
 

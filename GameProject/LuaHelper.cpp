@@ -20,11 +20,6 @@ extern "C"
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-LuaHelper::~LuaHelper()
-{
-	lua_close(m_state);
-}
-
 LuaHelper& LuaHelper::Get()
 {
 	static LuaHelper instance;
