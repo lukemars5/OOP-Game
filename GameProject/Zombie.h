@@ -5,6 +5,7 @@
 #include "Unit.h"
 #include "HealthComponent.h"
 #include "Player.h"
+#include "LuaHelper.h"
 
 class Zombie : public Unit
 {
@@ -23,10 +24,10 @@ private:
 	void StartAttack();
 	void FinishAttack(Player* player);
 
-	const float MIN_DAMAGE{ 25.0f };
-	const float MAX_DAMAGE{ 45.0f };
-	const float ATTACK_DELAY{ 1.2f };
-	const float ATTACK_DISTANCE{ 50.0f };
+	const float MIN_DAMAGE{ LuaHelper::Get().GetFloat("MinDamage") };
+	const float MAX_DAMAGE{ LuaHelper::Get().GetFloat("MaxDamage") };
+	const float ATTACK_DELAY{ LuaHelper::Get().GetFloat("AttackDelay") };
+	const float ATTACK_DISTANCE{ LuaHelper::Get().GetFloat("AttackDistance") };
 
 	float m_attackTimer{};
 	bool m_canAttack{};
