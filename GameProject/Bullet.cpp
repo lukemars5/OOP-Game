@@ -67,7 +67,7 @@ void Bullet::SetAttributes(const Vector2& position, float rotation, float damage
 
 	m_position = position;
 	m_initialPosition = position;
-	m_rotation = rotation + DegreesToRadians(90.0f);
+	m_rotation = rotation + LuaHelper::Get().CallDeg2Rad(90.0f);
 	m_direction = AngleToVector2(rotation);
 	m_baseDamage = damage;
 	m_damageMultiplier = damageMultiplier;

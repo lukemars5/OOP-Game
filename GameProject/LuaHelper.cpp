@@ -114,6 +114,19 @@ float LuaHelper::CallRandomNumber(float min, float max)
 	return result;
 }
 
+float LuaHelper::CallDeg2Rad(float angle)
+{
+	lua_getglobal(m_state, "Deg2Rad");
+	assert(lua_isfunction(m_state, -1));
+
+	lua_pushnumber(m_state, angle);
+	assert(LuaCheck(lua_pcall(m_state, 1, 1, 0)));
+
+	float result = static_cast<float>(lua_tonumber(m_state, -1));
+	lua_pop(m_state, 1);
+	return result;
+}
+
 LuaHelper::LuaHelper()
 {
 	m_state = luaL_newstate();

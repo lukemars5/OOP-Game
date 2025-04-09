@@ -380,7 +380,7 @@ void Game::Render()
 				Vector3(0.01f, 0.01f, 0.01f), Vector3(0.01f, 0.01f, 0.01f), 50.0f, 0.05f, 0.15f, 0.45f);
 
 			// Add an equal angle to direction based on the amount of lights
-			direction = direction.TransformNormal(direction, Matrix::CreateRotationY(Utilities::DegreesToRadians(360.0f / NUM_SPOTLIGHTS)));
+			direction = direction.TransformNormal(direction, Matrix::CreateRotationY(LuaHelper::Get().CallDeg2Rad(360.0f / NUM_SPOTLIGHTS)));
 		}
 
 		for (auto& model : m_models)

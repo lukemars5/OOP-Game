@@ -29,3 +29,7 @@ math.randomseed(os.time())
 function RandomNumber(min, max)
 	return math.random(min, max)
 end
+
+function Deg2Rad(angle)
+	return angle * math.pi / 180
+end
