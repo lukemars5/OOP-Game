@@ -39,23 +39,23 @@ function AngleToVector2(angle)
 end
 
 function RandomPosition(isInsideWindow)
-	if isInsideWindow then
+	if (isInsideWindow == true) then
 		return {x = math.random(0, WindowSize.x), y = math.random(0, WindowSize.y)}
+	else 
+		local minX = -WindowSize.x / 2
+		local minY = -WindowSize.y / 2
+		local maxX = WindowSize.x * 2
+		local maxY = WindowSize.y * 2
+
+		local randomPosition = {x = 0, y = 0}
+		
+		while (randomPosition.x >= 0 and randomPosition.x <= WindowSize.x and randomPosition.y >= 0 and randomPosition.y <= WindowSize.y) do
+			randomPosition.x = math.random(maxX - minX)
+			randomPosition.y = math.random(maxY - minY)
+		end
+
+		return randomPosition
 	end
-
-	local minX = -WindowSize.x / 1.5
-	local minY = -WindowSize.y / 1.5
-	local maxX = WindowSize.x * 1.5
-	local maxY = WindowSize.y * 1.5
-
-	local randomPosition = {x = 0, y = 0}
-
-	while (randomPosition.x >= 0 and randomPosition.x <= WindowSize.x and randomPosition.y >= 0 and randomPosition.y <= WindowSize.y) do
-		randomPosition.x = math.random(minX, maxX)
-		randomPosition.y = math.random(minY, maxY)
-	end
-
-	return randomPosition
 end
 
 function IncreasePlayerScore()
