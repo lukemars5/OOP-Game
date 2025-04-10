@@ -52,16 +52,6 @@ Vector2 Utilities::GetRandomPosition(bool insideWindow)
 
 }
 
-Vector2 Utilities::AngleToVector2(float angle)
-{
-	return Vector2(std::cosf(angle), std::sinf(angle));
-}
-
-float Utilities::DegreesToRadians(float angle)
-{
-	return angle * PI / 180.0f;
-}
-
 float Utilities::GetRandomRange(float min, float max)
 {
 	return (max - min) * ((float)rand() / (float)RAND_MAX) + min;

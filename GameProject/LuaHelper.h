@@ -24,6 +24,7 @@ public:
 	DirectX::SimpleMath::Vector2 GetVector2Int(const std::string& key);
 	float CallRandomNumber(float min, float max);
 	float CallDeg2Rad(float angle);
+	DirectX::SimpleMath::Vector2 CallAngleToVector2(float angle);
 
 private:
 	LuaHelper();

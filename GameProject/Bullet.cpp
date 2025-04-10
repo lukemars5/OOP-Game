@@ -3,7 +3,6 @@
 #include <SimpleMath.h>
 
 #include "Bullet.h"
-#include "Utilities.h"
 #include "Zombie.h"
 #include "Game.h"
 #include "Collision.h"
@@ -63,12 +62,10 @@ float Bullet::CalculateDamage() const
 
 void Bullet::SetAttributes(const Vector2& position, float rotation, float damage, float damageMultiplier)
 {
-	using namespace Utilities;
-
 	m_position = position;
 	m_initialPosition = position;
 	m_rotation = rotation + LuaHelper::Get().CallDeg2Rad(90.0f);
-	m_direction = AngleToVector2(rotation);
+	m_direction = LuaHelper::Get().CallAngleToVector2(rotation);
 	m_baseDamage = damage;
 	m_damageMultiplier = damageMultiplier;
 }

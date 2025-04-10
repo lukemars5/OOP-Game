@@ -127,6 +127,29 @@ float LuaHelper::CallDeg2Rad(float angle)
 	return result;
 }
 
+Vector2 LuaHelper::CallAngleToVector2(float angle)
+{
+	lua_getglobal(m_state, "AngleToVector2");
+	assert(lua_isfunction(m_state, -1));
+
+	lua_pushnumber(m_state, angle);
+	assert(LuaCheck(lua_pcall(m_state, 1, 2, 0)));
+
+	lua_pop(m_state, 1);
+
+	lua_pushstring(m_state, "x");
+	lua_gettable(m_state, -2);
+	float x{ static_cast<float>(lua_tonumber(m_state, -1)) };
+	lua_pop(m_state, 1);
+
+	lua_pushstring(m_state, "y");
+	lua_gettable(m_state, -2);
+	float y{ static_cast<float>(lua_tonumber(m_state, -1)) };
+	lua_pop(m_state, 1);
+
+	return Vector2(x, y);
+}
+
 LuaHelper::LuaHelper()
 {
 	m_state = luaL_newstate();

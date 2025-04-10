@@ -33,3 +33,8 @@ end
 function Deg2Rad(angle)
 	return angle * math.pi / 180
 end
+
+function AngleToVector2(angle)
+	return {x = math.cos(angle), y = math.sin(angle)}
+end
+
