@@ -1,9 +1,9 @@
 #include "ZombieSpawner.h"
-#include "Utilities.h"
 #include "Pool.h"
 #include "Zombie.h"
-#include "D3DUtil.h"
 #include "LuaHelper.h"
+
+using namespace DirectX::SimpleMath;
 
 void ZombieSpawner::Update(float deltaTime)
 {
@@ -31,6 +31,6 @@ void ZombieSpawner::Reset()
 void ZombieSpawner::SpawnZombie()
 {
 	Zombie* zombie = m_zombiePool.SpawnObject();
-	zombie->SetPosition(Utilities::GetRandomPosition(false));
+	zombie->SetPosition(LuaHelper::Get().CallRandomPosition(false));
 	zombie->GetHealthComponent()->SetMaxHealth(LuaHelper::Get().CallRandomNumber(BASE_HEALTH * HEALTH_MIN_MULTIPLIER, BASE_HEALTH * HEALTH_MAX_MULTIPLIER), HealthUpdate::FULL);
 }

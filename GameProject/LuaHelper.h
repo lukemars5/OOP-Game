@@ -25,6 +25,7 @@ public:
 	float CallRandomNumber(float min, float max);
 	float CallDeg2Rad(float angle);
 	DirectX::SimpleMath::Vector2 CallAngleToVector2(float angle);
+	DirectX::SimpleMath::Vector2 CallRandomPosition(bool isInsideWindow);
 
 private:
 	LuaHelper();

@@ -150,6 +150,29 @@ Vector2 LuaHelper::CallAngleToVector2(float angle)
 	return Vector2(x, y);
 }
 
+DirectX::SimpleMath::Vector2 LuaHelper::CallRandomPosition(bool isInsideWindow)
+{
+	lua_getglobal(m_state, "RandomPosition");
+	assert(lua_isfunction(m_state, -1));
+
+	lua_pushnumber(m_state, isInsideWindow);
+	assert(LuaCheck(lua_pcall(m_state, 1, 2, 0)));
+
+	lua_pop(m_state, 1);
+
+	lua_pushstring(m_state, "x");
+	lua_gettable(m_state, -2);
+	float x{ static_cast<float>(lua_tonumber(m_state, -1)) };
+	lua_pop(m_state, 1);
+
+	lua_pushstring(m_state, "y");
+	lua_gettable(m_state, -2);
+	float y{ static_cast<float>(lua_tonumber(m_state, -1)) };
+	lua_pop(m_state, 1);
+
+	return Vector2(x, y);
+}
+
 LuaHelper::LuaHelper()
 {
 	m_state = luaL_newstate();
