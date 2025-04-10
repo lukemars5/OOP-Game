@@ -13,12 +13,15 @@ extern "C"
 #include <string>
 #include <cstdlib>
 #include <SimpleMath.h>
+#include <map>
 
 #include "LuaHelper.h"
 #include "D3DUtil.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
+
+std::map<std::string, Dispatcher::Command> Dispatcher::library;
 
 LuaHelper& LuaHelper::Get()
 {
@@ -41,7 +44,7 @@ unsigned LuaHelper::GetUint(const std::string& key)
 	{
 		return static_cast<unsigned>(test);
 	}
-	
+
 	WDBOUT("Error: GetUint returned a signed integer.");
 	return NULL;
 }
@@ -173,11 +176,23 @@ DirectX::SimpleMath::Vector2 LuaHelper::CallRandomPosition(bool isInsideWindow)
 	return Vector2(x, y);
 }
 
+void LuaHelper::CallVoidVoidCfunc(const std::string& name)
+{
+	lua_getglobal(m_state, name.c_str());
+	assert(lua_isfunction(m_state, -1));
+	assert(LuaCheck(lua_pcall(m_state, 0, 0, 0)));
+}
+
+lua_State* LuaHelper::GetState()
+{
+	return m_state;
+}
+
 LuaHelper::LuaHelper()
 {
 	m_state = luaL_newstate();
 	luaL_openlibs(m_state);
-	
+
 	try
 	{
 		if (!LuaCheck(luaL_dofile(m_state, "Script.lua")))
@@ -203,4 +218,32 @@ bool LuaHelper::LuaCheck(int id)
 	}
 
 	return true;
+}
+
+int Dispatcher::LuaCall(lua_State* L)
+{
+	std::string name = lua_tostring(L, 1);
+	std::map<std::string, Command>::iterator it = library.find(name);
+	assert(it != library.end());
+
+	Command& command = (*it).second;
+	if (command.voidintfunction)
+	{
+		int parameter = lua_tointeger(L, 2);
+		command.voidintfunction(parameter);
+		lua_pop(L, 1);
+	}
+
+	return 1;
+}
+
+void Dispatcher::Init(lua_State* L)
+{
+	lua_register(L, "CDispatcher", LuaCall);
+}
+
+void Dispatcher::Register(const std::string& name, Command command)
+{
+	assert(library.find(name) == library.end());
+	library[name] = command;
 }

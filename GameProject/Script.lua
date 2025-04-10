@@ -57,3 +57,7 @@ function RandomPosition(isInsideWindow)
 
 	return randomPosition
 end
+
+function IncreasePlayerScore()
+	CDispatcher("IncreaseScore", 1)
+end

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <map>
 #include <SimpleMath.h>
 
 extern "C"
@@ -26,6 +27,9 @@ public:
 	float CallDeg2Rad(float angle);
 	DirectX::SimpleMath::Vector2 CallAngleToVector2(float angle);
 	DirectX::SimpleMath::Vector2 CallRandomPosition(bool isInsideWindow);
+	void CallVoidVoidCfunc(const std::string& name);
+
+	lua_State* GetState();
 
 private:
 	LuaHelper();
@@ -33,4 +37,21 @@ private:
 	bool LuaCheck(int id);
 
 	lua_State* m_state;
+};
+
+class Dispatcher
+{
+public:
+	struct Command
+	{
+		typedef std::function<void(int)> voidintfunc;
+		voidintfunc voidintfunction;
+	};
+
+	static int LuaCall(lua_State* L);
+	void Init(lua_State* L);
+	void Register(const std::string& name, Command command);
+
+private:
+	static std::map<std::string, Command> library;
 };

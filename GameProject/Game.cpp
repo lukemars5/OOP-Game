@@ -30,6 +30,7 @@
 #include "GeometryBuilder.h"
 #include "Utilities.h"
 #include "D3DUtil.h"
+#include "LuaHelper.h"
 
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
@@ -58,9 +59,12 @@ Game::~Game()
 	}
 }
 
-void Game::Initialise(MyD3D& d3d)
+void Game::Initialise(MyD3D& d3d, Dispatcher& dispatcher)
 {
 	m_d3d = &d3d;
+
+	Dispatcher::Command::voidintfunc f{ [this](int score) { return IncreaseScore(score); } };
+	dispatcher.Register("IncreaseScore", Dispatcher::Command{ f });
 
 	AUDIO_ENGINE_FLAGS eflags = AudioEngine_Default;
 #ifdef _DEBUG
@@ -509,7 +513,8 @@ void Game::SetCrosshairOffset(const Vector2& offset)
 
 void Game::IncreaseScore(float amount)
 {
-	m_score += amount * SCORE_MULTIPLIER;
+	//m_score += amount * SCORE_MULTIPLIER;
+	LuaHelper::Get().CallVoidVoidCfunc("IncreasePlayerScore");
 }
 
 void Game::DecreaseScore(float amount)

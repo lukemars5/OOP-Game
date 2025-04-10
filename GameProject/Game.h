@@ -21,6 +21,7 @@
 #include "HUD.h"
 #include "Upgrade.h"
 #include "Model.h"
+#include "LuaHelper.h"
 
 enum class EGameState
 {
@@ -42,7 +43,7 @@ public:
 		return instance;
 	}
 
-	void Initialise(MyD3D& d3d);
+	void Initialise(MyD3D& d3d, Dispatcher& dispatcher);
 	void GameOver();
 	void AddObject(GameObject* gameObject) { m_gameObjects.emplace_back(gameObject); }
 	// Handles whether to spawn an upgrade or not. Called when a zombie dies.
@@ -100,6 +101,8 @@ private:
 	WinUtil& m_winUtil{ WinUtil::Get() };
 	MyD3D* m_d3d;
 	DirectX::AudioEngine* m_audioEngine{ nullptr };
+
+	Dispatcher m_dispatcher;
 
 	DirectX::DX11::SpriteBatch* m_spriteBatch{ nullptr };
 	DirectX::DX11::SpriteFont* m_spriteFont{ nullptr };

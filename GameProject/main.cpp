@@ -45,7 +45,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance, PSTR cmdLine, in
 
 	winUtil.SetD3D(d3d);
 
-	Game::Get().Initialise(d3d);
+	Dispatcher dispatcher;
+	dispatcher.Init(LuaHelper::Get().GetState());
+	Game::Get().Initialise(d3d, dispatcher);
 
 #ifdef _DEBUG
 	d3d.ReleaseD3D(true);
